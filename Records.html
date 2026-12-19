@@ -1,0 +1,166 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Market records • Pizza Setup</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#152238"><link rel="icon" href="icon.svg">
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f7f1df;color:#18243a;font:16px/1.42 system-ui,sans-serif}header{background:#152238;color:#fff3d3;border-bottom:5px solid #d34b30}header div,main{max-width:1250px;margin:auto;padding:18px 3%}header div,.bar,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}strong.logo{font:italic 1000 26px Arial;letter-spacing:-1px;text-shadow:2px 2px #a42e1e;margin-right:auto}a{color:#174c73}header a{color:inherit;text-decoration:none;font:700 14px monospace;padding:7px}header a[aria-current]{border-bottom:3px solid #ffca57}h1,h2,h3,p{margin:0 0 10px}h1{font:900 clamp(28px,4vw,42px)/1.04 Arial;letter-spacing:-1.4px;margin-top:9px}h2{font-size:21px;margin-top:8px}h3{font:800 13px monospace;letter-spacing:.08em;text-transform:uppercase;color:#8f3a24;margin:18px 0 6px}small,.small{font-size:14px}.bar{justify-content:space-between;margin:6px 0 14px}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #a4adac;border-radius:4px;padding:7px;min-width:0;background:white}button,select{cursor:pointer}button{background:#172941;color:white;font:700 14px monospace;border:0;padding:11px}button:hover,button:focus-visible{background:#a03220}button.gold{background:#ffca57;color:#1d2836}button.ghost{background:#e7e1cf;color:#18243a}textarea{width:100%;resize:vertical}label{font-size:13px;font-weight:650;display:block}label input,label select,label textarea{display:block;width:100%;font-weight:400;font-size:15px}
+#tabs{display:flex;gap:6px;border-bottom:3px solid #172941;margin-top:8px}#tabs button{border-radius:4px 4px 0 0;background:#d8d2c0;color:#18243a}#tabs button.on{background:#172941;color:#fff3d3}
+section{background:#fffcf4;border:1px solid #d8d4c4;border-top:0;padding:12px 18px 20px}
+.suggest{background:#172941;color:#fff3d3;border-radius:6px;padding:14px 16px;margin:6px 0 16px}.suggest h2{color:#ffca57;margin:0 0 6px}.suggest p{margin:4px 0}.big{font:900 34px/1 Arial;color:white}.suggest .row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin:8px 0}.suggest small{color:#cdd3e0}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px}.flav{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:6px 12px;align-items:end;margin:6px 0}.flav b{font-size:14px;align-self:center}
+.card{border:1px solid #d8d4c4;border-left:6px solid #9aa3a6;border-radius:6px;padding:12px 14px;margin:0 0 12px;background:white}.card.out{border-left-color:#e0a422}.card.bad{border-left-color:#c0391b;background:#fff6f1}.card.ok{border-left-color:#2f7a52}.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.stats{font:700 13px monospace;color:#5d6575}.pill{display:inline-block;font:700 12px monospace;padding:3px 9px;border-radius:12px;background:#e7e1cf;margin-right:4px}.pill.warn{background:#fff0c5;color:#6b4a00}.pill.bad{background:#ffd0b5;color:#8a2a12}.pill.ok{background:#cfe8d6;color:#1f5a37}
+table{width:100%;border-spacing:0;font-size:14px}th,td{padding:6px;border-bottom:1px solid #dcdacf;text-align:left}th{background:#223553;color:white;font-weight:600}td.n,th.n{text-align:right}.scroll{overflow:auto}
+.del{background:none;color:#8a2a12;padding:4px 9px;font-size:18px}.del:hover{background:#ffd0b5;color:#8a2a12}
+#saved{font-size:13px;font-weight:bold}footer{font-size:13px;margin:24px 0 35px}
+@media(max-width:640px){.flav{grid-template-columns:1fr 1fr 1fr}.flav b{grid-column:1/-1}section{padding:10px 10px 16px}}
+@media print{body{background:white;color:black;font-size:10pt}header,nav,button,footer,#tabs,.no-print{display:none!important}main{padding:0;max-width:none}section,section[hidden]{display:block!important;border:0;padding:0;margin-bottom:12px}.suggest{color:black;background:none;border:1px solid #777}.suggest h2,.big{color:black}.card{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+<header><div><strong class="logo">PIZZA SETUP</strong><a href="Pizza%20Setup.html">Guide</a><a href="Checklists.html">Checklists</a><a href="Allergens.html">Allergens</a><a href="Temperatures.html">Temperatures</a><a href="Records.html" aria-current="page">Records</a><a href="Compliance.html">Compliance</a></div></header>
+<main>
+<div class="bar"><h1>Market records</h1><nav><button onclick="window.print()">Print / Save PDF</button><button class="gold" id="export">CSV download</button></nav></div>
+<div id="tabs" role="tablist"><button data-tab="tally" class="on">Market tally</button><button data-tab="dough">Dough batches</button></div>
+
+<section data-tab="tally">
+ <div class="suggest" id="suggest"></div>
+ <details class="no-print" id="formWrap" open><summary><b id="formTitle">Add a market</b></summary>
+ <div class="form" style="margin-top:10px">
+  <label>Market date<input id="f-date" type="date"></label>
+  <label>Where<input id="f-place" placeholder="e.g. Saturday farmers’ market"></label>
+  <label>Setup<select id="f-setup"><option value="crew">Crew</option><option value="solo">Solo</option></select></label>
+  <label>Weather<select id="f-weather"><option></option><option>Dry</option><option>Sunny</option><option>Cold</option><option>Rain</option><option>Wind</option></select></label>
+  <label>Dough balls brought<input id="f-brought" type="number" min="0" inputmode="numeric"></label>
+  <label>Dough balls left<input id="f-left" type="number" min="0" inputmode="numeric"></label>
+ </div>
+ <h3>Pizzas</h3>
+ <div class="flav" id="flavours"></div>
+ <div id="focRow"><h3>Focaccias</h3><div class="form"><label>Brought<input id="f-fbrought" type="number" min="0" inputmode="numeric"></label><label>Sold<input id="f-fsold" type="number" min="0" inputmode="numeric"></label><label>Wasted<input id="f-fwaste" type="number" min="0" inputmode="numeric"></label></div></div>
+ <h3>Packaging and notes</h3>
+ <div class="form"><label>Boxes sold<input id="f-boxes" type="number" min="0" inputmode="numeric"></label><label>Plates used<input id="f-plates" type="number" min="0" inputmode="numeric"></label><label>Sold out at (time)<input id="f-soldout" type="time"></label></div>
+ <label style="margin-top:10px">Notes<textarea id="f-notes" rows="2" placeholder="Queue at lunch, ran low on goat’s cheese…"></textarea></label>
+ <p style="margin-top:12px"><button class="gold" id="saveMarket">Save market</button> <button class="ghost" id="fromCheck">Fill from that day’s checklist</button> <button class="ghost" id="cancelEdit" hidden>Cancel edit</button> <small id="formMsg"></small></p>
+ </details>
+ <h3>Past markets</h3>
+ <div id="markets"></div>
+</section>
+
+<section data-tab="dough" hidden>
+ <p>Log every batch of dough<span class="crewOnly"> and focaccia</span> from the moment it is made. The page works out when each batch must be used by and warns you before it runs out. Set the hours to match your recipe and food safety plan.</p>
+ <div class="form no-print" style="margin:10px 0">
+  <label>What<select id="d-type"><option>Pizza dough</option><option>Focaccia</option></select></label>
+  <label>Made<input id="d-made" type="datetime-local"></label>
+  <label>How many<input id="d-qty" type="number" min="0" inputmode="numeric"></label>
+  <label>Made by<input id="d-by"></label>
+  <label>Use within (hours)<input id="d-hours" type="number" min="1" step="1" inputmode="numeric"></label>
+  <label>&nbsp;<button class="gold" id="addBatch" style="width:100%">+ Log batch</button></label>
+ </div>
+ <label class="no-print" style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="showDone" style="width:auto;display:inline"> Show finished batches</label>
+ <div id="batches" style="margin-top:10px"></div>
+</section>
+<footer><p id="saved" role="status"></p>Records stay in this browser on this device. Download a copy regularly. The suggestion is a starting point; trust what you see at your own markets.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),KEY='pizza-records-v1';
+const names=['Margherita','3 Meats 3 Cheeses','Goat’s cheese & onion'];
+const pad=n=>String(n).padStart(2,'0'),isoDay=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),local=d=>isoDay(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+S.markets=S.markets||[];S.batches=S.batches||[];S.doughHours=S.doughHours||72;S.focHours=S.focHours||24;
+let failed=false,editing=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));failed=false}catch{failed=true}$('saved').textContent=failed?'Browser storage unavailable. Download a copy before closing.':'Saved in this browser · '+new Date().toLocaleTimeString('en-GB')}
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const num=v=>v===''||v===undefined||v===null||isNaN(v)?0:+v;
+const setupNow=()=>{try{return localStorage.getItem('pizza-setup')==='solo'?'solo':'crew'}catch{return 'crew'}};
+// ---------- Tabs ----------
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.hidden=s.dataset.tab!==b.dataset.tab);if(b.dataset.tab==='dough')drawBatches()});
+// ---------- Market tally ----------
+$('flavours').innerHTML='<span></span><small><b>Sold</b></small><small><b>Wasted</b></small><small><b>Sold out?</b></small>'+names.map((n,i)=>'<b>'+n+'</b><input aria-label="'+n+' sold" id="f-sold'+i+'" type="number" min="0" inputmode="numeric"><input aria-label="'+n+' wasted" id="f-waste'+i+'" type="number" min="0" inputmode="numeric"><select aria-label="'+n+' sold out" id="f-out'+i+'"><option value="">No</option><option value="1">Yes</option></select>').join('');
+const fields=['date','place','setup','weather','brought','left','fbrought','fsold','fwaste','boxes','plates','soldout','notes'];
+function blank(){fields.forEach(f=>$('f-'+f).value='');names.forEach((_,i)=>{$('f-sold'+i).value='';$('f-waste'+i).value='';$('f-out'+i).value=''});$('f-date').value=isoDay(new Date());$('f-setup').value=setupNow();focVis()}
+function focVis(){$('focRow').hidden=$('f-setup').value==='solo'}
+$('f-setup').onchange=focVis;
+function readForm(){let m={};fields.forEach(f=>m[f]=$('f-'+f).value);m.sold=names.map((_,i)=>num($('f-sold'+i).value));m.waste=names.map((_,i)=>num($('f-waste'+i).value));m.out=names.map((_,i)=>$('f-out'+i).value==='1');return m}
+function fillForm(m){fields.forEach(f=>$('f-'+f).value=m[f]??'');names.forEach((_,i)=>{$('f-sold'+i).value=m.sold[i]||'';$('f-waste'+i).value=m.waste[i]||'';$('f-out'+i).value=m.out[i]?'1':''});focVis()}
+$('saveMarket').onclick=()=>{
+ let m=readForm();if(!m.date){$('formMsg').textContent='Add the market date first.';return}
+ if(!m.sold.some(Boolean)&&!m.brought){$('formMsg').textContent='Add at least the pizzas sold.';return}
+ if(editing!==null)S.markets[editing]=m;else S.markets.push(m);
+ S.markets.sort((a,b)=>b.date.localeCompare(a.date));editing=null;$('cancelEdit').hidden=true;$('formTitle').textContent='Add a market';
+ save();blank();$('formMsg').textContent='Saved.';drawMarkets()
+};
+$('cancelEdit').onclick=()=>{editing=null;$('cancelEdit').hidden=true;$('formTitle').textContent='Add a market';blank()};
+$('fromCheck').onclick=()=>{
+ let d=$('f-date').value,c=null;try{c=JSON.parse(localStorage.getItem('pizza-checks-v1-'+d))}catch{}
+ if(!c){$('formMsg').textContent='No checklist saved for '+d+'.';return}
+ const v=c.vals||{};$('f-setup').value=c.setup||setupNow();focVis();
+ if(c.covers&&!$('f-brought').value)$('f-brought').value=Math.ceil(c.covers*(1+(c.buffer||0)/100));
+ for(let [k,f] of [['left-dough','left'],['used-boxes','boxes'],['used-plates','plates'],['left-foc','fwaste']])if(v[k]!==undefined&&v[k]!=='')$('f-'+f).value=v[k];
+ if(v.notes&&!$('f-notes').value)$('f-notes').value=v.notes;
+ $('formMsg').textContent='Filled from the '+d+' checklist. Add the pizzas sold for each flavour.'
+};
+function totals(m){const sold=m.sold.reduce((a,b)=>a+b,0),waste=m.waste.reduce((a,b)=>a+b,0);return {sold,waste,anyOut:m.out.some(Boolean)||(m.left!==''&&num(m.left)===0&&num(m.brought)>0)}}
+function suggestion(){
+ const setup=setupNow(),list=S.markets.filter(m=>m.setup===setup).slice(0,5);
+ if(!list.length)return {setup,none:true};
+ const t=list.map(totals),avg=t.reduce((a,x)=>a+x.sold,0)/list.length,max=Math.max(...t.map(x=>x.sold)),soldOut=t.filter(x=>x.anyOut).length;
+ let base=soldOut?Math.max(avg*1.15,max):avg,covers=Math.ceil(base/5)*5;
+ const per=names.map((_,i)=>list.reduce((a,m)=>a+m.sold[i],0)),all=per.reduce((a,b)=>a+b,0)||1;let mix=per.map(v=>Math.round(v*100/all));mix[0]+=100-mix.reduce((a,b)=>a+b,0);
+ const sold=t.reduce((a,x)=>a+x.sold,0),boxes=list.reduce((a,m)=>a+num(m.boxes),0),boxShare=sold?boxes/sold:0;
+ const fl=list.filter(m=>m.fsold!==''&&m.fsold!==undefined),foc=fl.length?Math.ceil(fl.reduce((a,m)=>a+num(m.fsold),0)/fl.length/5)*5:0;
+ const waste=t.reduce((a,x)=>a+x.waste,0);
+ return {setup,list,avg,max,soldOut,covers,mix,boxShare,foc,waste,sold}
+}
+function drawSuggest(){
+ const s=suggestion(),name=s.setup==='solo'?'Solo':'Crew';
+ if(s.none){$('suggest').innerHTML='<h2>Next market</h2><p>Record a few '+name+' markets and this will suggest how many dough balls to bring and the flavour mix.</p><small>Switch setup in the main guide or on the Checklists page.</small>';return}
+ $('suggest').innerHTML='<h2>Next '+name+' market</h2><div class="row"><div><small>Bring about</small><div class="big">'+s.covers+'</div><small>pizzas’ worth of dough</small></div>'+(s.setup==='crew'&&s.foc?'<div><small>Focaccias</small><div class="big">'+s.foc+'</div></div>':'')+'<div><small>Flavour mix</small><p>'+names.map((n,i)=>n+' '+s.mix[i]+'%').join(' · ')+'</p></div>'+(s.setup==='solo'?'<div><small>Boxes</small><p>'+Math.round(s.boxShare*100)+'% of pizzas</p></div>':'')+'</div>'+
+ '<p><small>Based on your last '+s.list.length+' '+name+' market'+(s.list.length>1?'s':'')+': average '+s.avg.toFixed(0)+' sold, best '+s.max+'. '+(s.soldOut?'You sold out of something at '+s.soldOut+' of them, so this allows for more demand. ':'')+(s.sold?'Waste was '+Math.round(s.waste*100/(s.sold+s.waste||1))+'% of pizzas made.':'')+' Spare stock is added on the Checklists page.</small></p>'+
+ '<p><button class="gold" id="usePlan">Use for new checklists</button> <small id="useMsg"></small></p>';
+ $('usePlan').onclick=()=>{try{localStorage.setItem('pizza-plan-defaults',JSON.stringify({setup:s.setup,covers:s.covers,foc:s.foc||undefined,mix:s.mix,boxShare:s.boxShare}))}catch{};$('useMsg').textContent='Done. New checklist dates will start with these numbers.'}
+}
+function drawMarkets(){
+ drawSuggest();
+ if(!S.markets.length){$('markets').innerHTML='<p class="small">No markets recorded yet.</p>';return}
+ $('markets').innerHTML=S.markets.map((m,i)=>{const t=totals(m),wp=t.sold+t.waste?Math.round(t.waste*100/(t.sold+t.waste)):0;
+  return '<div class="card '+(t.anyOut?'out':wp>15?'bad':'ok')+'"><div class="top"><div><b>'+esc(m.date)+'</b> · '+esc(m.place||'Market')+' <span class="pill">'+(m.setup==='solo'?'Solo':'Crew')+'</span>'+(m.weather?'<span class="pill">'+esc(m.weather)+'</span>':'')+'</div><div class="no-print"><button class="ghost" data-edit="'+i+'">Edit</button> <button class="del" data-del="'+i+'" aria-label="Delete market">×</button></div></div>'+
+  '<p class="stats">'+t.sold+' pizzas sold · '+t.waste+' wasted ('+wp+'%)'+(m.setup==='crew'&&num(m.fsold)?' · '+num(m.fsold)+' focaccias':'')+(num(m.boxes)?' · '+num(m.boxes)+' boxes':'')+'</p>'+
+  '<p>'+names.map((n,j)=>'<span class="pill'+(m.out[j]?' warn':'')+'">'+n+': '+m.sold[j]+(m.waste[j]?' (+'+m.waste[j]+' wasted)':'')+(m.out[j]?' · sold out':'')+'</span>').join('')+(t.anyOut?'<span class="pill warn">Sold out'+(m.soldout?' at '+esc(m.soldout):'')+'</span>':'')+(wp>15?'<span class="pill bad">High waste</span>':'')+'</p>'+(m.notes?'<p class="small">'+esc(m.notes)+'</p>':'')+'</div>'}).join('');
+ document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{editing=+b.dataset.edit;fillForm(S.markets[editing]);$('formWrap').open=true;$('formTitle').textContent='Edit market';$('cancelEdit').hidden=false;$('formWrap').scrollIntoView({behavior:'smooth'})});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{let m=S.markets[+b.dataset.del];if(!confirm('Delete the '+m.date+' market record?'))return;S.markets.splice(+b.dataset.del,1);save();drawMarkets()})
+}
+// ---------- Dough batches ----------
+function useBy(b){return new Date(new Date(b.made).getTime()+b.hours*36e5)}
+function when(d){return d.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+function span(ms){let h=Math.floor(Math.abs(ms)/36e5),m=Math.round(Math.abs(ms)%36e5/6e4);return h?h+'h '+m+'m':m+'m'}
+function resetBatchForm(){$('d-made').value=local(new Date());$('d-qty').value='';$('d-hours').value=$('d-type').value==='Focaccia'?S.focHours:S.doughHours}
+$('d-type').onchange=()=>$('d-hours').value=$('d-type').value==='Focaccia'?S.focHours:S.doughHours;
+$('addBatch').onclick=()=>{
+ if(!$('d-made').value||!num($('d-qty').value)){alert('Add when it was made and how many.');return}
+ const type=$('d-type').value,hours=num($('d-hours').value)||72;
+ if(type==='Focaccia')S.focHours=hours;else S.doughHours=hours;
+ S.batches.unshift({id:Date.now(),type,made:$('d-made').value,qty:num($('d-qty').value),by:$('d-by').value,hours,out:'',fridge:'',used:'',wasted:'',done:false});
+ save();resetBatchForm();drawBatches()
+};
+function drawBatches(){
+ document.querySelectorAll('.crewOnly').forEach(e=>e.hidden=setupNow()==='solo');
+ const now=Date.now(),list=S.batches.filter(b=>$('showDone').checked||!b.done);
+ if(!list.length){$('batches').innerHTML='<p class="small">'+(S.batches.length?'No open batches. Tick “Show finished batches” to see older ones.':'No batches logged yet.')+'</p>';return}
+ $('batches').innerHTML=list.map(b=>{const i=S.batches.indexOf(b),u=useBy(b),left=u-now,state=b.done?'':left<0?'bad':left<12*36e5?'out':'ok';
+  const status=b.done?'<span class="pill">Finished</span>':left<0?'<span class="pill bad">Past use-by by '+span(left)+'. Do not use</span>':left<12*36e5?'<span class="pill warn">Use within '+span(left)+'</span>':'<span class="pill ok">'+span(left)+' left</span>';
+  const outFor=b.out&&!b.done?'<span class="pill">Out of fridge '+span(now-new Date(b.out))+'</span>':'';
+  return '<div class="card '+state+'"><div class="top"><div><b>'+esc(b.type)+'</b> · '+b.qty+' '+(b.type==='Focaccia'?'focaccias':'balls')+(b.by?' · '+esc(b.by):'')+'</div><div>'+status+outFor+'</div></div>'+
+  '<p class="stats">Made '+when(new Date(b.made))+' · use by '+when(u)+' ('+b.hours+'h)</p>'+
+  '<div class="form"><label>Into fridge °C<input type="number" step="0.1" inputmode="decimal" data-b="'+i+'" data-k="fridge" value="'+esc(b.fridge)+'"></label><label>Out of fridge<input type="datetime-local" data-b="'+i+'" data-k="out" value="'+esc(b.out)+'"></label><label>Used<input type="number" min="0" inputmode="numeric" data-b="'+i+'" data-k="used" value="'+esc(b.used)+'"></label><label>Thrown away<input type="number" min="0" inputmode="numeric" data-b="'+i+'" data-k="wasted" value="'+esc(b.wasted)+'"></label></div>'+
+  '<p class="no-print" style="margin:10px 0 0"><button class="ghost" data-now="'+i+'">Out of fridge now</button> <button class="ghost" data-done="'+i+'">'+(b.done?'Reopen':'Mark finished')+'</button> <button class="del" data-bdel="'+i+'" aria-label="Delete batch">×</button></p></div>'}).join('');
+ document.querySelectorAll('[data-b]').forEach(el=>el.onchange=()=>{S.batches[+el.dataset.b][el.dataset.k]=el.value;save();drawBatches()});
+ document.querySelectorAll('[data-now]').forEach(el=>el.onclick=()=>{S.batches[+el.dataset.now].out=local(new Date());save();drawBatches()});
+ document.querySelectorAll('[data-done]').forEach(el=>el.onclick=()=>{let b=S.batches[+el.dataset.done];b.done=!b.done;save();drawBatches()});
+ document.querySelectorAll('[data-bdel]').forEach(el=>el.onclick=()=>{if(!confirm('Delete this batch record?'))return;S.batches.splice(+el.dataset.bdel,1);save();drawBatches()})
+}
+$('showDone').onchange=drawBatches;setInterval(()=>{if(!$('batches').closest('section').hidden&&!document.activeElement.closest('#batches'))drawBatches()},60000);
+// ---------- Export ----------
+$('export').onclick=()=>{
+ const q=v=>{let s=String(v??'');if(/^\s*[=+@-]/.test(s)&&!/^[-+]?[0-9.]+$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ const rows=[['Market tally'],['Date','Where','Setup','Weather','Dough brought','Dough left',...names.flatMap(n=>[n+' sold',n+' wasted',n+' sold out']),'Focaccias brought','Focaccias sold','Focaccias wasted','Boxes','Plates','Sold out at','Notes']];
+ S.markets.forEach(m=>rows.push([m.date,m.place,m.setup,m.weather,m.brought,m.left,...names.flatMap((_,i)=>[m.sold[i],m.waste[i],m.out[i]?'yes':'']),m.fbrought,m.fsold,m.fwaste,m.boxes,m.plates,m.soldout,m.notes]));
+ rows.push([],['Dough batches'],['Type','Made','Quantity','Made by','Use within (h)','Use by','Into fridge °C','Out of fridge','Used','Thrown away','Finished']);
+ S.batches.forEach(b=>rows.push([b.type,b.made,b.qty,b.by,b.hours,local(useBy(b)),b.fridge,b.out,b.used,b.wasted,b.done?'yes':'']));
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Market-records-'+isoDay(new Date())+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+blank();resetBatchForm();drawMarkets();
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></html>

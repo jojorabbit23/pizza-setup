@@ -1,0 +1,74 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Allergen chart • Pizza Setup</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#152238"><link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f1df;color:#18243a;font:16px/1.42 system-ui,sans-serif}header{background:#152238;color:#fff3d3;border-bottom:5px solid #d34b30}header div,main{max-width:1250px;margin:auto;padding:18px 3%}header div,.bar,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}strong.logo{font:italic 1000 26px Arial;letter-spacing:-1px;text-shadow:2px 2px #a42e1e;margin-right:auto}a{color:#174c73}header a{color:inherit;text-decoration:none;font:700 14px monospace;padding:7px}h1,h2,p{margin:0 0 10px}h1{font:900 clamp(28px,4vw,42px)/1.04 Arial;letter-spacing:-1.4px;margin-top:9px}h2{font-size:19px;margin-top:16px}small,.small{font-size:14px}.bar{justify-content:space-between;margin:6px 0 14px}.strip{background:#fff0c5;padding:11px 14px;border-left:5px solid #b84828;margin:12px 0}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #a4adac;border-radius:4px;padding:7px;min-width:0;background:white}button,select{cursor:pointer}button{background:#172941;color:white;font:700 14px monospace;border:0;padding:11px}button:hover,button:focus-visible{background:#a03220}button.gold{background:#ffca57;color:#1d2836}label{font-size:14px;font-weight:650;display:block}input,textarea{display:block;width:100%;font-weight:400}textarea{resize:vertical}table{width:100%;border-spacing:0;font-size:14px;background:#fffcf4}th,td{padding:6px;border-right:1px solid #dcdacf;border-bottom:1px solid #dcdacf;text-align:left}th{background:#eae5d6}thead th{background:#223553;color:white;position:sticky;top:0;z-index:2}tbody th{position:sticky;left:0;z-index:1}thead th:first-child{left:0;z-index:3}.scroll{overflow:auto;max-height:69vh;border:1px solid #c9c8bc}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:12px 0}.print{display:none}#saved{font-size:13px;font-weight:bold}footer{font-size:13px;margin:20px 0 35px}details{margin:12px 0}summary{font-weight:bold;cursor:pointer}
+@media print{@page{size:A4 landscape;margin:9mm}body{color:black;background:white;font-size:9pt}header,nav,button,.screen,details,#saved,footer{display:none!important}main{padding:0;max-width:none}h1{font-size:18pt;margin:0}h2{font-size:11pt;margin:6px 0}.bar,.grid,.strip,p{margin:4px 0}.strip{padding:4px}.scroll{overflow:visible;max-height:none;border:0}table{font-size:8pt;table-layout:fixed;min-width:0!important}th,td{padding:3px!important;border:1px solid #777;color:black!important;position:static!important;overflow-wrap:anywhere}tr{break-inside:avoid}thead{display:table-header-group}input,textarea,select{display:none!important}.print{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400;min-height:1em}label,small,.small{font-size:8pt}.grid{grid-template-columns:repeat(4,1fr);gap:6px}.grid .print{border-bottom:1px solid #777;min-height:16px}*{print-color-adjust:exact}}
+table{min-width:955px}td select{padding:4px;width:100%;border:0;font-size:14px;background:transparent;color:inherit;opacity:1;-webkit-text-fill-color:currentColor}td select:disabled{appearance:none;cursor:default;text-align:center}td{padding:2px;text-align:center}td[data-flag="0"]{background:#fff0bd;color:#714807}td[data-flag="1"]{background:#f8c4b6;color:#781d12;font-weight:bold}td[data-flag="2"]{background:#f3d4aa;color:#67330a}td[data-flag="3"]{background:#e1ebed}#evidence textarea{height:74px}#matrix th{min-width:120px}#matrix th:first-child{width:16%}@media print{#matrix th{min-width:0}#matrix td,#matrix th{padding:2px!important}#evidence .print{min-height:23px;border-bottom:1px solid #888}}
+</style>
+<header><div><strong class="logo">PIZZA SETUP</strong><a href="Pizza%20Setup.html">Guide</a><a href="Checklists.html">Checklists</a><a href="Allergens.html">Allergens</a><a href="Temperatures.html">Temperatures</a><a href="Records.html">Records</a><a href="Compliance.html">Compliance</a></div></header>
+<main><div class="bar"><h1>Allergen chart</h1><nav><button onclick="window.print()">Print / Save PDF</button><button class="gold" id="export">CSV download</button></nav></div>
+<p><b>Ask which ingredients the customer needs to avoid.</b> Choose an allergen to compare all six options. Check today’s labels, recipes and shared equipment before answering.</p>
+<div class="strip" id="status"></div>
+<div class="bar screen"><label>Show allergen &nbsp;<select id="filter"><option>All 14 groups</option></select></label><button id="edit">Edit after checking labels</button></div>
+<div class="scroll"><table id="matrix"><thead><tr id="head"><th>Allergen</th></tr></thead><tbody id="body"></tbody></table></div>
+<p class="small"><b>Contains</b> = recipe ingredient. <b>May contain</b> = possible traces. <b>Check</b> = unresolved. <b>Not listed</b> = absent from the labels checked. This does not guarantee an allergen-free meal.</p>
+<div class="grid" id="review"></div>
+<h2>What to check</h2>
+<p class="small">Check both dough recipes for wheat and other cereals. Check all cheeses for milk and other ingredients. For 3 Meats 3 Cheeses, check the <b>Parma ham, salami and chorizo</b> labels separately, including seasonings. Record the products used for each meat and cheese below. Check the tomato sauce for the pizza separately. Check the chutney and any seeds or garnishes. Focaccia follows the matching pizza toppings without a tomato base. The sauce itself may still contain tomato.</p>
+<p class="small">Record the specific cereal or nut, supplier, batch, substitutions and shared equipment risks below. Sulphites are declarable above 10 mg/kg or 10 mg/litre in the finished food. Flour dust, boards and shared cutters can transfer allergens. If you cannot confirm a dish is suitable, tell the customer and ask the lead before accepting the order.</p>
+<div id="evidence"></div>
+<p class="small">Review after every ingredient or supplier change. <a href="https://www.gov.uk/understanding-food-labelling/allergen-labelling" target="_blank" rel="noopener">UK allergen guidance</a></p>
+
+<footer><p id="saved" role="status"></p>Records stay in this browser on this device. Download a copy after changes and before moving the file or clearing browser data. Keep signed records according to your food safety plan.</footer></main>
+<script>
+const $=id=>document.getElementById(id),today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+let key='',state={},failed=false;const memory=new Map();
+function read(fresh){if(memory.has(key))return memory.get(key);try{return JSON.parse(localStorage.getItem(key))||fresh}catch{failed=true;return fresh}}
+function save(){memory.set(key,state);try{localStorage.setItem(key,JSON.stringify(state));failed=false;memory.delete(key)}catch{failed=true}
+ $('saved').textContent=failed?'Browser storage unavailable. Download or print before closing.':'Saved in this browser · '+new Date().toLocaleTimeString('en-GB')}
+function csv(rows,file){let quote=v=>{let s=String(v??'');if(/^\s*[=+@-]/.test(s)&&!/^[-+]?[0-9.]+$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+let blob=new Blob(['\uFEFF'+rows.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function field(parent,obj,k,type,title,onChange=()=>{}){
+ let el=document.createElement(type==='textArea'?'textarea':Array.isArray(type)?'select':'input');
+ if(el.tagName==='INPUT'){el.type=type;if(type==='number')el.step='0.1'}
+ if(Array.isArray(type))type.forEach(t=>el.add(new Option(t,t)));
+ el.setAttribute('aria-label',title);el.value=obj[k]??'';let span=document.createElement('span');span.className='print';span.textContent=el.value;
+ el.oninput=()=>{obj[k]=el.value;span.textContent=el.value;onChange(el);save()};parent.append(el,span);return el
+}
+function labelled(id,obj,k,type,title,callback){let label=document.createElement('label');label.textContent=title;$(id).append(label);return field(label,obj,k,type,title,callback)}
+const groups=['Cereals containing gluten','Crustaceans','Eggs','Fish','Lupin','Milk','Molluscs','Mustard','Tree nuts','Peanuts','Sesame','Soya','Sulphites','Celery'];
+const dishes=['Margherita','3 Meats 3 Cheeses','Goat’s cheese & onion'].flatMap(n=>['Pizza · '+n,'Focaccia · '+n]);
+const flags=['Check','Contains','May contain','Not listed'];
+key='pizza-allergens-meats-v3';
+let oldChart=null;
+try{oldChart=JSON.parse(localStorage.getItem('pizza-allergens-ham-v2'))||JSON.parse(localStorage.getItem('pizza-allergens-v1'))}catch{}
+const initial=groups.map((g,i)=>dishes.map((d,j)=>[2,3].includes(j)?(g==='Milk'?'Contains':'Check'):(oldChart?.cells?.[i]?.[j]??(g==='Milk'?'Contains':'Check'))));
+state=read({cells:initial,lead:'',date:'',version:'',notes:oldChart?.notes?'Previous review notes — recheck for the current menu. '+oldChart.notes:''});
+let editing=false;
+function status(){
+ const n=state.cells.flat().filter(v=>v==='Check').length;
+ $('status').textContent=(n||!state.lead.trim()||!state.date||!state.version.trim()?'DRAFT · '+n+' checks outstanding. Confirm labels and record the reviewer, date and recipe version. ':'Review recorded · '+state.date+'. ')+ 'Milk is marked from the planned dairy cheeses. Other ingredients and traces depend on the products used. Never guess.';
+}
+dishes.forEach(d=>{let th=document.createElement('th');th.textContent=d;$('head').append(th)});
+groups.forEach((g,i)=>{
+ $('filter').add(new Option(g,String(i)));
+ let tr=$('body').insertRow();let th=document.createElement('th');th.textContent=g;th.scope='row';tr.append(th);
+ dishes.forEach((d,j)=>{
+ let cell=tr.insertCell();let el=field(cell,state.cells[i],j,flags,g+' in '+d,()=>{cell.dataset.flag=flags.indexOf(el.value);state.date='';reviewDate.value='';reviewDate.nextSibling.textContent='';status()});
+ el.disabled=true;cell.dataset.flag=flags.indexOf(el.value)
+ })
+});
+$('filter').onchange=()=>Array.from($('body').rows).forEach((tr,i)=>tr.hidden=$('filter').selectedIndex>0&&i!==+$('filter').value);
+labelled('review',state,'lead','text','Checked by',status);
+const reviewDate=labelled('review',state,'date','date','Review date',status);
+labelled('review',state,'version','text','Recipe / supplier version',status);
+labelled('evidence',state,'notes','textArea','Ingredient sources and cross-contact notes');
+function lock(){document.querySelectorAll('#matrix select,#review input,#evidence textarea').forEach(el=>el.disabled=!editing);$('edit').textContent=editing?'Finish editing':'Edit after checking labels';status()}
+$('edit').onclick=()=>{editing=!editing;lock()};lock();
+window.onbeforeprint=()=>{for(let tr of $('body').rows)tr.hidden=false};
+window.onafterprint=()=>$('filter').onchange();
+$('export').onclick=()=>csv([['Pizza Setup', $('status').textContent],['3 Meats 3 Cheeses','Parma ham, salami and chorizo. Check each product and the cheese blend.'],['Allergen',...dishes],...groups.map((g,i)=>[g,...state.cells[i]]),['Checked by',state.lead],['Review date',state.date],['Version',state.version],['Notes',state.notes],['Not listed does not guarantee allergen-free. Check for cross-contact.']],'Allergens-'+today());
+if(failed)$('saved').textContent='No browser storage. Export after editing.';
+
+window.addEventListener?.('storage',e=>{if(e.key===key){if(!editing)window.location.reload();else $('status').textContent='Another tab changed this chart. Pause and compare records with the person in charge before using it.'}});
+
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></html>

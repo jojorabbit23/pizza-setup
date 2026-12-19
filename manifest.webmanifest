@@ -1,0 +1,10 @@
+{
+  "name": "Pizza Setup",
+  "short_name": "Pizza Setup",
+  "start_url": "Pizza%20Setup.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111928",
+  "theme_color": "#152238",
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}

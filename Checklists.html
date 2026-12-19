@@ -1,0 +1,214 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checklists • Pizza Setup</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#152238"><link rel="icon" href="icon.svg">
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f7f1df;color:#18243a;font:16px/1.42 system-ui,sans-serif}header{background:#152238;color:#fff3d3;border-bottom:5px solid #d34b30}header div,main{max-width:1250px;margin:auto;padding:18px 3%}header div,.bar,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}strong.logo{font:italic 1000 26px Arial;letter-spacing:-1px;text-shadow:2px 2px #a42e1e;margin-right:auto}a{color:#174c73}header a{color:inherit;text-decoration:none;font:700 14px monospace;padding:7px}header a[aria-current]{border-bottom:3px solid #ffca57}h1,h2,h3,p{margin:0 0 10px}h1{font:900 clamp(28px,4vw,42px)/1.04 Arial;letter-spacing:-1.4px;margin-top:9px}h2{font-size:21px;margin-top:8px}h3{font:800 13px monospace;letter-spacing:.08em;text-transform:uppercase;color:#8f3a24;margin:22px 0 4px}small,.small{font-size:14px}.bar{justify-content:space-between;margin:6px 0 14px}.strip{background:#fff0c5;padding:11px 14px;border-left:5px solid #b84828;margin:12px 0}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #a4adac;border-radius:4px;padding:7px;min-width:0;background:white}button,select{cursor:pointer}button{background:#172941;color:white;font:700 14px monospace;border:0;padding:11px}button:hover,button:focus-visible{background:#a03220}button.gold,button.on{background:#ffca57;color:#1d2836}textarea{width:100%;resize:vertical}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0 16px;align-items:end}.controls label{font-size:14px;font-weight:650;display:block}.controls input,.controls select{display:block;width:100%}.seg{display:flex;gap:4px}.seg button{flex:1;padding:9px 6px}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:3px solid #172941;margin-top:8px}#tabs button{border-radius:4px 4px 0 0;background:#d8d2c0;color:#18243a;padding:11px 14px}#tabs button.on{background:#172941;color:#fff3d3}#tabs b{display:inline-block;min-width:3.2em;margin-left:6px;font-size:12px;padding:1px 6px;border-radius:9px;background:#ffffff70;text-align:center}#tabs button.on b{background:#ffca57;color:#1d2836}#tabs button.full b{background:#3d8a5f;color:white}
+section{background:#fffcf4;border:1px solid #d8d4c4;border-top:0;padding:4px 18px 18px}section[hidden]{display:none}
+.item{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid #ece6d4}.item input[type=checkbox]{width:22px;height:22px;accent-color:#2f7a52;margin:0}.item span{font-size:15.5px}.item em{display:block;font-style:normal;font-size:13px;color:#5d6575}.item:has(:checked) span{color:#2f6b49;text-decoration:line-through;text-decoration-color:#2f6b4980}.qty{font:700 14px monospace;background:#f2ead4;padding:4px 9px;border-radius:4px;white-space:nowrap;text-align:right}
+.ing{grid-template-columns:28px 1fr auto 150px}.ing input[type=date]{width:100%;font-size:14px;padding:5px}
+table{width:100%;border-spacing:0;font-size:14px;margin-top:6px}th,td{padding:6px;border-bottom:1px solid #dcdacf;text-align:left}th{background:#223553;color:white;font-weight:600}td input[type=checkbox]{width:20px;height:20px;accent-color:#2f7a52}td input[type=time],td input[type=number],td input[type=text]{width:100%;max-width:120px}.scroll{overflow:auto}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0}.counts label{font-size:14px;font-weight:650}.counts input{display:block;width:100%}
+.recipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 14px;margin:8px 0}.recipe label{font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}.recipe input{width:90px}
+details{margin:14px 0}summary{font-weight:bold;cursor:pointer}#saved{font-size:13px;font-weight:bold}footer{font-size:13px;margin:20px 0 35px}.done-note{color:#2f6b49;font-weight:700}
+@media(max-width:640px){header strong.logo{width:100%}.ing{grid-template-columns:28px 1fr auto}.ing input[type=date]{grid-column:2/4}section{padding:4px 10px 14px}#tabs button{padding:9px 9px;font-size:13px}}
+@media print{@page{size:A4;margin:10mm}body{background:white;color:black;font-size:10pt}header,nav,.no-print,#tabs,footer,details,button{display:none!important}main{padding:0;max-width:none}section,section[hidden]{display:block!important;border:0;padding:0;break-before:page}section:first-of-type{break-before:auto}.item{padding:4px 2px;break-inside:avoid}.item span{text-decoration:none!important;color:black!important}.qty{background:none;border:1px solid #999}*{print-color-adjust:exact}input{border:0;border-bottom:1px solid #777;border-radius:0}}
+</style>
+<header><div><strong class="logo">PIZZA SETUP</strong><a href="Pizza%20Setup.html">Guide</a><a href="Checklists.html" aria-current="page">Checklists</a><a href="Allergens.html">Allergens</a><a href="Temperatures.html">Temperatures</a><a href="Records.html">Records</a><a href="Compliance.html">Compliance</a></div></header>
+<main>
+<div class="bar"><h1>Checklists</h1><nav><button onclick="window.print()">Print / Save PDF</button><button class="gold" id="export">CSV download</button></nav></div>
+<div class="controls">
+ <label>Market date<input id="day" type="date"></label>
+ <div class="no-print"><label>&nbsp;</label><div class="seg"><button id="prev">◀ Day</button><button id="today">Today</button><button id="next">Day ▶</button></div></div>
+ <div><label>Setup</label><div class="seg" id="setupSeg"><button data-setup="crew">Crew</button><button data-setup="solo">Solo</button></div></div>
+ <label>Expected pizzas<input id="covers" type="number" min="0" max="999" step="1" inputmode="numeric"></label>
+ <label id="focWrap">Focaccias<input id="foc" type="number" min="0" max="999" step="1" inputmode="numeric"></label>
+ <label>Spare stock %<input id="buffer" type="number" min="0" max="100" step="5" inputmode="numeric"></label>
+</div>
+<div id="tabs" role="tablist"></div>
+<div id="sections"></div>
+<footer><p id="saved" role="status"></p>Ticks save as you go, for each date, in this browser on this device. Download or print a copy before clearing browser data. Quantities are planning estimates: change the recipe amounts to match your own recipes.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const prefix='pizza-checks-v1-',recipeKey='pizza-recipe-amounts-v1';
+const names=['Margherita','3 Meats 3 Cheeses','Goat’s cheese & onion'];
+// Per-pizza amounts in grams (or ml). Starting estimates for a 10–12 inch pizza.
+const recipeFields=[['dough','Dough ball weight (g)',250],['sauce','Tomato sauce per pizza (g)',80],['margCheese','Three-cheese mix, Margherita (g)',120],['basil','Basil per Margherita (g)',2],['meat','Each meat, 3 Meats (g)',30],['meatCheese','Cheese, 3 Meats 3 Cheeses (g)',100],['chutney','Onion chutney (g)',60],['goat','Goat’s cheese (g)',90],['focShare','Focaccia toppings vs a pizza (%)',60],['oil','Olive oil per focaccia (ml)',15],['dust','Dusting flour or semolina per pizza (g)',10]];
+let R={};try{R=JSON.parse(localStorage.getItem(recipeKey))||{}}catch{}
+recipeFields.forEach(([k,,v])=>{if(!(+R[k]>=0)||R[k]==='')R[k]=v});
+let key='',S={},failed=false,tab='equip';
+const mem=new Map();
+function planDefaults(){try{return JSON.parse(localStorage.getItem('pizza-plan-defaults'))||{}}catch{return {}}}
+function fresh(){let s='crew';try{s=localStorage.getItem('pizza-setup')==='solo'?'solo':'crew'}catch{}const d=planDefaults(),use=d.setup===s;
+ return {setup:s,covers:use&&d.covers?d.covers:60,foc:use&&d.foc?d.foc:60,buffer:10,mix:use&&Array.isArray(d.mix)?d.mix.slice():[40,30,30],ticks:{},vals:{},hourly:Array.from({length:6},()=>({})),notes:'',by:''}}
+function save(){mem.set(key,S);try{localStorage.setItem(key,JSON.stringify(S));localStorage.setItem('pizza-setup',S.setup);failed=false;mem.delete(key)}catch{failed=true}
+ $('saved').textContent=failed?'Browser storage unavailable. Download or print before closing.':'Saved in this browser · '+new Date().toLocaleTimeString('en-GB')}
+const solo=()=>S.setup==='solo',up=(n,b=S.buffer)=>Math.ceil(n*(1+b/100));
+function split(n){let a=S.mix.map(p=>Math.floor(n*p/100)),left=n-a.reduce((x,y)=>x+y,0);for(let i=0;left>0;i=(i+1)%3,left--)a[i]++;return a}
+function weight(g){g=Math.ceil(g);return g>=1000?(Math.ceil(g/100)/10).toFixed(1)+' kg':g+' g'}
+function plan(){
+ const p=split(+S.covers||0),f=solo()?[0,0,0]:split(+S.foc||0),share=R.focShare/100,eq=k=>p[k]+f[k]*share;
+ return {p,f,eq,pizzas:+S.covers||0,foc:solo()?0:+S.foc||0}
+}
+// ---------- Lists ----------
+// Each entry: [id, text, note, quantity function or '', which setup ('' = both)]
+const equipment=[
+['Cooking',[
+ ['ovens','Pizza ovens A and B','Clean inside, stone intact, feet stable','2',''],
+ ['stands','Oven stands or a heat-proof surface for each oven','','2',''],
+ ['lpg','LPG cylinders','One per oven, plus a full spare','3',''],
+ ['regs','Regulators and hoses','In date, no cracks or kinks, clips tight','2',''],
+ ['leak','Leak-test spray','','',''],
+ ['peels','Launching peel and turning peel','','',''],
+ ['brush','Oven brush','','',''],
+ ['probe','Probe thermometer, spare battery and probe wipes','','','']]],
+['Prep',[
+ ['tables','Tables: stretch, dress, bake, serve','','4',''],
+ ['doughTrays','Teal dough trays with lids','15 dough balls per tray',()=>{let n=up(plan().pizzas);return solo()?String(Math.ceil(Math.ceil(n/2)/15)+Math.ceil(Math.floor(n/2)/15)):String(Math.ceil(n/15))},''],
+ ['focTrays','Red focaccia trays with lids','15 per tray',()=>String(Math.ceil(up(plan().foc)/15)),'crew'],
+ ['tins','Focaccia tins','Focaccias arrive risen in these',()=>String(up(plan().foc)),'crew'],
+ ['scraper','Dough scraper and dusting tub','','',''],
+ ['tubs','Topping tubs with lids, spoons and a sauce ladle','','',''],
+ ['cool','Coolbox or fridge with its own thermometer','Ice packs frozen the night before','',''],
+ ['mixer','Mixer (only if mixing dough on site)','','','']]],
+['Serving',[
+ ['cutters','Pizza cutters and a chopping board','','2',''],
+ ['boards','Slice boards','One per flavour','3','crew'],
+ ['plates','Large paper plates','',()=>solo()?String(up(plan().pizzas,15)):'Enough for slices and focaccias',''],
+ ['boxes','Pizza boxes',()=>planDefaults().boxShare>0&&solo()?'Based on your market records, plus a margin':'Fewer than plates. Record markets to tune this',()=>{let d=planDefaults(),share=d.setup==='solo'&&d.boxShare>0?Math.min(1,d.boxShare*1.2):.3;return solo()?String(Math.ceil(plan().pizzas*share)):''},''],
+ ['napkins','Napkins','','',''],
+ ['price','Price board',()=>solo()?'Shows the box charge':'','',''],
+ ['allergenSign','Allergen notice and printed allergen chart','','',''],
+ ['card','Card reader charged, plus a power bank','','',''],
+ ['float','Cash float','','',''],
+ ['custBin','Bin for customers','','','']]],
+['Hygiene',[
+ ['handwash','Handwash station: hot water, liquid soap, paper towels','Hand gel does not replace handwashing for open food','',''],
+ ['washbowl','Separate bowl for washing equipment','','',''],
+ ['water','Fresh water containers','','',''],
+ ['sanitiser','Food-safe sanitiser (BS EN 1276 or 13697)','Check the contact time on the label','',''],
+ ['roll','Blue roll and clean cloths','','',''],
+ ['gloves','Disposable gloves, aprons, hair ties or hats','','',''],
+ ['bags','Bin bags and a food waste caddy','','','']]],
+['Safety and paperwork',[
+ ['fire','Fire extinguisher suitable for the equipment, and a fire blanket','','',''],
+ ['firstaid','First aid kit with burn gel','','',''],
+ ['gazebo','Gazebo, leg weights and ground mat','','',''],
+ ['lights','Lighting for evening markets','','',''],
+ ['gascert','Gas safety certificate (copy)','Event organisers may ask to see it','',''],
+ ['docs','Food hygiene certificates, registration and insurance (copies)','','',''],
+ ['phone','Phone charged, with this app, the temperature log and allergen chart','','','']]]];
+const opening=[
+['Pitch and gas',[
+ ['site','Ovens set up with the clearances in their manuals, on a stable heat-proof surface','',''],
+ ['cyl','Cylinders upright, secured and outside the gazebo','',''],
+ ['leaktest','Connections leak-tested before lighting','',''],
+ ['light','Both ovens lit and heating','','']]],
+['Hygiene',[
+ ['hw','Handwash station set up with hot water, soap and towels','',''],
+ ['fit','Everyone fit to work: no sickness or diarrhoea in the last 48 hours','',''],
+ ['dress','Hair tied back, aprons on, cuts covered with blue plasters','',''],
+ ['clean','Tables, boards, cutters and utensils cleaned and sanitised','','']]],
+['Food and records',[
+ ['fridge','Coolbox or fridge reading recorded on the temperature log','Aim for 5°C or colder. 8°C is the legal limit',''],
+ ['probecheck','Probe thermometer checked in iced water (should read close to 0°C)','',''],
+ ['labels','Ingredient labels match the allergen chart; use-by dates in date','',''],
+ ['signs','Allergen notice and price board on display',()=>solo()?'Price board shows the box charge':'',''],
+ ['roles','Agreed who answers allergy questions and who records temperatures','','crew'],
+ ['chart','Allergen chart within reach of the counter','','solo'],
+ ['pay','Card reader on and cash float counted','','']]]];
+const closing=[
+['Food',[
+ ['waste','Unused stock counted and waste recorded below','',''],
+ ['keep','Food to keep goes straight into the coolbox; anything held at an unknown temperature is thrown away','','']]],
+['Equipment',[
+ ['gasoff','Gas turned off at the cylinder, then at each oven','',''],
+ ['cooled','Ovens left to cool fully before packing','',''],
+ ['washed','Tools, trays, tables and boards cleaned and sanitised (leave sanitiser for its contact time)','',''],
+ ['packed','Cylinders transported upright and secured','','']]],
+['Pitch',[
+ ['rubbish','Rubbish removed and pitch checked','',''],
+ ['faults','Faults and supplies to replace written below','',''],
+ ['records','Temperature log signed off by the shift lead','','']]]];
+const hourlyCols=[['time','Time','time'],['temp','Coolbox °C','number'],['wiped','Surfaces sanitised','check'],['hands','Handwash stocked','check'],['bins','Bins OK','check'],['gas','Gas and ovens OK','check'],['init','Initials','text']];
+function ingredients(){
+ const P=plan(),u=v=>up(v),rows=[];
+ rows.push(['i-dough','Pizza dough balls',R.dough+' g each',String(u(P.pizzas))]);
+ if(!solo())rows.push(['i-foc','Focaccia squares, risen in tins','',String(u(P.foc))]);
+ rows.push(['i-sauce','Tomato sauce','Margherita and 3 Meats pizzas',weight(u((P.p[0]+P.p[1])*R.sauce))]);
+ rows.push(['i-mcheese','Three-cheese mix','Margherita',weight(u(P.eq(0)*R.margCheese))]);
+ rows.push(['i-basil','Fresh basil','Margherita',weight(u(P.eq(0)*R.basil))]);
+ for(let [id,n] of [['i-parma','Parma ham'],['i-salami','Salami'],['i-chorizo','Chorizo']])rows.push([id,n,'3 Meats 3 Cheeses, chopped',weight(u(P.eq(1)*R.meat))]);
+ rows.push(['i-meatcheese','Cheeses for 3 Meats 3 Cheeses','',weight(u(P.eq(1)*R.meatCheese))]);
+ rows.push(['i-chutney','Caramelised onion chutney','Goat’s cheese & onion',weight(u(P.eq(2)*R.chutney))]);
+ rows.push(['i-goat','Goat’s cheese','Goat’s cheese & onion',weight(u(P.eq(2)*R.goat))]);
+ rows.push(['i-oil','Olive oil',solo()?'For finishing':'For focaccias and finishing',solo()?'1 bottle':Math.ceil(u(P.foc*R.oil)/100)/10+' L']);
+ rows.push(['i-dust','Flour or semolina for dusting','',weight(u(P.pizzas*R.dust))]);
+ return rows
+}
+// ---------- Rendering ----------
+const tabs=[['equip','Equipment'],['ingred','Ingredients'],['open','Opening'],['service','During service'],['close','Close-down']];
+const pick=v=>typeof v==='function'?v():v;
+function show(list){return list.filter(i=>!i[i.length-1]||i[i.length-1]===S.setup)}
+function check(id,text,note,qty){return '<label class="item"><input type="checkbox" data-tick="'+id+'" '+(S.ticks[id]?'checked':'')+'><span>'+text+(note?'<em>'+note+'</em>':'')+'</span>'+(qty?'<span class="qty">'+qty+'</span>':'<span></span>')+'</label>'}
+function groupList(groups,withQty){return groups.map(([g,items])=>{let rows=show(items);return rows.length?'<h3>'+g+'</h3>'+rows.map(i=>withQty?check(i[0],i[1],pick(i[2]),pick(i[3])):check(i[0],i[1],pick(i[2]),'')).join(''):''}).join('')}
+function ids(t){
+ if(t==='equip')return equipment.flatMap(g=>show(g[1]).map(i=>i[0]));
+ if(t==='open')return opening.flatMap(g=>show(g[1]).map(i=>i[0]));
+ if(t==='close')return closing.flatMap(g=>show(g[1]).map(i=>i[0]));
+ if(t==='ingred')return ingredients().map(i=>i[0]);
+ return S.hourly.flatMap((r,i)=>r.time?hourlyCols.filter(c=>c[2]==='check').map(c=>'h'+i+c[0]):[])
+}
+function count(t){let list=ids(t);if(t==='service')return [S.hourly.reduce((n,r)=>n+hourlyCols.filter(c=>c[2]==='check'&&r[c[0]]).length,0),list.length];return [list.filter(i=>S.ticks[i]).length,list.length]}
+function renderTabs(){$('tabs').innerHTML=tabs.map(([k,n])=>{let [a,b]=count(k);return '<button role="tab" data-tab="'+k+'" aria-selected="'+(tab===k)+'" class="'+(tab===k?'on ':'')+(b&&a===b?'full':'')+'">'+n+'<b>'+a+'/'+b+'</b></button>'}).join('');
+ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderTabs();document.querySelectorAll('#sections section').forEach(s=>s.hidden=s.dataset.tab!==tab)})}
+function render(){
+ document.querySelectorAll('#setupSeg button').forEach(b=>b.classList.toggle('on',b.dataset.setup===S.setup));
+ $('covers').value=S.covers;$('foc').value=S.foc;$('buffer').value=S.buffer;$('focWrap').hidden=solo();
+ const P=plan(),mixRow='<div class="counts no-print">'+names.map((n,i)=>'<label>'+n+' %<input type="number" min="0" max="100" step="5" data-mix="'+i+'" value="'+S.mix[i]+'"></label>').join('')+'</div>';
+ const sections={
+ equip:'<h2>Equipment</h2><p class="small">Pack and tick before leaving. Quantities follow the expected pizzas'+(solo()?'':' and focaccias')+' plus spare stock.</p>'+groupList(equipment,true),
+ ingred:'<h2>Ingredients</h2><p class="small">Planned for '+P.pizzas+' pizzas ('+names.map((n,i)=>P.p[i]+' '+n).join(', ')+')'+(solo()?'':' and '+P.foc+' focaccias')+', plus '+S.buffer+'% spare. Tick when packed and note the earliest use-by date.</p>'+mixRow+
+  ingredients().map(([id,n,note,q])=>'<div class="item ing"><input type="checkbox" aria-label="'+n+' packed" data-tick="'+id+'" '+(S.ticks[id]?'checked':'')+'><span>'+n+(note?'<em>'+note+'</em>':'')+'</span><span class="qty">'+q+'</span><input type="date" aria-label="'+n+' use-by" data-val="'+id+'-use" value="'+(S.vals[id+'-use']||'')+'"></div>').join('')+
+  '<details class="no-print"><summary>Recipe amounts used for these quantities</summary><p class="small">Starting estimates for a 10–12 inch pizza. Change them to your weighed recipe. These are kept for every date.</p><div class="recipe">'+recipeFields.map(([k,l])=>'<label>'+l+'<input type="number" min="0" step="1" data-recipe="'+k+'" value="'+R[k]+'"></label>').join('')+'</div></details>',
+ open:'<h2>Opening checks</h2><p class="small">Before the first order.</p>'+groupList(opening,false),
+ service:'<h2>During service</h2><p class="small">Fill in one row about every hour. Probe the first pizza from each oven and record it on the <a href="Temperatures.html">temperature log</a>. Wash hands after handling money, bins or breaks.</p><div class="scroll"><table><thead><tr>'+hourlyCols.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+S.hourly.map((r,i)=>'<tr>'+hourlyCols.map(([k,,t])=>'<td>'+(t==='check'?'<input type="checkbox" aria-label="'+k+' row '+(i+1)+'" data-hour="'+i+'" data-col="'+k+'" '+(r[k]?'checked':'')+'>':'<input type="'+t+'" aria-label="'+k+' row '+(i+1)+'" data-hour="'+i+'" data-col="'+k+'" value="'+(r[k]||'')+'"'+(t==='number'?' step="0.1"':'')+'>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="no-print"><button id="addRow">+ Add row</button></p>',
+ close:'<h2>Close-down</h2>'+groupList(closing,false)+'<h3>End of day counts</h3><div class="counts">'+[['left-dough','Dough balls left'],...(solo()?[]:[['left-foc','Focaccias left']]),['waste','Pizzas wasted'],['used-plates','Plates used'],['used-boxes','Boxes sold']].map(([k,l])=>'<label>'+l+'<input type="number" min="0" step="1" data-val="'+k+'" value="'+(S.vals[k]||'')+'"></label>').join('')+'</div><h3>Faults, supplies to replace and notes</h3><textarea rows="3" data-val="notes" aria-label="Notes">'+(S.vals.notes||'')+'</textarea><div class="counts"><label>Checked by<input type="text" data-val="by" value="'+(S.vals.by||'').replace(/"/g,'&quot;')+'"></label></div>'};
+ $('sections').innerHTML=tabs.map(([k])=>'<section data-tab="'+k+'" '+(k===tab?'':'hidden')+'>'+sections[k]+'</section>').join('');
+ renderTabs();bind()
+}
+function bind(){
+ document.querySelectorAll('[data-tick]').forEach(el=>el.onchange=()=>{S.ticks[el.dataset.tick]=el.checked;save();renderTabs()});
+ document.querySelectorAll('[data-val]').forEach(el=>el.oninput=()=>{S.vals[el.dataset.val]=el.value;save()});
+ document.querySelectorAll('[data-hour]').forEach(el=>el[el.type==='checkbox'?'onchange':'oninput']=()=>{S.hourly[+el.dataset.hour][el.dataset.col]=el.type==='checkbox'?el.checked:el.value;save();renderTabs()});
+ document.querySelectorAll('[data-mix]').forEach(el=>el.onchange=()=>{S.mix[+el.dataset.mix]=Math.max(0,+el.value||0);let t=S.mix.reduce((a,b)=>a+b,0)||1;S.mix=S.mix.map(v=>Math.round(v*100/t));save();render()});
+ document.querySelectorAll('[data-recipe]').forEach(el=>el.onchange=()=>{R[el.dataset.recipe]=Math.max(0,+el.value||0);try{localStorage.setItem(recipeKey,JSON.stringify(R))}catch{};render()});
+ if($('addRow'))$('addRow').onclick=()=>{S.hourly.push({});save();render()}
+}
+function load(day){
+ if(!day)return;$('day').value=day;key=prefix+day;
+ if(mem.has(key))S=mem.get(key);else{let f=fresh();try{S=Object.assign(f,JSON.parse(localStorage.getItem(key))||{})}catch{S=f;failed=true}}
+ render();$('saved').textContent=failed?'Browser storage unavailable. Download or print before closing.':'Showing '+day+'. Ticks save as you go.'
+}
+function move(n){let d=new Date($('day').value+'T12:00:00');d.setDate(d.getDate()+n);load(iso(d))}
+$('day').onchange=e=>load(e.target.value);$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('today').onclick=()=>load(iso(new Date()));
+document.querySelectorAll('#setupSeg button').forEach(b=>b.onclick=()=>{S.setup=b.dataset.setup;save();render()});
+for(let k of ['covers','foc','buffer'])$(k).onchange=e=>{S[k]=Math.max(0,Math.round(+e.target.value||0));save();render()};
+function csv(){
+ let rows=[['Pizza Setup checklists',$('day').value,'Setup',S.setup,'Pizzas',S.covers,'Focaccias',solo()?0:S.foc,'Spare %',S.buffer]];
+ const add=(sec,groups,qty)=>groups.forEach(([g,items])=>show(items).forEach(i=>rows.push([sec,g,i[1],qty?pick(i[3]):'',S.ticks[i[0]]?'Done':''])));
+ rows.push([]);rows.push(['Section','Group','Item','Quantity','Status']);
+ add('Equipment',equipment,true);
+ ingredients().forEach(([id,n,,q])=>rows.push(['Ingredients','',n,q,(S.ticks[id]?'Packed':'')+(S.vals[id+'-use']?' · use by '+S.vals[id+'-use']:'')]));
+ add('Opening',opening,false);
+ S.hourly.forEach(r=>{if(r.time)rows.push(['During service',r.time,'Coolbox '+(r.temp||'?')+'°C',hourlyCols.filter(c=>c[2]==='check').map(c=>c[1]+': '+(r[c[0]]?'yes':'no')).join('; '),r.init||''])});
+ add('Close-down',closing,false);
+ for(let [k,l] of [['left-dough','Dough balls left'],['left-foc','Focaccias left'],['waste','Pizzas wasted'],['used-plates','Plates used'],['used-boxes','Boxes sold'],['notes','Notes'],['by','Checked by']])if(S.vals[k])rows.push(['Close-down','',l,S.vals[k],'']);
+ const q=v=>{let s=String(v??'');if(/^\s*[=+@-]/.test(s)&&!/^[-+]?[0-9.]+$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Checklists-'+$('day').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('export').onclick=csv;
+load(iso(new Date()));
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></html>

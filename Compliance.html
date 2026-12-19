@@ -1,0 +1,128 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compliance • Pizza Setup</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#152238"><link rel="icon" href="icon.svg">
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f7f1df;color:#18243a;font:16px/1.42 system-ui,sans-serif}header{background:#152238;color:#fff3d3;border-bottom:5px solid #d34b30}header div,main{max-width:1250px;margin:auto;padding:18px 3%}header div,.bar,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}strong.logo{font:italic 1000 26px Arial;letter-spacing:-1px;text-shadow:2px 2px #a42e1e;margin-right:auto}a{color:#174c73}header a{color:inherit;text-decoration:none;font:700 14px monospace;padding:7px}header a[aria-current]{border-bottom:3px solid #ffca57}h1,h2,h3,p{margin:0 0 10px}h1{font:900 clamp(28px,4vw,42px)/1.04 Arial;letter-spacing:-1.4px;margin-top:9px}h2{font:800 14px monospace;letter-spacing:.08em;text-transform:uppercase;color:#8f3a24;margin:28px 0 8px;border-bottom:2px solid #d8d4c4;padding-bottom:6px}small,.small{font-size:14px}.bar{justify-content:space-between;margin:6px 0 14px}.strip{background:#fff0c5;padding:11px 14px;border-left:5px solid #b84828;margin:12px 0}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #a4adac;border-radius:4px;padding:7px;min-width:0;background:white}button,select{cursor:pointer}button{background:#172941;color:white;font:700 14px monospace;border:0;padding:11px}button:hover,button:focus-visible{background:#a03220}button.gold{background:#ffca57;color:#1d2836}textarea{width:100%;resize:vertical}label{font-size:13px;font-weight:650;display:block}label input,label select{display:block;width:100%;font-weight:400;font-size:15px}
+#summary{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#summary span{padding:6px 12px;border-radius:20px;font:700 14px monospace;background:#e7e1cf}.ok{background:#cfe8d6!important;color:#1f5a37}.bad{background:#ffd0b5!important;color:#8a2a12}.soon{background:#fff0c5!important;color:#6b4a00}
+#alerts:empty{display:none}#alerts{background:#fff6f1;border:1px solid #e3a58d;border-left:6px solid #c0391b;padding:10px 14px;margin:10px 0}#alerts li{margin:3px 0}
+.card{background:#fffcf4;border:1px solid #d8d4c4;border-left:6px solid #9aa3a6;border-radius:6px;padding:12px 14px;margin:0 0 10px}.card.done{border-left-color:#2f7a52}.card.na{border-left-color:#c9c4b4;opacity:.8}.card.expired{border-left-color:#c0391b;background:#fff6f1}.card.due{border-left-color:#e0a422}
+.top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.top h3{font-size:17px;margin:0}.tag{font:700 11px monospace;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:10px;background:#e7e1cf;white-space:nowrap}.tag.law{background:#223553;color:white}.tag.org{background:#ffe2a3;color:#5b3d00}.tag.good{background:#dfe9e3;color:#1f5a37}
+.card p{font-size:14.5px;margin:6px 0 10px}.fields{display:grid;grid-template-columns:150px 1fr 160px 1.4fr;gap:8px 12px}.badge{font:700 12px monospace;margin-left:6px}.badge.bad{color:#a22c12}.badge.soon{color:#8a5a00}
+.src{font-size:13px;margin-top:6px}
+table{width:100%;border-spacing:0;font-size:14px;background:#fffcf4;border:1px solid #d8d4c4}th,td{padding:5px;border-bottom:1px solid #dcdacf;text-align:left}th{background:#223553;color:white;font-weight:600}td input{width:100%}td.x{width:40px}.del{background:none;color:#8a2a12;padding:4px 8px;font-size:18px}.del:hover{background:#ffd0b5;color:#8a2a12}tr.expired td{background:#ffe0cc}tr.due td{background:#fff3d6}
+#saved{font-size:13px;font-weight:bold}footer{font-size:13px;margin:24px 0 35px}
+@media(max-width:760px){.fields{grid-template-columns:1fr 1fr}.fields label:nth-child(4){grid-column:1/-1}table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:2px solid #d8d4c4;padding:6px 0}td{border:0;padding:3px 6px}td::before{content:attr(data-label);display:block;font:700 11px monospace;text-transform:uppercase;color:#6a5a48}td.x::before{content:none}}
+@media print{@page{size:A4;margin:10mm}body{background:white;color:black;font-size:9.5pt}header,nav,button,footer,.no-print{display:none!important}main{padding:0;max-width:none}.card{break-inside:avoid;padding:6px 8px;margin-bottom:6px;opacity:1}.card p{margin:3px 0 5px}input,select{border:0;border-bottom:1px solid #888;border-radius:0;padding:2px;appearance:none}*{print-color-adjust:exact}}
+</style>
+<header><div><strong class="logo">PIZZA SETUP</strong><a href="Pizza%20Setup.html">Guide</a><a href="Checklists.html">Checklists</a><a href="Allergens.html">Allergens</a><a href="Temperatures.html">Temperatures</a><a href="Records.html">Records</a><a href="Compliance.html" aria-current="page">Compliance</a></div></header>
+<main>
+<div class="bar"><h1>Compliance and paperwork</h1><nav><button onclick="window.print()">Print / Save PDF</button><button class="gold" id="export">CSV download</button></nav></div>
+<p>Everything the stall needs on paper, in one place. Record what you have, its reference and when it runs out. The page warns you 30 days before anything expires.</p>
+<div class="strip small"><b>This is a guide, not legal advice.</b> It is written for England. Wales, Scotland and Northern Ireland are similar but not identical, and councils and event organisers can add their own conditions. Check with your local council’s environmental health team, and ask each organiser what they need before you book.</div>
+<div id="summary" role="status"></div>
+<ul id="alerts"></ul>
+<div class="bar no-print"><label style="max-width:300px">Show <select id="filter"><option value="all">Everything</option><option value="todo">Not done yet</option><option value="law">Legal requirements only</option><option value="pack">Organiser pack</option></select></label><small><span class="tag law">Law</span> legal requirement · <span class="tag org">Organisers</span> usually asked for · <span class="tag good">Good practice</span></small></div>
+<div id="list"></div>
+<h2>Staff training</h2>
+<p class="small">Everyone who handles food must be supervised and trained in food hygiene to a level that suits their work. A Level 2 Food Hygiene certificate is what councils and organisers expect. Refresh it every three years. The FSA’s free online allergen training is worth adding. <a href="https://allergytraining.food.gov.uk/" target="_blank" rel="noopener">FSA allergen training</a></p>
+<table><thead><tr><th>Name</th><th>Course</th><th>Date passed</th><th>Refresh due</th><th class="x"></th></tr></thead><tbody id="staff"></tbody></table>
+<p class="no-print"><button id="addStaff">+ Add person</button></p>
+<h2>Organiser pack</h2>
+<p class="small">Most markets and events ask for copies of these before they confirm your pitch. Keep scans in one folder on your phone so you can send them straight away.</p>
+<div id="pack"></div>
+<footer><p id="saved" role="status"></p>Records stay in this browser on this device. Download a copy after changes. Keep the original certificates safe; this page only tracks them.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),KEY='pizza-compliance-v1';
+const today=()=>{let d=new Date();d.setHours(0,0,0,0);return d};
+const sources={
+ reg:['GOV.UK: register a food business','https://www.gov.uk/food-business-registration'],
+ sfbb:['FSA: Safer Food, Better Business','https://www.food.gov.uk/business-guidance/safer-food-better-business'],
+ hygiene:['GOV.UK: food hygiene for businesses','https://www.gov.uk/food-hygiene-businesses'],
+ allergen:['FSA: allergen information for non-prepacked food','https://www.food.gov.uk/business-guidance/allergen-information-for-non-prepacked-foods-best-practice-approach'],
+ gas:['NCASS: gas safety','https://www.ncass.org.uk/resources/legal-compliance/gas-safety/'],
+ hse:['HSE: risk assessment','https://www.hse.gov.uk/simple-health-safety/risk/index.htm'],
+ el:['GOV.UK: employers’ liability insurance','https://www.gov.uk/employers-liability-insurance'],
+ price:['Price Marking (Food and Drink Services) Order 2003','https://www.legislation.gov.uk/uksi/2003/2253/made'],
+ waste:['GOV.UK: managing your business waste','https://www.gov.uk/managing-your-waste-an-overview'],
+ fire:['GOV.UK: fire safety in the workplace','https://www.gov.uk/workplace-fire-safety-your-responsibilities'],
+ street:['GOV.UK: street trading licence','https://www.gov.uk/street-trading-licence']};
+// [id, title, explanation, kind ('law'|'org'|'good'), source key, needs expiry?, in organiser pack?]
+const groups=[
+['Registration and permission',[
+ ['register','Food business registration','Register with the council where the stall and equipment are kept overnight, at least 28 days before you first trade. It is free and cannot be refused. You register once, not for each market.','law','reg',false,true],
+ ['pitch','Street trading licence or market permission','Trading on the street needs a licence from the council. Markets and events give you permission instead. Note each licence or booking and when it ends.','law','street',true,false],
+ ['rating','Food hygiene rating','After registering, the council will inspect and give a rating from 0 to 5. Record the rating and inspection date; organisers often ask for it.','org','hygiene',false,true]]],
+['Food safety',[
+ ['plan','Written food safety plan (HACCP-based)','You must have food safety procedures based on HACCP principles and keep them up to date. The FSA’s Safer Food, Better Business pack is the usual way for a small business. Include how you store, cook, hold and cool each item.','law','sfbb',false,true],
+ ['records','Daily records kept','Keep your temperature logs, opening and closing checks and any problems found. Use the Temperatures and Checklists pages, and download copies regularly.','law','sfbb',false,false],
+ ['allergens','Allergen information on all 14 allergens','You must be able to tell customers which of the 14 regulated allergens are in each dish. If you only tell them verbally, you must display a notice saying how to ask. A written chart, plus a conversation, is best practice. Review it whenever a supplier or recipe changes.','law','allergen',false,false],
+ ['handwash','Handwashing and water supply','Open food needs a proper handwash station with warm running water, soap and paper towels, separate from washing equipment. Hand gel is not a substitute.','law','hygiene',false,false],
+ ['fitness','Fitness to work','Anyone with diarrhoea or vomiting must stay away from food until 48 hours after symptoms stop. Make sure everyone knows to tell you.','law','hygiene',false,false]]],
+['Gas and fire',[
+ ['gascert','Gas safety certificate for the LPG ovens','Appliances, hoses and regulators must be kept safe. Get them inspected by a Gas Safe engineer qualified for LPG mobile catering (check their card). Organisers usually want a certificate from the last 12 months.','org','gas',true,true],
+ ['gastrain','LPG training for everyone using the ovens','Anyone using LPG should know how to connect a cylinder, check for leaks and what to do in an emergency.','law','gas',false,false],
+ ['hoses','Hoses and regulators in date','Hoses and regulators carry a date of manufacture. Replace them as the manufacturer or engineer advises, and straight away if cracked or damaged.','good','gas',true,false],
+ ['fra','Fire risk assessment','Organisers will ask for one. Cover the ovens, gas cylinders, gazebo, escape routes and the extinguisher you carry.','law','fire',false,true],
+ ['extinguisher','Fire extinguisher and fire blanket serviced','Carry an extinguisher suitable for your equipment and a fire blanket. Note the service date on the label.','org','fire',true,false]]],
+['Insurance and business',[
+ ['pli','Public liability insurance','Not a legal requirement on its own, but almost every market and event insists on it, usually £5 million cover. Note the policy number and renewal date.','org','',true,true],
+ ['eli','Employers’ liability insurance','Required by law as soon as you employ anyone, including casual staff, with at least £5 million cover. Mark “Not needed” if it is only you.','law','el',true,false],
+ ['risk','Health and safety risk assessment','Every business must assess its risks: burns, gas, lifting, slips, weather, crowds. It must be written down once you have five or more staff; organisers ask for it anyway.','law','hse',false,true],
+ ['prices','Prices clearly displayed, including the box charge','Take-away prices must be shown, including VAT, where customers choose their food. Any extra charge, such as the box charge, must be shown at least as prominently as the price it adds to.','law','price',false,false],
+ ['waste','Waste carried away properly','Business waste must go to a licensed waste carrier or an approved site. Keep the waste transfer notes, or the organiser’s waste arrangements in writing.','law','waste',false,false],
+ ['electric','Electrical equipment checked','If you use a generator, lights or a card reader charger on a hook-up, keep equipment safe and tested. Many organisers ask for PAT test records.','org','',true,false]]]];
+const items=groups.flatMap(g=>g[1]);
+const statuses=['Not started','In progress','Done','Not needed'];
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+S.items=S.items||{};S.staff=S.staff||[{name:'',course:'Level 2 Food Hygiene',date:'',due:''}];
+let failed=false;function save(){try{localStorage.setItem(KEY,JSON.stringify(S));failed=false}catch{failed=true}$('saved').textContent=failed?'Browser storage unavailable. Download a copy before closing.':'Saved in this browser · '+new Date().toLocaleTimeString('en-GB')}
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function expiry(dateStr){if(!dateStr)return null;let d=new Date(dateStr+'T00:00:00'),days=Math.round((d-today())/864e5);return {days,state:days<0?'expired':days<=30?'due':'ok'}}
+function itemState(it){let v=S.items[it[0]]||{},e=it[5]&&v.status!=='Not needed'?expiry(v.expires):null;return {v,e,done:v.status==='Done'&&(!e||e.state!=='expired'),na:v.status==='Not needed'}}
+const kinds={law:['law','Law'],org:['org','Organisers'],good:['good','Good practice']};
+function card(it){
+ const [id,title,text,kind,src,hasExp]=it,{v,e,na}=itemState(it),cls=na?'na':e&&e.state!=='ok'?e.state:v.status==='Done'?'done':'';
+ const badge=e?(e.state==='expired'?'<span class="badge bad">Expired '+(-e.days)+' days ago</span>':e.state==='due'?'<span class="badge soon">Expires in '+e.days+' days</span>':''):'';
+ return '<div class="card '+cls+'" data-id="'+id+'"><div class="top"><h3>'+title+badge+'</h3><span class="tag '+kinds[kind][0]+'">'+kinds[kind][1]+'</span></div><p>'+text+'</p><div class="fields">'+
+ '<label>Status<select data-f="status">'+statuses.map(s=>'<option'+((v.status||'Not started')===s?' selected':'')+'>'+s+'</option>').join('')+'</select></label>'+
+ '<label>Reference or provider<input data-f="ref" value="'+esc(v.ref)+'"></label>'+
+ (hasExp?'<label>Expires or renews<input type="date" data-f="expires" value="'+esc(v.expires)+'"></label>':'<label>Date<input type="date" data-f="date" value="'+esc(v.date)+'"></label>')+
+ '<label>Notes<input data-f="notes" value="'+esc(v.notes)+'"></label></div>'+(src?'<div class="src"><a href="'+sources[src][1]+'" target="_blank" rel="noopener">'+sources[src][0]+'</a></div>':'')+'</div>'
+}
+function render(){
+ const f=$('filter').value;
+ $('list').innerHTML=groups.map(([g,list])=>{let shown=list.filter(it=>f==='all'||(f==='todo'&&!itemState(it).done&&!itemState(it).na)||(f==='law'&&it[3]==='law')||(f==='pack'&&it[6]));return shown.length?'<h2>'+g+'</h2>'+shown.map(card).join(''):''}).join('')||'<p>Nothing to show for this filter.</p>';
+ document.querySelectorAll('.card [data-f]').forEach(el=>{const put=()=>{let id=el.closest('.card').dataset.id;(S.items[id]=S.items[id]||{})[el.dataset.f]=el.value;save()};
+  if(el.tagName==='SELECT'||el.type==='date')el.onchange=()=>{put();render()};else el.oninput=()=>{put();summary()}});
+ staff();pack();summary()
+}
+function staff(){
+ $('staff').innerHTML=S.staff.map((p,i)=>{let e=expiry(p.due);return '<tr class="'+(e&&e.state!=='ok'?e.state:'')+'"><td data-label="Name"><input data-s="'+i+'" data-k="name" value="'+esc(p.name)+'"></td><td data-label="Course"><input data-s="'+i+'" data-k="course" value="'+esc(p.course)+'"></td><td data-label="Date passed"><input type="date" data-s="'+i+'" data-k="date" value="'+esc(p.date)+'"></td><td data-label="Refresh due"><input type="date" data-s="'+i+'" data-k="due" value="'+esc(p.due)+'"></td><td class="x"><button class="del" data-del="'+i+'" aria-label="Remove person">×</button></td></tr>'}).join('');
+ document.querySelectorAll('[data-s]').forEach(el=>el.onchange=()=>{let p=S.staff[+el.dataset.s];p[el.dataset.k]=el.value;
+  if(el.dataset.k==='date'&&el.value&&!p.due){let d=new Date(el.value+'T00:00:00');d.setFullYear(d.getFullYear()+3);p.due=d.toISOString().slice(0,10)}save();render()});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{let p=S.staff[+b.dataset.del];if((p.name||p.date)&&!confirm('Remove '+(p.name||'this person')+'?'))return;S.staff.splice(+b.dataset.del,1);save();render()})
+}
+function pack(){
+ const rows=items.filter(it=>it[6]).map(it=>{let {v,e,done,na}=itemState(it);return '<tr class="'+(e&&e.state!=='ok'?e.state:'')+'"><td data-label="Document">'+it[1]+'</td><td data-label="Status">'+(na?'Not needed':done?'Ready ✓':v.status||'Not started')+'</td><td data-label="Expires">'+(e?v.expires:'')+'</td></tr>'});
+ const trained=S.staff.filter(p=>p.name);rows.push('<tr><td data-label="Document">Food hygiene certificates</td><td data-label="Status">'+(trained.length?trained.length+' on file':'None recorded')+'</td><td data-label="Expires">'+(trained.map(p=>p.due).filter(Boolean).sort()[0]||'')+'</td></tr>');
+ $('pack').innerHTML='<table><thead><tr><th>Document</th><th>Status</th><th>Earliest expiry</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>'
+}
+function summary(){
+ const relevant=items.filter(it=>!itemState(it).na),done=relevant.filter(it=>itemState(it).done).length,alerts=[];
+ items.forEach(it=>{let {e,v,na}=itemState(it);if(!na&&e&&e.state!=='ok')alerts.push([e.days,it[1]+(e.state==='expired'?' expired on ':' expires on ')+v.expires])});
+ S.staff.forEach(p=>{let e=expiry(p.due);if(p.name&&e&&e.state!=='ok')alerts.push([e.days,p.name+'’s '+(p.course||'training')+(e.state==='expired'?' needed refreshing by ':' needs refreshing by ')+p.due])});
+ alerts.sort((a,b)=>a[0]-b[0]);
+ const laws=items.filter(it=>it[3]==='law'&&!itemState(it).na),lawOpen=laws.filter(it=>!itemState(it).done).length;
+ $('summary').innerHTML='<span class="'+(done===relevant.length?'ok':'')+'">'+done+' of '+relevant.length+' done</span><span class="'+(lawOpen?'bad':'ok')+'">'+(lawOpen?lawOpen+' legal items still to do':'All legal items done')+'</span>'+(alerts.length?'<span class="soon">'+alerts.length+' expiring or expired</span>':'');
+ $('alerts').innerHTML=alerts.map(a=>'<li>'+esc(a[1])+'</li>').join('')
+}
+$('filter').onchange=render;
+$('addStaff').onclick=()=>{S.staff.push({name:'',course:'Level 2 Food Hygiene',date:'',due:''});save();render();let r=$('staff').lastElementChild;r&&r.querySelector('input').focus()};
+$('export').onclick=()=>{
+ const q=v=>{let s=String(v??'');if(/^\s*[=+@-]/.test(s)&&!/^[-+]?[0-9.]+$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ const rows=[['Pizza Setup compliance','Exported '+new Date().toISOString().slice(0,10)],[],['Section','Item','Type','Status','Reference','Date / expiry','Notes']];
+ groups.forEach(([g,list])=>list.forEach(it=>{let v=S.items[it[0]]||{};rows.push([g,it[1],kinds[it[3]][1],v.status||'Not started',v.ref,v.expires||v.date,v.notes])}));
+ rows.push([],['Staff','Course','Date passed','Refresh due']);S.staff.forEach(p=>rows.push([p.name,p.course,p.date,p.due]));
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Compliance-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+render();
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></html>

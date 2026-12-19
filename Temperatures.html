@@ -1,0 +1,154 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily temperature log • Pizza Setup</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#152238"><link rel="icon" href="icon.svg">
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f7f1df;color:#18243a;font:16px/1.42 system-ui,sans-serif}header{background:#152238;color:#fff3d3;border-bottom:5px solid #d34b30}header div,main{max-width:1250px;margin:auto;padding:18px 3%}header div,.bar,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}strong.logo{font:italic 1000 26px Arial;letter-spacing:-1px;text-shadow:2px 2px #a42e1e;margin-right:auto}a{color:#174c73}header a{color:inherit;text-decoration:none;font:700 14px monospace;padding:7px}header a[aria-current]{border-bottom:3px solid #ffca57}h1,h2,p{margin:0 0 10px}h1{font:900 clamp(28px,4vw,42px)/1.04 Arial;letter-spacing:-1.4px;margin-top:9px}h2{font-size:19px;margin-top:16px}small,.small{font-size:14px}.bar{justify-content:space-between;margin:6px 0 14px}.strip{background:#fff0c5;padding:11px 14px;border-left:5px solid #b84828;margin:12px 0}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #a4adac;border-radius:4px;padding:7px;min-width:0;background:white}button,select{cursor:pointer}button{background:#172941;color:white;font:700 14px monospace;border:0;padding:11px}button:hover,button:focus-visible{background:#a03220}button.gold{background:#ffca57;color:#1d2836}label{font-size:14px;font-weight:650;display:block}input,textarea{display:block;width:100%;font-weight:400}textarea{resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:12px 0}.print{display:none}#saved{font-size:13px;font-weight:bold}footer{font-size:13px;margin:20px 0 35px}details{margin:12px 0}summary{font-weight:bold;cursor:pointer}
+#summary{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#summary span{padding:6px 12px;border-radius:20px;font:700 14px monospace;background:#e7e1cf}#summary .ok{background:#cfe8d6;color:#1f5a37}#summary .bad{background:#ffd0b5;color:#8a2a12}#summary .wait{background:#fff0c5}
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 16px;font-size:14px;background:#fffcf4;border:1px solid #d8d4c4;padding:10px 14px;margin:10px 0}.limits b{display:inline-block;min-width:120px}
+table{width:100%;border-spacing:0;font-size:14px;background:#fffcf4;min-width:1240px}th,td{padding:4px;border-right:1px solid #dcdacf;border-bottom:1px solid #dcdacf;text-align:left;vertical-align:top}thead th{background:#223553;color:white;position:sticky;top:0;z-index:2;padding:7px 5px}td>*{width:100%;font-size:14px}.scroll{overflow:auto;max-height:70vh;border:1px solid #c9c8bc}
+td.c-time{width:92px}td.c-check{width:125px}td.c-item{width:17%}td.c-limit{width:13%}td.c-actual,td.c-new{width:82px}td.c-result{width:155px}td.c-action{width:17%}td.c-recheck{width:92px}td.c-init{width:70px}td.c-del{width:38px}
+td.c-actual input{font-weight:800;font-size:16px}.del{background:none;color:#8a2a12;padding:6px;font-size:18px;line-height:1}.del:hover{background:#ffd0b5;color:#8a2a12}
+tr.fail td{background:#ffe0cc}tr.fail td.c-action textarea{border:2px solid #c0391b;background:#fff6f1}tr.pass td.c-result select{background:#d7eedd;color:#1f5a37;font-weight:700}tr.fixed td.c-result select{background:#fff0c5;font-weight:700}tr.fail td.c-result select{background:#c0391b;color:white;font-weight:700}
+.need{display:none;font-size:12px;color:#a22c12;font-weight:700;margin-top:3px}tr.fail.noaction .need{display:block}
+.now{margin-top:3px;padding:3px 6px;font-size:12px;background:#e7e1cf;color:#18243a}
+@media(max-width:760px){
+ table,thead,tbody,tr,td{display:block;min-width:0;width:100%!important}thead{display:none}.scroll{max-height:none;border:0;overflow:visible}table{background:none}
+ tr{background:#fffcf4;border:1px solid #c9c8bc;border-left:6px solid #9aa3a6;border-radius:6px;margin:0 0 12px;padding:8px 10px;display:grid!important;grid-template-columns:1fr 1fr;gap:6px 10px}
+ tr.pass{border-left-color:#2f7a52}tr.fail{border-left-color:#c0391b}tr.fixed{border-left-color:#e0a422}tr.fail td{background:none}
+ td{border:0;padding:0}td::before{content:attr(data-label);display:block;font:700 11px monospace;letter-spacing:.06em;text-transform:uppercase;color:#6a5a48;margin-bottom:2px}
+ td.c-item,td.c-limit,td.c-action{grid-column:1/-1}td.c-del{grid-column:2;justify-self:end;width:auto!important}td.c-del::before{content:none}
+ td.c-actual input,td.c-new input{font-size:20px;padding:10px}input,select,textarea{font-size:16px!important;padding:9px}
+}
+@media print{@page{size:A4 landscape;margin:9mm}body{color:black;background:white;font-size:9pt}header,nav,button,.screen,details,#saved,footer,.need,.c-del{display:none!important}main{padding:0;max-width:none}h1{font-size:18pt;margin:0}h2{font-size:11pt;margin:6px 0}.bar,.grid,.strip,p{margin:4px 0}.strip{padding:4px}.scroll{overflow:visible;max-height:none;border:0}table{font-size:8pt;table-layout:fixed;min-width:0!important}th,td{padding:3px!important;border:1px solid #777;color:black!important;position:static!important;overflow-wrap:anywhere;height:9mm}tr{break-inside:avoid}thead{display:table-header-group}input,textarea,select{display:none!important}.print{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400;min-height:1em}label,small,.small{font-size:8pt}.grid{grid-template-columns:repeat(4,1fr);gap:6px}.grid .print{border-bottom:1px solid #777;min-height:16px}#review{grid-template-columns:2fr 1fr}#summary span{border:1px solid #777;padding:2px 6px}*{print-color-adjust:exact}}
+</style>
+<header><div><strong class="logo">PIZZA SETUP</strong><a href="Pizza%20Setup.html">Guide</a><a href="Checklists.html">Checklists</a><a href="Allergens.html">Allergens</a><a href="Temperatures.html" aria-current="page">Temperatures</a><a href="Records.html">Records</a><a href="Compliance.html">Compliance</a></div></header>
+<main><div class="bar"><h1>Daily temperature log</h1><nav><button onclick="window.print()">Print / Save PDF</button><button class="gold" id="export">CSV download</button></nav></div>
+<div class="bar"><label>Service date <input id="day" type="date" required><span id="printedDate" class="print"></span></label><nav><button id="previous">Previous day</button><button id="today">Today</button><button id="nextDay">Next day</button></nav><label class="screen">Saved dates <select id="history"></select></label></div>
+<div class="grid" id="meta"></div>
+<div class="strip small"><b>Record the actual reading, not the oven setting.</b> Use a clean probe for food. Pass or fail is marked automatically against the limits below. If a check fails, stop serving the affected food, tell the lead, write what you did, then record the recheck or the disposal.</div>
+<div class="limits" id="limits"></div>
+<div class="bar screen"><nav><button id="preset" class="gold">+ Today’s standard checks</button><button id="add">+ Add reading</button></nav><small id="presetNote"></small></div>
+<div id="summary" role="status"></div>
+<div class="scroll"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
+<div class="grid" id="review"></div><div id="notes"></div>
+<details><summary>UK temperature references</summary><p class="small">Chilled food must be kept at 8°C or below; a fridge set to 5°C or colder gives a safety margin. Hot-held food must stay at 63°C or above. A core temperature of 75°C is a common check for cooking (or another time and temperature combination in your food safety plan). Reheat only once, until steaming hot throughout; Scotland expects 82°C. Check the probe regularly in iced water, which should read between −1°C and 1°C. <a href="https://www.gov.uk/food-hygiene-businesses/cooking" target="_blank" rel="noopener">Cooking and holding</a> · <a href="https://www.gov.uk/food-hygiene-businesses/chilling-and-freezing" target="_blank" rel="noopener">Chilling</a></p></details>
+<p class="small">The shift lead should review every result and follow up on unresolved checks before signing.</p>
+<footer><p id="saved" role="status"></p>Records stay in this browser on this device. Download a copy after changes and before moving the file or clearing browser data. Keep signed records according to your food safety plan.</footer></main>
+<script>
+const $=id=>document.getElementById(id),today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+let key='',state={},failed=false;const memory=new Map();
+function read(fresh){if(memory.has(key))return memory.get(key);try{return JSON.parse(localStorage.getItem(key))||fresh}catch{failed=true;return fresh}}
+function save(){memory.set(key,state);try{localStorage.setItem(key,JSON.stringify(state));failed=false;memory.delete(key)}catch{failed=true}
+ $('saved').textContent=failed?'Browser storage unavailable. Download or print before closing.':'Saved in this browser · '+new Date().toLocaleTimeString('en-GB')}
+function csv(rows,file){let quote=v=>{let s=String(v??'');if(/^\s*[=+@-]/.test(s)&&!/^[-+]?[0-9.]+$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+let blob=new Blob(['\uFEFF'+rows.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function field(parent,obj,k,type,title,onChange=()=>{}){
+ let el=document.createElement(type==='textArea'?'textarea':Array.isArray(type)?'select':'input');
+ if(el.tagName==='INPUT'){el.type=type;if(type==='number'){el.step='0.1';el.inputMode='decimal'}}
+ if(Array.isArray(type))type.forEach(t=>el.add(new Option(t,t)));
+ el.setAttribute('aria-label',title);el.value=obj[k]??'';let span=document.createElement('span');span.className='print';span.textContent=el.value;
+ el.oninput=()=>{obj[k]=el.value;span.textContent=el.value;onChange(el);save()};parent.append(el,span);return el
+}
+function labelled(id,obj,k,type,title,callback){let label=document.createElement('label');label.textContent=title;$(id).append(label);return field(label,obj,k,type,title,callback)}
+// Limits per check type. Readings are compared automatically.
+const rules={
+ 'Fridge':{max:5,text:'5°C or colder'},
+ 'Chilled food':{max:8,text:'8°C or below'},
+ 'Delivery':{max:8,text:'Chilled: 8°C or below'},
+ 'Cooking':{min:75,text:'75°C or above at the core'},
+ 'Hot holding':{min:63,text:'63°C or above'},
+ 'Reheating':{min:75,text:'75°C or above, once only'},
+ 'Probe check':{min:-1,max:1,text:'Iced water: −1°C to 1°C'}};
+const checks=['','Fridge','Chilled food','Cooking','Hot holding','Reheating','Cooling','Delivery','Probe check','Other'];
+const results=['','Met','Outside limit','Met after action','Discarded','Pending'];
+const cols=['Time','Check','Food / unit & batch','Limit & duration','Actual °C','Result','Action taken / duration achieved','Recheck time','New °C','Initials'];
+const css=['time','check','item','limit','actual','result','action','recheck','new','init'];
+const types=['time',checks,'text','text','number',results,'textArea','time','number','text'];
+const prefix='pizza-log-v1-';
+$('limits').innerHTML=Object.entries(rules).map(([k,r])=>'<div><b>'+k+'</b>'+r.text+'</div>').join('');
+cols.forEach(v=>{let th=document.createElement('th');th.textContent=v;$('head').append(th)});$('head').append(document.createElement('th'));
+const within=(rule,v)=>v!==''&&!isNaN(v)&&(rule.min===undefined||+v>=rule.min)&&(rule.max===undefined||+v<=rule.max);
+function judge(r){
+ const rule=rules[r[1]];if(!rule||r[4]===''||r[4]===undefined)return;
+ if(within(rule,r[4]))r[5]='Met';
+ else if(r[8]!==''&&r[8]!==undefined&&within(rule,r[8]))r[5]='Met after action';
+ else if(r[5]!=='Discarded')r[5]='Outside limit';
+}
+function paint(tr,r){
+ tr.classList.toggle('pass',r[5]==='Met');tr.classList.toggle('fixed',r[5]==='Met after action'||r[5]==='Discarded');
+ tr.classList.toggle('fail',r[5]==='Outside limit');tr.classList.toggle('noaction',!String(r[6]||'').trim());
+}
+function stamp(){let d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function recordRow(r,i){
+ let tr=$('body').insertRow(),els=[];
+ const changed=j=>{
+  if(j===1&&rules[r[1]]&&(!r[3]||Object.values(rules).some(x=>x.text===r[3]))){r[3]=rules[r[1]].text;sync(3)}
+  if((j===4||j===8)&&r[j]!==''){if(j===4&&!r[0]){r[0]=stamp();sync(0)}if(j===8&&!r[7]){r[7]=stamp();sync(7)}}
+  if([1,4,8].includes(j)){judge(r);sync(5)}
+  paint(tr,r);summary();
+  if(state.signature){state.signature='';$('signature').value='';$('signature').nextSibling.textContent=''}historyList()
+ };
+ const sync=j=>{els[j].value=r[j]??'';els[j].nextSibling.textContent=r[j]??''};
+ types.forEach((t,j)=>{
+  let cell=tr.insertCell();cell.className='c-'+css[j];cell.dataset.label=cols[j];
+  els[j]=field(cell,r,j,t,cols[j]+' row '+(i+1),()=>changed(j));
+  if(j===6){els[j].rows=2;let w=document.createElement('div');w.className='need';w.textContent='Action needed';cell.append(w)}
+  if(j===0||j===7){let b=document.createElement('button');b.type='button';b.className='now screen';b.textContent='Now';b.onclick=()=>{r[j]=stamp();sync(j);save();changed(j)};cell.append(b)}
+ });
+ let cell=tr.insertCell();cell.className='c-del';let del=document.createElement('button');del.className='del screen';del.title='Remove this row';del.setAttribute('aria-label','Remove row '+(i+1));del.textContent='×';
+ del.onclick=()=>{if(r.some(v=>v!=='')&&!confirm('Remove this reading?'))return;state.rows.splice(state.rows.indexOf(r),1);save();redraw()};cell.append(del);
+ paint(tr,r)
+}
+function summary(){
+ const rs=state.rows.filter(r=>r[4]!==''&&r[4]!==undefined),n=k=>state.rows.filter(r=>r[5]===k).length,open=state.rows.filter(r=>r[5]==='Outside limit'&&!String(r[6]||'').trim()).length;
+ $('summary').innerHTML='<span>'+rs.length+' readings</span><span class="ok">'+n('Met')+' met</span>'+(n('Met after action')+n('Discarded')?'<span class="wait">'+(n('Met after action')+n('Discarded'))+' resolved after action</span>':'')+(n('Outside limit')?'<span class="bad">'+n('Outside limit')+' outside limit'+(open?' · '+open+' need an action':'')+'</span>':'')+(n('Pending')?'<span class="wait">'+n('Pending')+' pending</span>':'')
+}
+function setupName(){try{return localStorage.getItem('pizza-setup')==='solo'?'solo':'crew'}catch{return 'crew'}}
+function presets(){
+ const s=setupName(),list=[
+ ['Probe check','Probe – iced water (start of day)'],
+ ['Fridge','Coolbox / fridge – opening'],
+ ['Delivery','Chilled ingredients – on arrival'],
+ ['Cooking','Oven A – first pizza – centre'],
+ ['Cooking',s==='solo'?'Oven B – first pizza – centre':'Oven B – first focaccia – centre'],
+ ['Fridge','Coolbox / fridge – mid-service'],
+ ['Fridge','Coolbox / fridge – closing']];
+ if(s==='crew')list.splice(5,0,['Reheating','Reheated slice – if any']);
+ return list
+}
+$('presetNote').textContent='Adds the usual checks for the '+(setupName()==='solo'?'Solo':'Crew')+' setup. Fill in the readings as you go.';
+$('preset').onclick=()=>{
+ let added=0;
+ for(let [c,item] of presets()){
+  if(state.rows.some(r=>r[2]===item))continue;
+  let r=state.rows.find(r=>r.every(v=>v===''||v===undefined));if(!r){r=cols.map(()=>'');state.rows.push(r)}
+  r[1]=c;r[2]=item;r[3]=rules[c]?rules[c].text:'';added++
+ }
+ save();redraw();$('saved').textContent=added?added+' standard checks added.':'Standard checks are already on the log.'
+};
+function historyList(){
+ let dates=[];try{dates=Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length)).sort().reverse()}catch{}
+ dates=[...new Set([...dates,...Array.from(memory.keys()).map(k=>k.slice(prefix.length))])].sort().reverse();let stamp=dates.join(',');if($('history').dataset.stamp===stamp)return;
+ $('history').dataset.stamp=stamp;$('history').replaceChildren(new Option('Choose date…',''));dates.forEach(d=>$('history').add(new Option(d,d)))
+}
+function redraw(){$('body').replaceChildren();state.rows.forEach(recordRow);summary()}
+function load(day){
+ if(!day){$('day').value=key.slice(prefix.length);return}
+ $('day').value=day;$('printedDate').textContent=day;key=prefix+day;
+ state=read({site:'',lead:'',probe:'',plan:'',signature:'',signedAt:'',notes:'',rows:Array.from({length:8},()=>cols.map(()=>''))});
+ state.rows.forEach(r=>{if(r[5]==='Outside limit'||!r[5])judge(r)});
+ for(let id of ['meta','body','review','notes'])$(id).replaceChildren();
+ for(let [k,t] of [['site','Event / location'],['lead','Shift lead'],['probe','Probe ID / calibration check'],['plan','Food safety plan reference']])labelled('meta',state,k,'text',t);
+ redraw();
+ labelled('review',state,'signature','text','Reviewed by',()=>{let open=state.rows.filter(r=>r[5]==='Outside limit'&&!String(r[6]||'').trim()).length;if(open&&state.signature)$('saved').textContent='Note: '+open+' failed check(s) still have no action recorded.'}).id='signature';
+ labelled('review',state,'signedAt','time','Review time');
+ let notes=labelled('notes',state,'notes','textArea','Outstanding actions, final decision and handover');notes.rows=2;
+ $('saved').textContent=failed?'Storage unavailable. Export before changing dates.':'Showing '+day+' · Readings save as you type.';historyList()
+}
+$('add').onclick=()=>{let r=cols.map(()=>'');state.rows.push(r);recordRow(r,state.rows.length-1);save();summary();$('body').lastChild.querySelector('input').focus()};
+$('day').onchange=e=>load(e.target.value);$('today').onclick=()=>load(today());$('history').onchange=e=>{if(e.target.value)load(e.target.value);e.target.value=''};
+function move(n){let d=new Date($('day').value+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);load(d.toISOString().slice(0,10))}
+$('previous').onclick=()=>move(-1);$('nextDay').onclick=()=>move(1);
+$('export').onclick=()=>csv([['Service date',$('day').value],['Location',state.site],['Lead',state.lead],['Probe',state.probe],['Plan',state.plan],cols,...state.rows.filter(r=>r.some(v=>v!=='')),['Reviewed by',state.signature],['Time',state.signedAt],['Follow-up',state.notes]],'Temperature-log-'+$('day').value);
+document.addEventListener('input',()=>historyList());load(today());
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></html>
