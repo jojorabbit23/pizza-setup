@@ -450,4 +450,4 @@ function frame(t){
  if(!gl&&!dirty&&cam.every((v,i)=>v===goal[i]))return;dirty=false;cam=cam.map((v,i)=>reduce||Math.abs(goal[i]-v)<.001?goal[i]:v+(goal[i]-v)*.25);draw(t)
 }
 window.onresize=resize;resize();requestAnimationFrame(frame);
-</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></html>
+</script><script src="outbox.js"></script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></html>

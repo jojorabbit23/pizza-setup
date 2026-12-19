@@ -71,4 +71,4 @@ if(failed)$('saved').textContent='No browser storage. Export after editing.';
 
 window.addEventListener?.('storage',e=>{if(e.key===key){if(!editing)window.location.reload();else $('status').textContent='Another tab changed this chart. Pause and compare records with the person in charge before using it.'}});
 
-</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></html>
+</script><script src="outbox.js"></script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></html>

@@ -163,4 +163,4 @@ $('export').onclick=()=>{
  S.batches.forEach(b=>rows.push([b.type,b.made,b.qty,b.by,b.hours,local(useBy(b)),b.fridge,b.out,b.used,b.wasted,b.done?'yes':'']));
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Market-records-'+isoDay(new Date())+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
 blank();resetBatchForm();drawMarkets();
-</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></html>
+</script><script src="outbox.js"></script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></html>

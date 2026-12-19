@@ -151,4 +151,4 @@ function move(n){let d=new Date($('day').value+'T12:00:00Z');d.setUTCDate(d.getU
 $('previous').onclick=()=>move(-1);$('nextDay').onclick=()=>move(1);
 $('export').onclick=()=>csv([['Service date',$('day').value],['Location',state.site],['Lead',state.lead],['Probe',state.probe],['Plan',state.plan],cols,...state.rows.filter(r=>r.some(v=>v!=='')),['Reviewed by',state.signature],['Time',state.signedAt],['Follow-up',state.notes]],'Temperature-log-'+$('day').value);
 document.addEventListener('input',()=>historyList());load(today());
-</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></html>
+</script><script src="outbox.js"></script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></html>

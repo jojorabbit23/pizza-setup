@@ -29,6 +29,7 @@ details{margin:14px 0}summary{font-weight:bold;cursor:pointer}#saved{font-size:1
 <div id="sections"></div>
 <footer><p id="saved" role="status"></p>Ticks save as you go, for each date, in this browser on this device. Download or print a copy before clearing browser data. Quantities are planning estimates: change the recipe amounts to match your own recipes.</footer>
 </main>
+<script src="outbox.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -175,7 +176,7 @@ function render(){
   '<details class="no-print"><summary>Recipe amounts used for these quantities</summary><p class="small">Starting estimates for a 10–12 inch pizza. Change them to your weighed recipe. These are kept for every date.</p><div class="recipe">'+recipeFields.map(([k,l])=>'<label>'+l+'<input type="number" min="0" step="1" data-recipe="'+k+'" value="'+R[k]+'"></label>').join('')+'</div></details>',
  open:'<h2>Opening checks</h2><p class="small">Before the first order.</p>'+groupList(opening,false),
  service:'<h2>During service</h2><p class="small">Fill in one row about every hour. Probe the first pizza from each oven and record it on the <a href="Temperatures.html">temperature log</a>. Wash hands after handling money, bins or breaks.</p><div class="scroll"><table><thead><tr>'+hourlyCols.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+S.hourly.map((r,i)=>'<tr>'+hourlyCols.map(([k,,t])=>'<td>'+(t==='check'?'<input type="checkbox" aria-label="'+k+' row '+(i+1)+'" data-hour="'+i+'" data-col="'+k+'" '+(r[k]?'checked':'')+'>':'<input type="'+t+'" aria-label="'+k+' row '+(i+1)+'" data-hour="'+i+'" data-col="'+k+'" value="'+(r[k]||'')+'"'+(t==='number'?' step="0.1"':'')+'>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="no-print"><button id="addRow">+ Add row</button></p>',
- close:'<h2>Close-down</h2>'+groupList(closing,false)+'<h3>End of day counts</h3><div class="counts">'+[['left-dough','Dough balls left'],...(solo()?[]:[['left-foc','Focaccias left']]),['waste','Pizzas wasted'],['used-plates','Plates used'],['used-boxes','Boxes sold']].map(([k,l])=>'<label>'+l+'<input type="number" min="0" step="1" data-val="'+k+'" value="'+(S.vals[k]||'')+'"></label>').join('')+'</div><h3>Faults, supplies to replace and notes</h3><textarea rows="3" data-val="notes" aria-label="Notes">'+(S.vals.notes||'')+'</textarea><div class="counts"><label>Checked by<input type="text" data-val="by" value="'+(S.vals.by||'').replace(/"/g,'&quot;')+'"></label></div>'};
+ close:'<h2>Close-down</h2>'+groupList(closing,false)+'<h3>End of day counts</h3><div class="counts">'+[['left-dough','Dough balls left'],...(solo()?[]:[['left-foc','Focaccias left']]),['waste','Pizzas wasted'],['used-plates','Plates used'],['used-boxes','Boxes sold']].map(([k,l])=>'<label>'+l+'<input type="number" min="0" step="1" data-val="'+k+'" value="'+(S.vals[k]||'')+'"></label>').join('')+'</div><h3>Faults, supplies to replace and notes</h3><textarea rows="3" data-val="notes" aria-label="Notes">'+(S.vals.notes||'')+'</textarea><div class="counts"><label>Checked by<input type="text" data-val="by" value="'+(S.vals.by||'').replace(/"/g,'&quot;')+'"></label></div>'+sendBlock()};
  $('sections').innerHTML=tabs.map(([k])=>'<section data-tab="'+k+'" '+(k===tab?'':'hidden')+'>'+sections[k]+'</section>').join('');
  renderTabs();bind()
 }
@@ -196,19 +197,59 @@ function move(n){let d=new Date($('day').value+'T12:00:00');d.setDate(d.getDate(
 $('day').onchange=e=>load(e.target.value);$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('today').onclick=()=>load(iso(new Date()));
 document.querySelectorAll('#setupSeg button').forEach(b=>b.onclick=()=>{S.setup=b.dataset.setup;save();render()});
 for(let k of ['covers','foc','buffer'])$(k).onchange=e=>{S[k]=Math.max(0,Math.round(+e.target.value||0));save();render()};
-function csv(){
- let rows=[['Pizza Setup checklists',$('day').value,'Setup',S.setup,'Pizzas',S.covers,'Focaccias',solo()?0:S.foc,'Spare %',S.buffer]];
- const add=(sec,groups,qty)=>groups.forEach(([g,items])=>show(items).forEach(i=>rows.push([sec,g,i[1],qty?pick(i[3]):'',S.ticks[i[0]]?'Done':''])));
- rows.push([]);rows.push(['Section','Group','Item','Quantity','Status']);
+function checklistRows(){
+ const rows=[];const add=(sec,groups,qty)=>groups.forEach(([g,items])=>show(items).forEach(i=>rows.push([sec,g,i[1],qty?pick(i[3]):'',S.ticks[i[0]]?'Done':''])));
  add('Equipment',equipment,true);
  ingredients().forEach(([id,n,,q])=>rows.push(['Ingredients','',n,q,(S.ticks[id]?'Packed':'')+(S.vals[id+'-use']?' · use by '+S.vals[id+'-use']:'')]));
  add('Opening',opening,false);
  S.hourly.forEach(r=>{if(r.time)rows.push(['During service',r.time,'Coolbox '+(r.temp||'?')+'°C',hourlyCols.filter(c=>c[2]==='check').map(c=>c[1]+': '+(r[c[0]]?'yes':'no')).join('; '),r.init||''])});
  add('Close-down',closing,false);
  for(let [k,l] of [['left-dough','Dough balls left'],['left-foc','Focaccias left'],['waste','Pizzas wasted'],['used-plates','Plates used'],['used-boxes','Boxes sold'],['notes','Notes'],['by','Checked by']])if(S.vals[k])rows.push(['Close-down','',l,S.vals[k],'']);
+ return rows
+}
+function csv(){
+ let rows=[['Pizza Setup checklists',$('day').value,'Setup',S.setup,'Pizzas',S.covers,'Focaccias',solo()?0:S.foc,'Spare %',S.buffer],[],['Section','Group','Item','Quantity','Status'],...checklistRows()];
  const q=v=>{let s=String(v??'');if(/^\s*[=+@-]/.test(s)&&!/^[-+]?[0-9.]+$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Checklists-'+$('day').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 $('export').onclick=csv;
+// ---------- End-of-day send to the Google Sheet ----------
+const OB=()=>window.PizzaOutbox;
+function sendBlock(){
+ const set=OB()?OB().settings():{},pend=OB()?OB().pending():[],linked=!!set.url;
+ return '<h3>Send end of day</h3><div class="no-print"><p class="small">Sends today’s checklists, temperature log, market tally and dough batches to the team’s Google Sheet. With no signal, the report waits on this phone and sends itself when you are back online. Sending again replaces this phone’s earlier report for the day.</p>'+
+ '<p><button class="gold" id="sendDay" '+(linked?'':'disabled')+'>Send '+$('day').value+' to the sheet</button> <span id="sendMsg" class="small">'+(linked?(pend.length?pend.length+' report(s) waiting to send.':''):'Connect the sheet below first.')+'</span></p>'+
+ '<details id="sheetBox" '+(linked?'':'open')+'><summary>Sheet connection'+(linked?' · '+(set.device||'unnamed phone'):'')+'</summary>'+
+ '<div class="counts"><label>Web app URL<input id="sheetUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" value="'+(set.url||'').replace(/"/g,'&quot;')+'"></label><label>Team key<input id="sheetKey" type="password" autocomplete="off" value="'+(set.key||'').replace(/"/g,'&quot;')+'"></label><label>This phone’s name<input id="sheetDevice" placeholder="e.g. Sam’s phone" value="'+(set.device||'').replace(/"/g,'&quot;')+'"></label></div>'+
+ '<p><button id="sheetSave">Save connection</button> <button id="sheetTest">Test</button> <button id="sheetLink">Copy setup link</button> <span id="sheetMsg" class="small"></span></p>'+
+ '<p class="small">One person sets up the sheet once using <a href="collector.gs" target="_blank" rel="noopener">collector.gs</a> (instructions are at the top of that file). Then “Copy setup link” and send it privately to each team member: opening it on their phone connects it. Give each phone its own name. Keep the link private, because it contains the team key.</p></details></div>'
+}
+function report(){
+ const date=$('day').value,set=OB().settings(),device=set.device||'Unnamed phone';
+ let log=null,rec={};try{log=JSON.parse(localStorage.getItem('pizza-log-v1-'+date))}catch{}try{rec=JSON.parse(localStorage.getItem('pizza-records-v1'))||{}}catch{}
+ const tcols=['Time','Check','Food / unit & batch','Limit & duration','Actual °C','Result','Action taken','Recheck time','New °C','Initials'];
+ const temps=(log&&log.rows||[]).filter(r=>r.some(v=>v!==''&&v!==undefined)).map(r=>tcols.map((_,i)=>r[i]??'').concat([log.site,log.lead,log.probe,log.signature]));
+ const markets=(rec.markets||[]).filter(m=>m.date===date).map(m=>[m.place,m.setup,m.weather,m.brought,m.left,...names.flatMap((_,i)=>[m.sold[i],m.waste[i],m.out[i]?'yes':'']),m.fsold,m.fwaste,m.boxes,m.plates,m.soldout,m.notes]);
+ const day=new Date(date+'T23:59:59'),week=7*864e5;
+ const batches=(rec.batches||[]).filter(b=>!b.done||day-new Date(b.made)<week&&new Date(b.made)<=day).map(b=>{const u=new Date(new Date(b.made).getTime()+b.hours*36e5);return [b.type,b.made.replace('T',' '),b.qty,b.by,b.hours,iso(u)+' '+pad(u.getHours())+':'+pad(u.getMinutes()),b.fridge,(b.out||'').replace('T',' '),b.used,b.wasted,b.done?'yes':'']});
+ const ticks=tabs.filter(t=>t[0]!=='service').map(([k,n])=>{const [a,b]=count(k);return n+' '+a+'/'+b}).join(', ');
+ return {id:date+'|'+device,date,device,sender:S.vals.by||'',setup:S.setup,sentAt:new Date().toISOString(),
+  summary:{ticks,readings:temps.filter(r=>r[4]!=='').length,failed:temps.filter(r=>r[5]==='Outside limit').length,sold:(rec.markets||[]).filter(m=>m.date===date).reduce((a,m)=>a+m.sold.reduce((x,y)=>x+(+y||0),0),0)},
+  tabs:{
+   'Checklists':{headers:['Section','Group','Item','Quantity','Status'],rows:checklistRows()},
+   'Temperatures':{headers:tcols.concat(['Location','Shift lead','Probe','Reviewed by']),rows:temps},
+   'Market tally':{headers:['Where','Setup','Weather','Dough brought','Dough left',...names.flatMap(n=>[n+' sold',n+' wasted',n+' sold out']),'Focaccias sold','Focaccias wasted','Boxes','Plates','Sold out at','Notes'],rows:markets},
+   'Dough batches':{headers:['Type','Made','Quantity','Made by','Use within (h)','Use by','Into fridge °C','Out of fridge','Used','Thrown away','Finished'],rows:batches}}}
+}
+function showSend(t){const m=$('sendMsg');if(m)m.textContent=t}
+addEventListener('pizza-outbox',e=>{const r=e.detail;showSend(r.error?(r.left?r.left+' report(s) waiting. '+r.error:r.error):r.sent?'Sent ✓ '+new Date().toLocaleTimeString('en-GB')+(r.left?' · '+r.left+' still waiting':''):'')});
+document.addEventListener('click',async e=>{
+ const id=e.target.id;if(!OB())return;
+ if(id==='sendDay'){if(!navigator.onLine){OB().queue(report());showSend('No signal. Saved on this phone; it will send when you are back online.');return}showSend('Sending…');OB().queue(report())}
+ if(id==='sheetSave'){OB().save({url:$('sheetUrl').value.trim(),key:$('sheetKey').value,device:$('sheetDevice').value.trim()});render();tab='close';renderTabs();document.querySelectorAll('#sections section').forEach(s=>s.hidden=s.dataset.tab!=='close');$('sheetMsg')&&($('sheetMsg').textContent='Saved.')}
+ if(id==='sheetTest'){$('sheetMsg').textContent='Testing…';try{const j=await OB().test();$('sheetMsg').textContent=j.ok?(j.keySet?'Connected to the sheet ✓':'Connected, but the SECRET in the Apps Script is still “change-me”.'):'The sheet answered with an error.'}catch{$('sheetMsg').textContent='Could not reach the sheet. Check the URL and that it is deployed for “Anyone”.'}}
+ if(id==='sheetLink'){const s=OB().settings();if(!s.url){$('sheetMsg').textContent='Save the connection first.';return}const link=location.origin+location.pathname+'#'+new URLSearchParams({sheet:s.url,key:s.key||'',device:''});try{await navigator.clipboard.writeText(link);$('sheetMsg').textContent='Setup link copied. Send it privately.'}catch{prompt('Copy this setup link:',link)}}
+});
+if(window.__pizzaSetupLinked)setTimeout(()=>{tab='close';render();const b=$('sheetBox');if(b)b.open=true;$('sheetMsg').textContent='Phone connected to the team sheet. Add this phone’s name, then Save.'},0);
 load(iso(new Date()));
 </script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></html>
