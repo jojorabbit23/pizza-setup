@@ -1,29 +1,104 @@
-<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Market records • Pizza Setup</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#152238"><link rel="icon" href="icon.svg">
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Market records • Pizza Setup</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0908"><link rel="icon" href="icon.svg">
 <style>
-[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f7f1df;color:#18243a;font:16px/1.42 system-ui,sans-serif}header{background:#152238;color:#fff3d3;border-bottom:5px solid #d34b30}header div,main{max-width:1250px;margin:auto;padding:18px 3%}header div,.bar,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}strong.logo{font:italic 1000 26px Arial;letter-spacing:-1px;text-shadow:2px 2px #a42e1e;margin-right:auto}a{color:#174c73}header a{color:inherit;text-decoration:none;font:700 14px monospace;padding:7px}header a[aria-current]{border-bottom:3px solid #ffca57}h1,h2,h3,p{margin:0 0 10px}h1{font:900 clamp(28px,4vw,42px)/1.04 Arial;letter-spacing:-1.4px;margin-top:9px}h2{font-size:21px;margin-top:8px}h3{font:800 13px monospace;letter-spacing:.08em;text-transform:uppercase;color:#8f3a24;margin:18px 0 6px}small,.small{font-size:14px}.bar{justify-content:space-between;margin:6px 0 14px}
-button,select,input,textarea{font:inherit;color:inherit;border:1px solid #a4adac;border-radius:4px;padding:7px;min-width:0;background:white}button,select{cursor:pointer}button{background:#172941;color:white;font:700 14px monospace;border:0;padding:11px}button:hover,button:focus-visible{background:#a03220}button.gold{background:#ffca57;color:#1d2836}button.ghost{background:#e7e1cf;color:#18243a}textarea{width:100%;resize:vertical}label{font-size:13px;font-weight:650;display:block}label input,label select,label textarea{display:block;width:100%;font-weight:400;font-size:15px}
-#tabs{display:flex;gap:6px;border-bottom:3px solid #172941;margin-top:8px}#tabs button{border-radius:4px 4px 0 0;background:#d8d2c0;color:#18243a}#tabs button.on{background:#172941;color:#fff3d3}
-section{background:#fffcf4;border:1px solid #d8d4c4;border-top:0;padding:12px 18px 20px}
-.suggest{background:#172941;color:#fff3d3;border-radius:6px;padding:14px 16px;margin:6px 0 16px}.suggest h2{color:#ffca57;margin:0 0 6px}.suggest p{margin:4px 0}.big{font:900 34px/1 Arial;color:white}.suggest .row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin:8px 0}.suggest small{color:#cdd3e0}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px}.flav{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:6px 12px;align-items:end;margin:6px 0}.flav b{font-size:14px;align-self:center}
-.card{border:1px solid #d8d4c4;border-left:6px solid #9aa3a6;border-radius:6px;padding:12px 14px;margin:0 0 12px;background:white}.card.out{border-left-color:#e0a422}.card.bad{border-left-color:#c0391b;background:#fff6f1}.card.ok{border-left-color:#2f7a52}.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.stats{font:700 13px monospace;color:#5d6575}.pill{display:inline-block;font:700 12px monospace;padding:3px 9px;border-radius:12px;background:#e7e1cf;margin-right:4px}.pill.warn{background:#fff0c5;color:#6b4a00}.pill.bad{background:#ffd0b5;color:#8a2a12}.pill.ok{background:#cfe8d6;color:#1f5a37}
-table{width:100%;border-spacing:0;font-size:14px}th,td{padding:6px;border-bottom:1px solid #dcdacf;text-align:left}th{background:#223553;color:white;font-weight:600}td.n,th.n{text-align:right}.scroll{overflow:auto}
-.del{background:none;color:#8a2a12;padding:4px 9px;font-size:18px}.del:hover{background:#ffd0b5;color:#8a2a12}
-#saved{font-size:13px;font-weight:bold}footer{font-size:13px;margin:24px 0 35px}
-@media(max-width:640px){.flav{grid-template-columns:1fr 1fr 1fr}.flav b{grid-column:1/-1}section{padding:10px 10px 16px}}
-@media print{body{background:white;color:black;font-size:10pt}header,nav,button,footer,#tabs,.no-print{display:none!important}main{padding:0;max-width:none}section,section[hidden]{display:block!important;border:0;padding:0;margin-bottom:12px}.suggest{color:black;background:none;border:1px solid #777}.suggest h2,.big{color:black}.card{break-inside:avoid}*{print-color-adjust:exact}}
-</style>
+:root{--bg:#0a0908;--panel:#14110e;--panel2:#1c1814;--raise:#26201a;--line:#3b3128;--line2:#56473a;--beige:#f1e4c6;--beige2:#c9b994;--orange:#ff7b1c;--orange2:#ffa24f;--gold:#e9b44c;--ok:#86d6a0;--okbg:#12291b;--bad:#ff7457;--badbg:#3a140c;--warn:#ffcb63;--warnbg:#33260b}
+[hidden]{display:none!important}*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+header div,main{max-width:1250px;margin:auto;padding:16px 3%}
+header div,.bar,.bar nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+strong.logo{font:700 22px Georgia,serif;letter-spacing:2px;margin-right:auto}header a{text-decoration:none;font:600 14px system-ui,sans-serif;padding:10px 8px}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font:700 clamp(28px,7vw,42px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.5px;margin-top:6px}
+h2{font:700 21px/1.2 Georgia,serif;margin-top:8px}
+h3{font:700 13px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:24px 0 8px}
+small,.small{font-size:14px}
+.bar{justify-content:space-between;margin:6px 0 8px}
+.whose{margin:0 0 14px;padding:10px 14px;border-radius:10px;font-size:15px}
+button,select,input,textarea{font:inherit;border-radius:8px;min-height:44px;min-width:0;max-width:100%}
+input,select,textarea{font-size:16px;padding:9px 11px}
+button{font:700 15px/1.2 system-ui,sans-serif;padding:11px 16px;cursor:pointer}
+textarea{width:100%;resize:vertical}
+label{font-size:14px;font-weight:650;display:block}
+label input,label select,label textarea{display:block;width:100%;margin-top:5px;font-weight:400}
+details summary{cursor:pointer;padding:10px 0;font-size:18px;min-height:44px}
+#tabs{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+#tabs button{border-radius:10px 10px 0 0;flex:1 1 0;max-width:260px;font-size:16px;min-height:48px}
+section{border:1px solid;border-top:0;padding:14px 18px 22px;border-radius:0 0 12px 12px}
+.suggest{border-radius:12px;padding:14px 16px;margin:6px 0 16px}.suggest h2{margin:0 0 6px}.suggest p{margin:4px 0}
+.big{font:700 38px/1 Georgia,serif}.suggest .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;margin:8px 0}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 14px}.form>label{min-width:0}
+.flav{display:grid;gap:10px}
+.frow{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:6px 12px;align-items:end;padding:10px 12px;border-radius:10px}
+.frow b{align-self:center;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.card{border:1px solid;border-left:6px solid;border-radius:10px;padding:12px 14px;margin:0 0 12px;overflow-wrap:anywhere}
+.card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.card .top b{font-size:17px}
+.stats{font:700 14px/1.4 system-ui,sans-serif}
+.pill{display:inline-block;font:700 13px/1.2 system-ui,sans-serif;padding:5px 10px;border-radius:14px;margin:0 4px 4px 0}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.del{font-size:20px;padding:6px 14px;min-width:44px}
+.check{display:flex!important;gap:10px;align-items:center;font-weight:600;min-height:44px}
+.check input{width:24px;height:24px;min-height:0;margin:0;flex:none}
+#saved{font-size:14px;font-weight:bold}footer{font-size:14px;margin:24px 0 35px}
+@media screen{
+ body{background:var(--bg);color:var(--beige)}
+ header{background:#000;color:var(--beige);border-bottom:2px solid var(--orange)}header a{color:var(--beige2)}header a[aria-current]{color:var(--orange)}
+ a{color:var(--orange2)}
+ h1{color:var(--beige)}h2{color:var(--orange2)}h3{color:var(--orange)}
+ .whose{background:var(--panel2);border:1px solid var(--line);border-left:5px solid var(--gold);color:var(--beige)}.whose b{color:var(--gold)}
+ button,select,input,textarea{color:var(--beige);background:var(--panel2);border:1px solid var(--line2)}
+ input::placeholder,textarea::placeholder{color:#8f8168}
+ input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:var(--orange)}
+ input[type=date],input[type=time],input[type=datetime-local]{color-scheme:dark}
+ button{background:var(--raise)}button:hover,button:focus-visible{border-color:var(--orange)}
+ button.gold{background:var(--orange);color:#140c05;border-color:var(--orange)}button.gold:hover{background:var(--orange2)}
+ button.ghost{background:transparent;color:var(--beige)}
+ label{color:var(--beige2)}details summary{color:var(--orange2)}
+ #tabs{border-bottom:3px solid var(--orange)}
+ #tabs button{background:var(--panel2);color:var(--beige2);border-color:var(--line);border-bottom:0}
+ #tabs button[aria-selected=true]{background:var(--orange);color:#140c05}
+ section{background:var(--panel);border-color:var(--line)}
+ .suggest{background:linear-gradient(135deg,#1d140b,#120d08);border:1px solid var(--line2);border-left:5px solid var(--gold)}.suggest small{color:var(--beige2)}.big{color:var(--gold)}
+ .frow{background:var(--panel2);border:1px solid var(--line)}.frow b{color:var(--beige)}
+ .card{background:var(--panel2);border-color:var(--line);border-left-color:var(--line2);color:var(--beige)}
+ .card.c-ok{border-left-color:var(--ok)}
+ .card.c-out{border-left-color:var(--warn)}
+ main .card.c-bad{border-left-color:var(--bad)!important;background:#1d0d08!important}
+ main .card.c-ok{border-left-color:var(--ok)!important}main .card.c-out{border-left-color:var(--warn)!important}
+ .stats{color:var(--beige2)}
+ .pill{background:var(--raise);color:var(--beige2);border:1px solid var(--line)}
+ .pill.ok{background:var(--okbg);color:var(--ok);border-color:#2d6a41}
+ .pill.warn{background:var(--warnbg);color:var(--warn);border-color:#7a5a14}
+ .pill.bad{background:var(--badbg);color:var(--bad);border-color:#8a2f1c}
+ .del{background:transparent;color:var(--bad);border-color:transparent}.del:hover{background:var(--badbg)}
+ #formMsg,#useMsg{color:var(--gold)}
+ footer{color:var(--beige2)}#saved{color:var(--ok)}
+}
+@media(max-width:640px){
+ main{padding:12px 14px}
+ .frow{grid-template-columns:1fr 1fr 1fr}.frow b{grid-column:1/-1}
+ section{padding:12px 10px 16px}
+ .form{grid-template-columns:1fr 1fr}.form .wide{grid-column:1/-1}
+ .bar nav{width:100%}.bar nav button{flex:1}
+ .actions button{flex:1 1 100%}
+}
+@media(max-width:360px){.form{grid-template-columns:1fr}}
+@media print{body{background:white;color:black;font-size:10pt}header,nav,button,footer,#tabs,.no-print,.whose{display:none!important}main{padding:0;max-width:none}section,section[hidden]{display:block!important;border:0;padding:0;margin-bottom:12px}.suggest{color:black;background:none;border:1px solid #777}.suggest h2,.big{color:black}.card{break-inside:avoid;border:1px solid #999;border-left:4px solid #555;background:none;color:black}.pill{border:1px solid #999}input,select,textarea{border:0;border-bottom:1px solid #888;border-radius:0;padding:2px;min-height:0;background:none;color:black}*{print-color-adjust:exact}}
+</style><link rel="stylesheet" href="kit.css">
+<body>
+<script src="kit.js"></script>
 <header><div><strong class="logo">PIZZA SETUP</strong><a href="Pizza%20Setup.html">Guide</a><a href="Checklists.html">Checklists</a><a href="Allergens.html">Allergens</a><a href="Temperatures.html">Temperatures</a><a href="Records.html" aria-current="page">Records</a><a href="Compliance.html">Compliance</a></div></header>
 <main>
-<div class="bar"><h1>Market records</h1><nav><button onclick="window.print()">Print / Save PDF</button><button class="gold" id="export">CSV download</button></nav></div>
-<div id="tabs" role="tablist"><button data-tab="tally" class="on">Market tally</button><button data-tab="dough">Dough batches</button></div>
+<div class="bar"><h1 id="pageTitle">Market records</h1><nav><button onclick="window.print()">Print / Save PDF</button><button class="gold" id="export">CSV download</button></nav></div>
+<p class="whose" id="whose" role="status"></p>
+<div id="tabs" role="tablist" aria-label="Records"><button type="button" role="tab" id="tab-tally" aria-controls="panel-tally" data-tab="tally">Market tally</button><button type="button" role="tab" id="tab-dough" aria-controls="panel-dough" data-tab="dough">Dough batches</button></div>
 
-<section data-tab="tally">
- <div class="suggest" id="suggest"></div>
+<section data-tab="tally" id="panel-tally" role="tabpanel" aria-labelledby="tab-tally" data-roles="foh manager">
+ <div class="suggest" id="suggest" data-roles="manager"></div>
  <details class="no-print" id="formWrap" open><summary><b id="formTitle">Add a market</b></summary>
  <div class="form" style="margin-top:10px">
   <label>Market date<input id="f-date" type="date"></label>
-  <label>Where<input id="f-place" placeholder="e.g. Saturday farmers’ market"></label>
+  <label>Where<input id="f-place" maxlength="80" autocomplete="off" placeholder="e.g. Saturday farmers’ market"></label>
   <label>Setup<select id="f-setup"><option value="crew">Crew</option><option value="solo">Solo</option></select></label>
   <label>Weather<select id="f-weather"><option></option><option>Dry</option><option>Sunny</option><option>Cold</option><option>Rain</option><option>Wind</option></select></label>
   <label>Dough balls brought<input id="f-brought" type="number" min="0" inputmode="numeric"></label>
@@ -34,49 +109,88 @@ table{width:100%;border-spacing:0;font-size:14px}th,td{padding:6px;border-bottom
  <div id="focRow"><h3>Focaccias</h3><div class="form"><label>Brought<input id="f-fbrought" type="number" min="0" inputmode="numeric"></label><label>Sold<input id="f-fsold" type="number" min="0" inputmode="numeric"></label><label>Wasted<input id="f-fwaste" type="number" min="0" inputmode="numeric"></label></div></div>
  <h3>Packaging and notes</h3>
  <div class="form"><label>Boxes sold<input id="f-boxes" type="number" min="0" inputmode="numeric"></label><label>Plates used<input id="f-plates" type="number" min="0" inputmode="numeric"></label><label>Sold out at (time)<input id="f-soldout" type="time"></label></div>
- <label style="margin-top:10px">Notes<textarea id="f-notes" rows="2" placeholder="Queue at lunch, ran low on goat’s cheese…"></textarea></label>
- <p style="margin-top:12px"><button class="gold" id="saveMarket">Save market</button> <button class="ghost" id="fromCheck">Fill from that day’s checklist</button> <button class="ghost" id="cancelEdit" hidden>Cancel edit</button> <small id="formMsg"></small></p>
+ <label style="margin-top:12px">Notes<textarea id="f-notes" rows="3" maxlength="1000" placeholder="Queue at lunch, ran low on goat’s cheese…"></textarea></label>
+ <div class="actions"><button class="gold" id="saveMarket">Save market</button><button class="ghost" id="fromCheck">Fill from that day’s checklist</button><button class="ghost" id="cancelEdit" hidden>Cancel edit</button><small id="formMsg" role="status"></small></div>
  </details>
  <h3>Past markets</h3>
  <div id="markets"></div>
 </section>
 
-<section data-tab="dough" hidden>
+<section data-tab="dough" id="panel-dough" role="tabpanel" aria-labelledby="tab-dough" data-roles="chef manager" hidden>
  <p>Log every batch of dough<span class="crewOnly"> and focaccia</span> from the moment it is made. The page works out when each batch must be used by and warns you before it runs out. Set the hours to match your recipe and food safety plan.</p>
  <div class="form no-print" style="margin:10px 0">
   <label>What<select id="d-type"><option>Pizza dough</option><option>Focaccia</option></select></label>
-  <label>Made<input id="d-made" type="datetime-local"></label>
+  <label class="wide">Made<input id="d-made" type="datetime-local"></label>
   <label>How many<input id="d-qty" type="number" min="0" inputmode="numeric"></label>
-  <label>Made by<input id="d-by"></label>
+  <label>Made by<input id="d-by" maxlength="40" autocomplete="off"></label>
   <label>Use within (hours)<input id="d-hours" type="number" min="1" step="1" inputmode="numeric"></label>
-  <label>&nbsp;<button class="gold" id="addBatch" style="width:100%">+ Log batch</button></label>
+  <label>&nbsp;<button class="gold" id="addBatch" style="width:100%;margin-top:5px">+ Log batch</button></label>
  </div>
- <label class="no-print" style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="showDone" style="width:auto;display:inline"> Show finished batches</label>
+ <label class="check no-print"><input type="checkbox" id="showDone"> Show finished batches</label>
  <div id="batches" style="margin-top:10px"></div>
 </section>
 <footer><p id="saved" role="status"></p>Records stay in this browser on this device. Download a copy regularly. The suggestion is a starting point; trust what you see at your own markets.</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id),KEY='pizza-records-v1';
+// Shared helpers from kit.js, with safe fallbacks if it failed to load.
+const K=window.PizzaKit||{role:()=>'',can:()=>true,showAll:()=>false,roleName:()=>'',esc:v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))};
+const esc=K.esc;
 const names=['Margherita','3 Meats 3 Cheeses','Goat’s cheese & onion'];
 const pad=n=>String(n).padStart(2,'0'),isoDay=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),local=d=>isoDay(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
-let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-S.markets=S.markets||[];S.batches=S.batches||[];S.doughHours=S.doughHours||72;S.focHours=S.focHours||24;
-let failed=false,editing=null;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));failed=false}catch{failed=true}$('saved').textContent=failed?'Browser storage unavailable. Download a copy before closing.':'Saved in this browser · '+new Date().toLocaleTimeString('en-GB')}
-const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const num=v=>v===''||v===undefined||v===null||isNaN(v)?0:+v;
+const str=v=>v===undefined||v===null?'':String(v);
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+if(!S||typeof S!=='object'||Array.isArray(S))S={};
+// Clean whatever is in storage so a damaged or tampered record cannot break the page.
+S.markets=(Array.isArray(S.markets)?S.markets:[]).filter(m=>m&&typeof m==='object').map(m=>Object.assign({},m,{date:str(m.date),
+ sold:names.map((_,i)=>num(Array.isArray(m.sold)?m.sold[i]:0)),waste:names.map((_,i)=>num(Array.isArray(m.waste)?m.waste[i]:0)),out:names.map((_,i)=>!!(Array.isArray(m.out)&&m.out[i]))}));
+S.batches=(Array.isArray(S.batches)?S.batches:[]).filter(b=>b&&typeof b==='object').map(b=>Object.assign({},b,{type:str(b.type)||'Pizza dough',made:str(b.made),qty:num(b.qty),hours:num(b.hours)||72,done:!!b.done}));
+S.doughHours=num(S.doughHours)||72;S.focHours=num(S.focHours)||24;
+let failed=false,editing=null,tab='',shownRole=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));failed=false}catch{failed=true}$('saved').textContent=failed?'Browser storage unavailable. Download a copy before closing.':'Saved in this browser · '+new Date().toLocaleTimeString('en-GB')}
 const setupNow=()=>{try{return localStorage.getItem('pizza-setup')==='solo'?'solo':'crew'}catch{return 'crew'}};
-// ---------- Tabs ----------
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.hidden=s.dataset.tab!==b.dataset.tab);if(b.dataset.tab==='dough')drawBatches()});
+
+// ---------- Roles and tabs ----------
+// Front of house keeps the market tally, the chef keeps dough batches, the manager sees both plus the plan.
+const TAB_ROLES={tally:'foh manager',dough:'chef manager'};
+const allowedTabs=()=>Object.keys(TAB_ROLES).filter(t=>K.can(TAB_ROLES[t]));
+function showTab(t){
+ tab=t;
+ document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;b.classList.toggle('on',on)});
+ document.querySelectorAll('section[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==t);
+ drawMarkets();drawBatches();
+}
+function applyRole(){
+ const r=K.role(),all=K.showAll&&K.showAll(),tabs=allowedTabs();
+ document.querySelectorAll('#tabs button').forEach(b=>b.hidden=!tabs.includes(b.dataset.tab));
+ $('tabs').hidden=tabs.length<2;
+ const lines={
+  foh:['Front of house','Your market tally: what sold, what was wasted, boxes and plates. Dough batches are kept by the chef.','Market tally'],
+  chef:['Chef','Your dough batches: when each was made, fridge temperatures and use-by times. The market tally is kept by front of house.','Dough batches'],
+  manager:['Manager','The market tally, every dough batch and the plan for the next market.','Market records']};
+ const l=lines[r];
+ $('whose').innerHTML=l?'<b>'+esc(l[0])+' records</b> · '+esc(all?'Showing every role’s records on this phone.':l[1]):'Choose your role at the top to see just the records you keep.';
+ $('pageTitle').textContent=l&&!all?l[2]:'Market records';
+ const def=r==='chef'?'dough':'tally';
+ // A new role opens on its own default tab; otherwise stay where you were.
+ const keep=shownRole===r&&tabs.includes(tab);shownRole=r;
+ showTab(keep?tab:tabs.includes(def)?def:tabs[0]||'tally');
+}
+document.querySelectorAll('#tabs button').forEach(b=>{
+ b.onclick=()=>showTab(b.dataset.tab);
+ b.onkeydown=e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const vis=[...document.querySelectorAll('#tabs button:not([hidden])')],i=vis.indexOf(b),n=vis[(i+(e.key==='ArrowRight'?1:vis.length-1))%vis.length];if(n){n.focus();showTab(n.dataset.tab)}};
+});
+addEventListener('pizza-role',applyRole);
+
 // ---------- Market tally ----------
-$('flavours').innerHTML='<span></span><small><b>Sold</b></small><small><b>Wasted</b></small><small><b>Sold out?</b></small>'+names.map((n,i)=>'<b>'+n+'</b><input aria-label="'+n+' sold" id="f-sold'+i+'" type="number" min="0" inputmode="numeric"><input aria-label="'+n+' wasted" id="f-waste'+i+'" type="number" min="0" inputmode="numeric"><select aria-label="'+n+' sold out" id="f-out'+i+'"><option value="">No</option><option value="1">Yes</option></select>').join('');
+$('flavours').innerHTML=names.map((n,i)=>'<div class="frow"><b>'+esc(n)+'</b><label>Sold<input id="f-sold'+i+'" type="number" min="0" inputmode="numeric"></label><label>Wasted<input id="f-waste'+i+'" type="number" min="0" inputmode="numeric"></label><label>Sold out?<select id="f-out'+i+'"><option value="">No</option><option value="1">Yes</option></select></label></div>').join('');
 const fields=['date','place','setup','weather','brought','left','fbrought','fsold','fwaste','boxes','plates','soldout','notes'];
 function blank(){fields.forEach(f=>$('f-'+f).value='');names.forEach((_,i)=>{$('f-sold'+i).value='';$('f-waste'+i).value='';$('f-out'+i).value=''});$('f-date').value=isoDay(new Date());$('f-setup').value=setupNow();focVis()}
 function focVis(){$('focRow').hidden=$('f-setup').value==='solo'}
 $('f-setup').onchange=focVis;
 function readForm(){let m={};fields.forEach(f=>m[f]=$('f-'+f).value);m.sold=names.map((_,i)=>num($('f-sold'+i).value));m.waste=names.map((_,i)=>num($('f-waste'+i).value));m.out=names.map((_,i)=>$('f-out'+i).value==='1');return m}
-function fillForm(m){fields.forEach(f=>$('f-'+f).value=m[f]??'');names.forEach((_,i)=>{$('f-sold'+i).value=m.sold[i]||'';$('f-waste'+i).value=m.waste[i]||'';$('f-out'+i).value=m.out[i]?'1':''});focVis()}
+function fillForm(m){fields.forEach(f=>$('f-'+f).value=str(m[f]));if(!$('f-setup').value)$('f-setup').value=setupNow();names.forEach((_,i)=>{$('f-sold'+i).value=m.sold[i]||'';$('f-waste'+i).value=m.waste[i]||'';$('f-out'+i).value=m.out[i]?'1':''});focVis()}
 $('saveMarket').onclick=()=>{
  let m=readForm();if(!m.date){$('formMsg').textContent='Add the market date first.';return}
  if(!m.sold.some(Boolean)&&!m.brought){$('formMsg').textContent='Add at least the pizzas sold.';return}
@@ -87,14 +201,14 @@ $('saveMarket').onclick=()=>{
 $('cancelEdit').onclick=()=>{editing=null;$('cancelEdit').hidden=true;$('formTitle').textContent='Add a market';blank()};
 $('fromCheck').onclick=()=>{
  let d=$('f-date').value,c=null;try{c=JSON.parse(localStorage.getItem('pizza-checks-v1-'+d))}catch{}
- if(!c){$('formMsg').textContent='No checklist saved for '+d+'.';return}
- const v=c.vals||{};$('f-setup').value=c.setup||setupNow();focVis();
- if(c.covers&&!$('f-brought').value)$('f-brought').value=Math.ceil(c.covers*(1+(c.buffer||0)/100));
- for(let [k,f] of [['left-dough','left'],['used-boxes','boxes'],['used-plates','plates'],['left-foc','fwaste']])if(v[k]!==undefined&&v[k]!=='')$('f-'+f).value=v[k];
- if(v.notes&&!$('f-notes').value)$('f-notes').value=v.notes;
+ if(!c||typeof c!=='object'){$('formMsg').textContent='No checklist saved for '+d+'.';return}
+ const v=c.vals&&typeof c.vals==='object'?c.vals:{};$('f-setup').value=c.setup==='solo'?'solo':c.setup==='crew'?'crew':setupNow();focVis();
+ if(num(c.covers)&&!$('f-brought').value)$('f-brought').value=Math.ceil(num(c.covers)*(1+num(c.buffer)/100));
+ for(let [k,f] of [['left-dough','left'],['used-boxes','boxes'],['used-plates','plates'],['left-foc','fwaste']])if(v[k]!==undefined&&v[k]!=='')$('f-'+f).value=str(v[k]);
+ if(v.notes&&!$('f-notes').value)$('f-notes').value=str(v.notes);
  $('formMsg').textContent='Filled from the '+d+' checklist. Add the pizzas sold for each flavour.'
 };
-function totals(m){const sold=m.sold.reduce((a,b)=>a+b,0),waste=m.waste.reduce((a,b)=>a+b,0);return {sold,waste,anyOut:m.out.some(Boolean)||(m.left!==''&&num(m.left)===0&&num(m.brought)>0)}}
+function totals(m){const sold=m.sold.reduce((a,b)=>a+b,0),waste=m.waste.reduce((a,b)=>a+b,0);return {sold,waste,anyOut:m.out.some(Boolean)||(m.left!==''&&m.left!==undefined&&num(m.left)===0&&num(m.brought)>0)}}
 function suggestion(){
  const setup=setupNow(),list=S.markets.filter(m=>m.setup===setup).slice(0,5);
  if(!list.length)return {setup,none:true};
@@ -107,26 +221,28 @@ function suggestion(){
  return {setup,list,avg,max,soldOut,covers,mix,boxShare,foc,waste,sold}
 }
 function drawSuggest(){
+ // The plan is the manager's job; other roles never see it (data-roles hides the box, and we skip the work too).
+ if(!K.can('manager')){$('suggest').innerHTML='';return}
  const s=suggestion(),name=s.setup==='solo'?'Solo':'Crew';
  if(s.none){$('suggest').innerHTML='<h2>Next market</h2><p>Record a few '+name+' markets and this will suggest how many dough balls to bring and the flavour mix.</p><small>Switch setup in the main guide or on the Checklists page.</small>';return}
- $('suggest').innerHTML='<h2>Next '+name+' market</h2><div class="row"><div><small>Bring about</small><div class="big">'+s.covers+'</div><small>pizzas’ worth of dough</small></div>'+(s.setup==='crew'&&s.foc?'<div><small>Focaccias</small><div class="big">'+s.foc+'</div></div>':'')+'<div><small>Flavour mix</small><p>'+names.map((n,i)=>n+' '+s.mix[i]+'%').join(' · ')+'</p></div>'+(s.setup==='solo'?'<div><small>Boxes</small><p>'+Math.round(s.boxShare*100)+'% of pizzas</p></div>':'')+'</div>'+
- '<p><small>Based on your last '+s.list.length+' '+name+' market'+(s.list.length>1?'s':'')+': average '+s.avg.toFixed(0)+' sold, best '+s.max+'. '+(s.soldOut?'You sold out of something at '+s.soldOut+' of them, so this allows for more demand. ':'')+(s.sold?'Waste was '+Math.round(s.waste*100/(s.sold+s.waste||1))+'% of pizzas made.':'')+' Spare stock is added on the Checklists page.</small></p>'+
- '<p><button class="gold" id="usePlan">Use for new checklists</button> <small id="useMsg"></small></p>';
- $('usePlan').onclick=()=>{try{localStorage.setItem('pizza-plan-defaults',JSON.stringify({setup:s.setup,covers:s.covers,foc:s.foc||undefined,mix:s.mix,boxShare:s.boxShare}))}catch{};$('useMsg').textContent='Done. New checklist dates will start with these numbers.'}
+ $('suggest').innerHTML='<h2>Next '+name+' market</h2><div class="row"><div><small>Bring about</small><div class="big">'+num(s.covers)+'</div><small>pizzas’ worth of dough</small></div>'+(s.setup==='crew'&&s.foc?'<div><small>Focaccias</small><div class="big">'+num(s.foc)+'</div></div>':'')+'<div><small>Flavour mix</small><p>'+names.map((n,i)=>esc(n)+' '+num(s.mix[i])+'%').join(' · ')+'</p></div>'+(s.setup==='solo'?'<div><small>Boxes</small><p>'+Math.round(s.boxShare*100)+'% of pizzas</p></div>':'')+'</div>'+
+ '<p><small>Based on your last '+s.list.length+' '+name+' market'+(s.list.length>1?'s':'')+': average '+s.avg.toFixed(0)+' sold, best '+num(s.max)+'. '+(s.soldOut?'You sold out of something at '+s.soldOut+' of them, so this allows for more demand. ':'')+(s.sold?'Waste was '+Math.round(s.waste*100/(s.sold+s.waste||1))+'% of pizzas made.':'')+' Spare stock is added on the Checklists page.</small></p>'+
+ '<div class="btnrow"><button class="gold" id="usePlan">Use for new checklists</button> <small id="useMsg" role="status"></small></div>';
+ $('usePlan').onclick=()=>{if(!K.can('manager'))return;try{localStorage.setItem('pizza-plan-defaults',JSON.stringify({setup:s.setup,covers:s.covers,foc:s.foc||undefined,mix:s.mix,boxShare:s.boxShare}))}catch{};$('useMsg').textContent='Done. New checklist dates will start with these numbers.'}
 }
 function drawMarkets(){
  drawSuggest();
  if(!S.markets.length){$('markets').innerHTML='<p class="small">No markets recorded yet.</p>';return}
  $('markets').innerHTML=S.markets.map((m,i)=>{const t=totals(m),wp=t.sold+t.waste?Math.round(t.waste*100/(t.sold+t.waste)):0;
-  return '<div class="card '+(t.anyOut?'out':wp>15?'bad':'ok')+'"><div class="top"><div><b>'+esc(m.date)+'</b> · '+esc(m.place||'Market')+' <span class="pill">'+(m.setup==='solo'?'Solo':'Crew')+'</span>'+(m.weather?'<span class="pill">'+esc(m.weather)+'</span>':'')+'</div><div class="no-print"><button class="ghost" data-edit="'+i+'">Edit</button> <button class="del" data-del="'+i+'" aria-label="Delete market">×</button></div></div>'+
+  return '<div class="card '+(t.anyOut?'c-out':wp>15?'c-bad':'c-ok')+'"><div class="top"><div><b>'+esc(m.date)+'</b> · '+esc(m.place||'Market')+' <span class="pill">'+(m.setup==='solo'?'Solo':'Crew')+'</span>'+(m.weather?'<span class="pill">'+esc(m.weather)+'</span>':'')+'</div><div class="no-print btnrow" style="margin:0"><button class="ghost" data-edit="'+i+'">Edit</button><button class="del" data-del="'+i+'" aria-label="Delete the '+esc(m.date)+' market">×</button></div></div>'+
   '<p class="stats">'+t.sold+' pizzas sold · '+t.waste+' wasted ('+wp+'%)'+(m.setup==='crew'&&num(m.fsold)?' · '+num(m.fsold)+' focaccias':'')+(num(m.boxes)?' · '+num(m.boxes)+' boxes':'')+'</p>'+
-  '<p>'+names.map((n,j)=>'<span class="pill'+(m.out[j]?' warn':'')+'">'+n+': '+m.sold[j]+(m.waste[j]?' (+'+m.waste[j]+' wasted)':'')+(m.out[j]?' · sold out':'')+'</span>').join('')+(t.anyOut?'<span class="pill warn">Sold out'+(m.soldout?' at '+esc(m.soldout):'')+'</span>':'')+(wp>15?'<span class="pill bad">High waste</span>':'')+'</p>'+(m.notes?'<p class="small">'+esc(m.notes)+'</p>':'')+'</div>'}).join('');
+  '<p>'+names.map((n,j)=>'<span class="pill'+(m.out[j]?' warn':'')+'">'+esc(n)+': '+num(m.sold[j])+(m.waste[j]?' (+'+num(m.waste[j])+' wasted)':'')+(m.out[j]?' · sold out':'')+'</span>').join('')+(t.anyOut?'<span class="pill warn">Sold out'+(m.soldout?' at '+esc(m.soldout):'')+'</span>':'')+(wp>15?'<span class="pill bad">High waste</span>':'')+'</p>'+(m.notes?'<p class="small" style="white-space:pre-wrap">'+esc(m.notes)+'</p>':'')+'</div>'}).join('');
  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{editing=+b.dataset.edit;fillForm(S.markets[editing]);$('formWrap').open=true;$('formTitle').textContent='Edit market';$('cancelEdit').hidden=false;$('formWrap').scrollIntoView({behavior:'smooth'})});
- document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{let m=S.markets[+b.dataset.del];if(!confirm('Delete the '+m.date+' market record?'))return;S.markets.splice(+b.dataset.del,1);save();drawMarkets()})
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{let m=S.markets[+b.dataset.del];if(!confirm('Delete the '+m.date+' market record?'))return;S.markets.splice(+b.dataset.del,1);if(editing!==null){editing=null;$('cancelEdit').hidden=true;$('formTitle').textContent='Add a market';blank()}save();drawMarkets()})
 }
 // ---------- Dough batches ----------
 function useBy(b){return new Date(new Date(b.made).getTime()+b.hours*36e5)}
-function when(d){return d.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+function when(d){return isNaN(d)?'unknown time':d.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
 function span(ms){let h=Math.floor(Math.abs(ms)/36e5),m=Math.round(Math.abs(ms)%36e5/6e4);return h?h+'h '+m+'m':m+'m'}
 function resetBatchForm(){$('d-made').value=local(new Date());$('d-qty').value='';$('d-hours').value=$('d-type').value==='Focaccia'?S.focHours:S.doughHours}
 $('d-type').onchange=()=>$('d-hours').value=$('d-type').value==='Focaccia'?S.focHours:S.doughHours;
@@ -134,33 +250,40 @@ $('addBatch').onclick=()=>{
  if(!$('d-made').value||!num($('d-qty').value)){alert('Add when it was made and how many.');return}
  const type=$('d-type').value,hours=num($('d-hours').value)||72;
  if(type==='Focaccia')S.focHours=hours;else S.doughHours=hours;
- S.batches.unshift({id:Date.now(),type,made:$('d-made').value,qty:num($('d-qty').value),by:$('d-by').value,hours,out:'',fridge:'',used:'',wasted:'',done:false});
+ S.batches.unshift({id:Date.now(),type,made:$('d-made').value,qty:num($('d-qty').value),by:$('d-by').value.trim(),hours,out:'',fridge:'',used:'',wasted:'',done:false});
  save();resetBatchForm();drawBatches()
 };
 function drawBatches(){
  document.querySelectorAll('.crewOnly').forEach(e=>e.hidden=setupNow()==='solo');
  const now=Date.now(),list=S.batches.filter(b=>$('showDone').checked||!b.done);
  if(!list.length){$('batches').innerHTML='<p class="small">'+(S.batches.length?'No open batches. Tick “Show finished batches” to see older ones.':'No batches logged yet.')+'</p>';return}
- $('batches').innerHTML=list.map(b=>{const i=S.batches.indexOf(b),u=useBy(b),left=u-now,state=b.done?'':left<0?'bad':left<12*36e5?'out':'ok';
-  const status=b.done?'<span class="pill">Finished</span>':left<0?'<span class="pill bad">Past use-by by '+span(left)+'. Do not use</span>':left<12*36e5?'<span class="pill warn">Use within '+span(left)+'</span>':'<span class="pill ok">'+span(left)+' left</span>';
-  const outFor=b.out&&!b.done?'<span class="pill">Out of fridge '+span(now-new Date(b.out))+'</span>':'';
-  return '<div class="card '+state+'"><div class="top"><div><b>'+esc(b.type)+'</b> · '+b.qty+' '+(b.type==='Focaccia'?'focaccias':'balls')+(b.by?' · '+esc(b.by):'')+'</div><div>'+status+outFor+'</div></div>'+
-  '<p class="stats">Made '+when(new Date(b.made))+' · use by '+when(u)+' ('+b.hours+'h)</p>'+
-  '<div class="form"><label>Into fridge °C<input type="number" step="0.1" inputmode="decimal" data-b="'+i+'" data-k="fridge" value="'+esc(b.fridge)+'"></label><label>Out of fridge<input type="datetime-local" data-b="'+i+'" data-k="out" value="'+esc(b.out)+'"></label><label>Used<input type="number" min="0" inputmode="numeric" data-b="'+i+'" data-k="used" value="'+esc(b.used)+'"></label><label>Thrown away<input type="number" min="0" inputmode="numeric" data-b="'+i+'" data-k="wasted" value="'+esc(b.wasted)+'"></label></div>'+
-  '<p class="no-print" style="margin:10px 0 0"><button class="ghost" data-now="'+i+'">Out of fridge now</button> <button class="ghost" data-done="'+i+'">'+(b.done?'Reopen':'Mark finished')+'</button> <button class="del" data-bdel="'+i+'" aria-label="Delete batch">×</button></p></div>'}).join('');
+ $('batches').innerHTML=list.map(b=>{const i=S.batches.indexOf(b),u=useBy(b),left=u-now,state=b.done?'':isNaN(left)?'c-out':left<0?'c-bad':left<12*36e5?'c-out':'c-ok';
+  const status=b.done?'<span class="pill">Finished</span>':isNaN(left)?'<span class="pill warn">Check the made time</span>':left<0?'<span class="pill bad">Past use-by by '+span(left)+'. Do not use</span>':left<12*36e5?'<span class="pill warn">Use within '+span(left)+'</span>':'<span class="pill ok">'+span(left)+' left</span>';
+  const outAt=new Date(b.out),outFor=b.out&&!b.done&&!isNaN(outAt)?'<span class="pill">Out of fridge '+span(now-outAt)+'</span>':'';
+  return '<div class="card '+state+'"><div class="top"><div><b>'+esc(b.type)+'</b> · '+num(b.qty)+' '+(b.type==='Focaccia'?'focaccias':'balls')+(b.by?' · '+esc(b.by):'')+'</div><div>'+status+outFor+'</div></div>'+
+  '<p class="stats">Made '+esc(when(new Date(b.made)))+' · use by '+esc(when(u))+' ('+num(b.hours)+'h)</p>'+
+  '<div class="form"><label>Into fridge °C<input type="number" step="0.1" inputmode="decimal" data-b="'+i+'" data-k="fridge" value="'+esc(b.fridge)+'"></label><label class="wide">Out of fridge<input type="datetime-local" data-b="'+i+'" data-k="out" value="'+esc(b.out)+'"></label><label>Used<input type="number" min="0" inputmode="numeric" data-b="'+i+'" data-k="used" value="'+esc(b.used)+'"></label><label>Thrown away<input type="number" min="0" inputmode="numeric" data-b="'+i+'" data-k="wasted" value="'+esc(b.wasted)+'"></label></div>'+
+  '<div class="no-print btnrow"><button class="ghost" data-now="'+i+'">Out of fridge now</button><button class="ghost" data-done="'+i+'">'+(b.done?'Reopen':'Mark finished')+'</button><button class="del" data-bdel="'+i+'" aria-label="Delete batch">×</button></div></div>'}).join('');
  document.querySelectorAll('[data-b]').forEach(el=>el.onchange=()=>{S.batches[+el.dataset.b][el.dataset.k]=el.value;save();drawBatches()});
  document.querySelectorAll('[data-now]').forEach(el=>el.onclick=()=>{S.batches[+el.dataset.now].out=local(new Date());save();drawBatches()});
  document.querySelectorAll('[data-done]').forEach(el=>el.onclick=()=>{let b=S.batches[+el.dataset.done];b.done=!b.done;save();drawBatches()});
  document.querySelectorAll('[data-bdel]').forEach(el=>el.onclick=()=>{if(!confirm('Delete this batch record?'))return;S.batches.splice(+el.dataset.bdel,1);save();drawBatches()})
 }
-$('showDone').onchange=drawBatches;setInterval(()=>{if(!$('batches').closest('section').hidden&&!document.activeElement.closest('#batches'))drawBatches()},60000);
+$('showDone').onchange=drawBatches;setInterval(()=>{if(!$('batches').closest('section').hidden&&!(document.activeElement&&document.activeElement.closest('#batches')))drawBatches()},60000);
 // ---------- Export ----------
+// Exports only what this role keeps (the manager gets everything).
 $('export').onclick=()=>{
- const q=v=>{let s=String(v??'');if(/^\s*[=+@-]/.test(s)&&!/^[-+]?[0-9.]+$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
- const rows=[['Market tally'],['Date','Where','Setup','Weather','Dough brought','Dough left',...names.flatMap(n=>[n+' sold',n+' wasted',n+' sold out']),'Focaccias brought','Focaccias sold','Focaccias wasted','Boxes','Plates','Sold out at','Notes']];
- S.markets.forEach(m=>rows.push([m.date,m.place,m.setup,m.weather,m.brought,m.left,...names.flatMap((_,i)=>[m.sold[i],m.waste[i],m.out[i]?'yes':'']),m.fbrought,m.fsold,m.fwaste,m.boxes,m.plates,m.soldout,m.notes]));
- rows.push([],['Dough batches'],['Type','Made','Quantity','Made by','Use within (h)','Use by','Into fridge °C','Out of fridge','Used','Thrown away','Finished']);
- S.batches.forEach(b=>rows.push([b.type,b.made,b.qty,b.by,b.hours,local(useBy(b)),b.fridge,b.out,b.used,b.wasted,b.done?'yes':'']));
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Market-records-'+isoDay(new Date())+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
-blank();resetBatchForm();drawMarkets();
+ const q=v=>{let s=String(v??'');if(/^\s*[=+@\-\t\r]/.test(s)&&!/^[-+]?[0-9.]+$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ const tabs=allowedTabs(),rows=[];
+ if(tabs.includes('tally')){
+  rows.push(['Market tally'],['Date','Where','Setup','Weather','Dough brought','Dough left',...names.flatMap(n=>[n+' sold',n+' wasted',n+' sold out']),'Focaccias brought','Focaccias sold','Focaccias wasted','Boxes','Plates','Sold out at','Notes']);
+  S.markets.forEach(m=>rows.push([m.date,m.place,m.setup,m.weather,m.brought,m.left,...names.flatMap((_,i)=>[m.sold[i],m.waste[i],m.out[i]?'yes':'']),m.fbrought,m.fsold,m.fwaste,m.boxes,m.plates,m.soldout,m.notes]));
+ }
+ if(tabs.includes('dough')){
+  if(rows.length)rows.push([]);
+  rows.push(['Dough batches'],['Type','Made','Quantity','Made by','Use within (h)','Use by','Into fridge °C','Out of fridge','Used','Thrown away','Finished']);
+  S.batches.forEach(b=>{const u=useBy(b);rows.push([b.type,b.made,b.qty,b.by,b.hours,isNaN(u)?'':local(u),b.fridge,b.out,b.used,b.wasted,b.done?'yes':''])});
+ }
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=(tabs.length===1?(tabs[0]==='dough'?'Dough-batches-':'Market-tally-'):'Market-records-')+isoDay(new Date())+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+blank();resetBatchForm();applyRole();
 </script><script src="outbox.js"></script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></html>

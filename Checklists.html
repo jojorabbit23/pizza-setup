@@ -1,29 +1,58 @@
-<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checklists • Pizza Setup</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#152238"><link rel="icon" href="icon.svg">
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checklists • Pizza Setup</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0908"><link rel="icon" href="icon.svg">
 <style>
-[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f7f1df;color:#18243a;font:16px/1.42 system-ui,sans-serif}header{background:#152238;color:#fff3d3;border-bottom:5px solid #d34b30}header div,main{max-width:1250px;margin:auto;padding:18px 3%}header div,.bar,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}strong.logo{font:italic 1000 26px Arial;letter-spacing:-1px;text-shadow:2px 2px #a42e1e;margin-right:auto}a{color:#174c73}header a{color:inherit;text-decoration:none;font:700 14px monospace;padding:7px}header a[aria-current]{border-bottom:3px solid #ffca57}h1,h2,h3,p{margin:0 0 10px}h1{font:900 clamp(28px,4vw,42px)/1.04 Arial;letter-spacing:-1.4px;margin-top:9px}h2{font-size:21px;margin-top:8px}h3{font:800 13px monospace;letter-spacing:.08em;text-transform:uppercase;color:#8f3a24;margin:22px 0 4px}small,.small{font-size:14px}.bar{justify-content:space-between;margin:6px 0 14px}.strip{background:#fff0c5;padding:11px 14px;border-left:5px solid #b84828;margin:12px 0}
-button,select,input,textarea{font:inherit;color:inherit;border:1px solid #a4adac;border-radius:4px;padding:7px;min-width:0;background:white}button,select{cursor:pointer}button{background:#172941;color:white;font:700 14px monospace;border:0;padding:11px}button:hover,button:focus-visible{background:#a03220}button.gold,button.on{background:#ffca57;color:#1d2836}textarea{width:100%;resize:vertical}
-.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0 16px;align-items:end}.controls label{font-size:14px;font-weight:650;display:block}.controls input,.controls select{display:block;width:100%}.seg{display:flex;gap:4px}.seg button{flex:1;padding:9px 6px}
-#tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:3px solid #172941;margin-top:8px}#tabs button{border-radius:4px 4px 0 0;background:#d8d2c0;color:#18243a;padding:11px 14px}#tabs button.on{background:#172941;color:#fff3d3}#tabs b{display:inline-block;min-width:3.2em;margin-left:6px;font-size:12px;padding:1px 6px;border-radius:9px;background:#ffffff70;text-align:center}#tabs button.on b{background:#ffca57;color:#1d2836}#tabs button.full b{background:#3d8a5f;color:white}
-section{background:#fffcf4;border:1px solid #d8d4c4;border-top:0;padding:4px 18px 18px}section[hidden]{display:none}
-.item{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid #ece6d4}.item input[type=checkbox]{width:22px;height:22px;accent-color:#2f7a52;margin:0}.item span{font-size:15.5px}.item em{display:block;font-style:normal;font-size:13px;color:#5d6575}.item:has(:checked) span{color:#2f6b49;text-decoration:line-through;text-decoration-color:#2f6b4980}.qty{font:700 14px monospace;background:#f2ead4;padding:4px 9px;border-radius:4px;white-space:nowrap;text-align:right}
-.ing{grid-template-columns:28px 1fr auto 150px}.ing input[type=date]{width:100%;font-size:14px;padding:5px}
-table{width:100%;border-spacing:0;font-size:14px;margin-top:6px}th,td{padding:6px;border-bottom:1px solid #dcdacf;text-align:left}th{background:#223553;color:white;font-weight:600}td input[type=checkbox]{width:20px;height:20px;accent-color:#2f7a52}td input[type=time],td input[type=number],td input[type=text]{width:100%;max-width:120px}.scroll{overflow:auto}
-.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0}.counts label{font-size:14px;font-weight:650}.counts input{display:block;width:100%}
-.recipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 14px;margin:8px 0}.recipe label{font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}.recipe input{width:90px}
-details{margin:14px 0}summary{font-weight:bold;cursor:pointer}#saved{font-size:13px;font-weight:bold}footer{font-size:13px;margin:20px 0 35px}.done-note{color:#2f6b49;font-weight:700}
-@media(max-width:640px){header strong.logo{width:100%}.ing{grid-template-columns:28px 1fr auto}.ing input[type=date]{grid-column:2/4}section{padding:4px 10px 14px}#tabs button{padding:9px 9px;font-size:13px}}
-@media print{@page{size:A4;margin:10mm}body{background:white;color:black;font-size:10pt}header,nav,.no-print,#tabs,footer,details,button{display:none!important}main{padding:0;max-width:none}section,section[hidden]{display:block!important;border:0;padding:0;break-before:page}section:first-of-type{break-before:auto}.item{padding:4px 2px;break-inside:avoid}.item span{text-decoration:none!important;color:black!important}.qty{background:none;border:1px solid #999}*{print-color-adjust:exact}input{border:0;border-bottom:1px solid #777;border-radius:0}}
+:root{--bg:#0a0908;--panel:#14110e;--panel2:#1c1814;--raise:#26201a;--line:#3b3128;--line2:#56473a;--beige:#f1e4c6;--beige2:#c9b994;--orange:#ff7b1c;--orange2:#ffa24f;--gold:#e9b44c;--ok:#86d6a0;--okbg:#12291b;--bad:#ff7457;--badbg:#3a140c;--warn:#ffcb63;--warnbg:#33260b}
+[hidden]{display:none!important}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--beige);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+header{background:#000;color:var(--beige);border-bottom:2px solid var(--orange)}header div,main{max-width:1250px;margin:auto;padding:16px 3%}header div,.bar,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+strong.logo{font:700 22px Georgia,serif;letter-spacing:2px;margin-right:auto}a{color:var(--orange2)}header a{color:var(--beige2);text-decoration:none;font:600 14px system-ui,sans-serif;padding:10px}
+h1,h2,h3,p{margin:0 0 10px}h1{font:700 clamp(28px,6vw,40px)/1.1 Georgia,serif;margin-top:6px}h2{font:700 22px/1.2 Georgia,serif;color:var(--orange2);margin-top:16px}
+h3{font:700 13px/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin:24px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+small,.small{font-size:14px;color:var(--beige2)}.bar{justify-content:space-between;margin:4px 0 6px}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px}.who b{font:700 19px/1.3 Georgia,serif;color:var(--gold)}.who button{min-height:40px;padding:8px 14px;font-size:13px;border-radius:20px}
+.note{background:var(--panel2);border-left:4px solid var(--orange);border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:14px;color:var(--beige)}
+.team{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}.team span{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px}.team span.full{border-color:#2f7a52;color:var(--ok)}.team span.lbl{background:none;border:0;padding:0;color:var(--beige2)}
+button,select,input,textarea{font:inherit;color:var(--beige);background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:9px 11px;min-width:0;min-height:44px}input,select,textarea{font-size:16px}
+button{background:var(--raise);font:700 14px/1.2 system-ui,sans-serif;padding:11px 16px;cursor:pointer}button:hover,button:focus-visible{border-color:var(--orange)}button.gold,button.on{background:var(--orange);color:#140c05;border-color:var(--orange)}button:disabled{opacity:.45;cursor:not-allowed}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);outline-offset:1px}input[type=checkbox]{accent-color:var(--orange);width:24px;height:24px;min-height:0;margin:0;flex:none;cursor:pointer}input[type=date],input[type=time]{color-scheme:dark}
+textarea{width:100%;resize:vertical}label{color:var(--beige2)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 16px;align-items:end}.controls label,.field{font-size:14px;font-weight:600;display:block;color:var(--beige2)}.controls input,.field input{display:block;width:100%;margin-top:4px}
+.seg{display:flex;gap:4px;margin-top:4px}.seg button{flex:1;padding:10px 6px;white-space:nowrap}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--orange);margin-top:8px}#tabs button{flex:1 1 auto;border-radius:10px 10px 0 0;border-bottom:0;background:var(--panel2);color:var(--beige2);padding:11px 12px}#tabs button.on{background:var(--orange);color:#140c05}
+#tabs b{display:inline-block;min-width:3.2em;margin-left:6px;font-size:12px;padding:1px 6px;border-radius:9px;background:#0006;text-align:center}#tabs button.on b{background:#140c05;color:var(--orange2)}#tabs button.full b{background:#2f7a52;color:#eafff0}
+section{background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:6px 18px 20px}
+.item{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;min-height:54px;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.item .txt{font-size:16px;color:var(--beige)}.item em{display:block;font-style:normal;font-size:14px;color:var(--beige2)}.item:has(:checked) .txt{color:var(--ok);text-decoration:line-through;text-decoration-color:#86d6a066}
+.qty{font:700 14px ui-monospace,monospace;background:var(--raise);color:var(--gold);padding:5px 10px;border-radius:6px;white-space:nowrap;text-align:right}
+.ing{grid-template-columns:1fr auto 170px;cursor:default}.tick{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.use{font-size:13px;color:var(--beige2)}.use input{display:block;width:100%;margin-top:2px;font-size:15px;padding:7px 8px}
+.hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0}.hour{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}.hour h4{margin:0 0 8px;font:700 14px system-ui,sans-serif;color:var(--orange2)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px;margin-bottom:6px}.two input{padding:9px 6px}
+.chk{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-top:6px;cursor:pointer;color:var(--beige)}.chk:has(:checked){border-color:#2f7a52;background:var(--okbg);color:var(--ok)}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0}.counts label{font-size:14px;font-weight:600;color:var(--beige2)}.counts input{display:block;width:100%;margin-top:4px}
+.recipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 14px;margin:8px 0}.recipe label{font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}.recipe input{width:90px;flex:none}
+details{margin:14px 0}summary{font-weight:700;cursor:pointer;color:var(--orange2);min-height:44px;display:flex;align-items:center}
+.sendrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 10px}footer{font-size:13px;color:var(--beige2);margin:20px 0 35px}#saved{font-size:13px;font-weight:700;color:var(--ok)}
+@media(max-width:640px){main{padding:12px 14px}header strong.logo{width:100%}.ing{grid-template-columns:1fr auto}.ing .use{grid-column:1/-1}section{padding:4px 12px 16px}#tabs button{padding:10px 8px;font-size:13px}#tabs b{min-width:2.6em;margin-left:4px}.bar nav button{padding:10px 12px}.seg button{padding:10px 4px;font-size:13px}}
+@media print{@page{size:A4;margin:10mm}*{color:#000!important;background:transparent!important;box-shadow:none!important;print-color-adjust:exact}body{font-size:10pt}
+header,nav,.no-print,#tabs,footer,details,button,.team{display:none!important}main{padding:0;max-width:none}h2,h3{color:#000!important}h3{border-color:#999}
+section,section[hidden]{display:block!important;border:0;padding:0;break-before:page}section:first-of-type{break-before:auto}
+.item{min-height:0;padding:4px 2px;break-inside:avoid;border-bottom:1px solid #bbb}.item .txt{text-decoration:none!important}.qty{border:1px solid #999}
+input,textarea{border:0;border-bottom:1px solid #777;border-radius:0;min-height:0;padding:2px}input[type=checkbox]{accent-color:#000;width:14px;height:14px;border:1px solid #000}
+.hour,.chk{border:1px solid #999;break-inside:avoid}.note{border-left:3px solid #000}}
 </style>
+<link rel="stylesheet" href="kit.css">
+<body>
+<script src="kit.js"></script>
 <header><div><strong class="logo">PIZZA SETUP</strong><a href="Pizza%20Setup.html">Guide</a><a href="Checklists.html" aria-current="page">Checklists</a><a href="Allergens.html">Allergens</a><a href="Temperatures.html">Temperatures</a><a href="Records.html">Records</a><a href="Compliance.html">Compliance</a></div></header>
 <main>
-<div class="bar"><h1>Checklists</h1><nav><button onclick="window.print()">Print / Save PDF</button><button class="gold" id="export">CSV download</button></nav></div>
+<div class="bar"><h1>Checklists</h1><nav><button type="button" onclick="window.print()">Print / Save PDF</button><button type="button" class="gold" id="export">CSV download</button></nav></div>
+<div id="who"></div>
 <div class="controls">
  <label>Market date<input id="day" type="date"></label>
- <div class="no-print"><label>&nbsp;</label><div class="seg"><button id="prev">◀ Day</button><button id="today">Today</button><button id="next">Day ▶</button></div></div>
- <div><label>Setup</label><div class="seg" id="setupSeg"><button data-setup="crew">Crew</button><button data-setup="solo">Solo</button></div></div>
+ <div class="no-print"><label>Change day</label><div class="seg"><button type="button" id="prev" aria-label="Previous day">◀ Day</button><button type="button" id="today">Today</button><button type="button" id="next" aria-label="Next day">Day ▶</button></div></div>
+ <div><label>Setup</label><div class="seg" id="setupSeg"><button type="button" data-setup="crew">Crew</button><button type="button" data-setup="solo">Solo</button></div></div>
  <label>Expected pizzas<input id="covers" type="number" min="0" max="999" step="1" inputmode="numeric"></label>
  <label id="focWrap">Focaccias<input id="foc" type="number" min="0" max="999" step="1" inputmode="numeric"></label>
- <label>Spare stock %<input id="buffer" type="number" min="0" max="100" step="5" inputmode="numeric"></label>
+ <label id="bufWrap">Spare stock %<input id="buffer" type="number" min="0" max="100" step="5" inputmode="numeric"></label>
 </div>
 <div id="tabs" role="tablist"></div>
 <div id="sections"></div>
@@ -33,17 +62,25 @@ details{margin:14px 0}summary{font-weight:bold;cursor:pointer}#saved{font-size:1
 <script>
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+// Shared layer (kit.js). If it failed to load, everything is shown and still escaped.
+const K=window.PizzaKit||{role:()=>'',can:()=>true,roleName:()=>'',openPicker:null,esc:v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))};
+const esc=K.esc;
 const prefix='pizza-checks-v1-',recipeKey='pizza-recipe-amounts-v1';
 const names=['Margherita','3 Meats 3 Cheeses','Goat’s cheese & onion'];
 // Per-pizza amounts in grams (or ml). Starting estimates for a 10–12 inch pizza.
 const recipeFields=[['dough','Dough ball weight (g)',250],['sauce','Tomato sauce per pizza (g)',80],['margCheese','Three-cheese mix, Margherita (g)',120],['basil','Basil per Margherita (g)',2],['meat','Each meat, 3 Meats (g)',30],['meatCheese','Cheese, 3 Meats 3 Cheeses (g)',100],['chutney','Onion chutney (g)',60],['goat','Goat’s cheese (g)',90],['focShare','Focaccia toppings vs a pizza (%)',60],['oil','Olive oil per focaccia (ml)',15],['dust','Dusting flour or semolina per pizza (g)',10]];
 let R={};try{R=JSON.parse(localStorage.getItem(recipeKey))||{}}catch{}
-recipeFields.forEach(([k,,v])=>{if(!(+R[k]>=0)||R[k]==='')R[k]=v});
+recipeFields.forEach(([k,,v])=>{R[k]=+R[k]>=0&&R[k]!==''&&R[k]!==null?+R[k]:v});
 let key='',S={},failed=false,tab='equip';
 const mem=new Map();
 function planDefaults(){try{return JSON.parse(localStorage.getItem('pizza-plan-defaults'))||{}}catch{return {}}}
 function fresh(){let s='crew';try{s=localStorage.getItem('pizza-setup')==='solo'?'solo':'crew'}catch{}const d=planDefaults(),use=d.setup===s;
  return {setup:s,covers:use&&d.covers?d.covers:60,foc:use&&d.foc?d.foc:60,buffer:10,mix:use&&Array.isArray(d.mix)?d.mix.slice():[40,30,30],ticks:{},vals:{},hourly:Array.from({length:6},()=>({})),notes:'',by:''}}
+function tidy(){ // stored data may be old or hand-edited: keep the shapes the page expects
+ S.setup=S.setup==='solo'?'solo':'crew';for(const k of ['covers','foc','buffer'])S[k]=Math.max(0,Math.round(+S[k]||0));
+ if(!Array.isArray(S.mix)||S.mix.length!==3)S.mix=[40,30,30];S.mix=S.mix.map(v=>Math.max(0,+v||0));
+ if(!S.ticks||typeof S.ticks!=='object')S.ticks={};if(!S.vals||typeof S.vals!=='object')S.vals={};
+ if(!Array.isArray(S.hourly))S.hourly=[];S.hourly=S.hourly.map(r=>r&&typeof r==='object'?r:{});while(S.hourly.length<6)S.hourly.push({})}
 function save(){mem.set(key,S);try{localStorage.setItem(key,JSON.stringify(S));localStorage.setItem('pizza-setup',S.setup);failed=false;mem.delete(key)}catch{failed=true}
  $('saved').textContent=failed?'Browser storage unavailable. Download or print before closing.':'Saved in this browser · '+new Date().toLocaleTimeString('en-GB')}
 const solo=()=>S.setup==='solo',up=(n,b=S.buffer)=>Math.ceil(n*(1+b/100));
@@ -53,6 +90,22 @@ function plan(){
  const p=split(+S.covers||0),f=solo()?[0,0,0]:split(+S.foc||0),share=R.focShare/100,eq=k=>p[k]+f[k]*share;
  return {p,f,eq,pizzas:+S.covers||0,foc:solo()?0:+S.foc||0}
 }
+// ---------- Roles ----------
+// Who owns each item. Solo setup: one person does everything, so every item shows.
+const ALL='chef foh manager';
+const OWNER={
+ ovens:'chef',stands:'chef',lpg:'chef',regs:'chef',leak:'chef',peels:'chef',brush:'chef',probe:'chef',
+ tables:'chef',doughTrays:'chef',focTrays:'chef',tins:'chef',scraper:'chef',tubs:'chef',cool:'chef',mixer:'chef',
+ cutters:'chef',boards:'foh',plates:'foh',boxes:'foh',napkins:'foh',price:'foh',allergenSign:'foh',card:'foh',float:'foh',custBin:'foh',
+ handwash:'foh',washbowl:'chef',water:'chef foh',sanitiser:'chef',roll:'chef foh',gloves:ALL,bags:'foh',
+ fire:'manager',firstaid:'manager',gazebo:'manager',lights:'manager',gascert:'manager',docs:'manager',phone:ALL,
+ site:'chef',cyl:'chef',leaktest:'chef',light:'chef',
+ hw:'foh',fit:'manager',dress:ALL,clean:'chef',
+ fridge:'chef',probecheck:'chef',labels:'chef',signs:'foh',roles:'manager',chart:'foh',pay:'foh',
+ waste:'chef',keep:'chef',gasoff:'chef',cooled:'chef',washed:'chef',packed:'chef',
+ rubbish:'foh',faults:'manager',records:'manager'};
+const roleOf=id=>OWNER[id]||(id.startsWith('i-')?'chef':ALL);
+const mine=r=>solo()||K.can(r),own=id=>mine(roleOf(id));
 // ---------- Lists ----------
 // Each entry: [id, text, note, quantity function or '', which setup ('' = both)]
 const equipment=[
@@ -133,7 +186,10 @@ const closing=[
  ['rubbish','Rubbish removed and pitch checked','',''],
  ['faults','Faults and supplies to replace written below','',''],
  ['records','Temperature log signed off by the shift lead','','']]]];
-const hourlyCols=[['time','Time','time'],['temp','Coolbox °C','number'],['wiped','Surfaces sanitised','check'],['hands','Handwash stocked','check'],['bins','Bins OK','check'],['gas','Gas and ovens OK','check'],['init','Initials','text']];
+// Hourly check: [key, label, input type, roles]. The manager sees every column.
+const hourlyCols=[['time','Time','time',ALL],['temp','Coolbox °C','number','chef manager'],['wiped','Surfaces sanitised','check','foh manager'],['hands','Handwash stocked','check','foh manager'],['bins','Bins OK','check','foh manager'],['gas','Gas and ovens OK','check','chef manager'],['init','Initials','text',ALL]];
+const hcols=()=>hourlyCols.filter(c=>mine(c[3])),hchecks=()=>hcols().filter(c=>c[2]==='check');
+const endCounts=()=>[['left-dough','Dough balls left','chef'],...(solo()?[]:[['left-foc','Focaccias left','chef']]),['waste','Pizzas wasted','chef'],['used-plates','Plates used','foh'],['used-boxes','Boxes sold','foh']].filter(c=>mine(c[2]));
 function ingredients(){
  const P=plan(),u=v=>up(v),rows=[];
  rows.push(['i-dough','Pizza dough balls',R.dough+' g each',String(u(P.pizzas))]);
@@ -153,35 +209,58 @@ function ingredients(){
 const tabs=[['equip','Equipment'],['ingred','Ingredients'],['open','Opening'],['service','During service'],['close','Close-down']];
 const pick=v=>typeof v==='function'?v():v;
 function show(list){return list.filter(i=>!i[i.length-1]||i[i.length-1]===S.setup)}
-function check(id,text,note,qty){return '<label class="item"><input type="checkbox" data-tick="'+id+'" '+(S.ticks[id]?'checked':'')+'><span>'+text+(note?'<em>'+note+'</em>':'')+'</span>'+(qty?'<span class="qty">'+qty+'</span>':'<span></span>')+'</label>'}
-function groupList(groups,withQty){return groups.map(([g,items])=>{let rows=show(items);return rows.length?'<h3>'+g+'</h3>'+rows.map(i=>withQty?check(i[0],i[1],pick(i[2]),pick(i[3])):check(i[0],i[1],pick(i[2]),'')).join(''):''}).join('')}
-function ids(t){
- if(t==='equip')return equipment.flatMap(g=>show(g[1]).map(i=>i[0]));
- if(t==='open')return opening.flatMap(g=>show(g[1]).map(i=>i[0]));
- if(t==='close')return closing.flatMap(g=>show(g[1]).map(i=>i[0]));
- if(t==='ingred')return ingredients().map(i=>i[0]);
- return S.hourly.flatMap((r,i)=>r.time?hourlyCols.filter(c=>c[2]==='check').map(c=>'h'+i+c[0]):[])
-}
-function count(t){let list=ids(t);if(t==='service')return [S.hourly.reduce((n,r)=>n+hourlyCols.filter(c=>c[2]==='check'&&r[c[0]]).length,0),list.length];return [list.filter(i=>S.ticks[i]).length,list.length]}
-function renderTabs(){$('tabs').innerHTML=tabs.map(([k,n])=>{let [a,b]=count(k);return '<button role="tab" data-tab="'+k+'" aria-selected="'+(tab===k)+'" class="'+(tab===k?'on ':'')+(b&&a===b?'full':'')+'">'+n+'<b>'+a+'/'+b+'</b></button>'}).join('');
+function allIds(t){ // every item for this setup, whoever owns it
+ const g=list=>list.flatMap(x=>show(x[1]).map(i=>i[0]));
+ return t==='equip'?g(equipment):t==='open'?g(opening):t==='close'?g(closing):t==='ingred'?ingredients().map(i=>i[0]):[]}
+const started=r=>!!r.time||hourlyCols.some(c=>c[2]==='check'&&r[c[0]]);
+function count(t){
+ if(t==='service'){const cs=hchecks(),rows=S.hourly.filter(started);return [rows.reduce((n,r)=>n+cs.filter(c=>r[c[0]]).length,0),rows.length*cs.length]}
+ const list=allIds(t).filter(own);return [list.filter(i=>S.ticks[i]).length,list.length]}
+const tabOn=t=>t==='close'||(t==='service'?hchecks().length>0:allIds(t).some(own));
+const shownTabs=()=>tabs.filter(t=>tabOn(t[0]));
+function check(id,text,note,qty){return '<label class="item"><input type="checkbox" data-tick="'+esc(id)+'" '+(S.ticks[id]?'checked':'')+'><span class="txt">'+esc(text)+(note?'<em>'+esc(note)+'</em>':'')+'</span>'+(qty?'<span class="qty">'+esc(qty)+'</span>':'<span></span>')+'</label>'}
+function groupList(groups,withQty){return groups.map(([g,items])=>{let rows=show(items).filter(i=>own(i[0]));return rows.length?'<h3>'+esc(g)+'</h3>'+rows.map(i=>check(i[0],i[1],pick(i[2]),withQty?pick(i[3]):'')).join(''):''}).join('')}
+function niceDay(d){try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}catch{return d}}
+function teamLine(){ // manager only: progress of each role's items, as ticked on this phone
+ if(solo()||K.role()!=='manager')return '';
+ const items=['equip','ingred','open','close'].flatMap(allIds);
+ return '<div class="team no-print"><span class="lbl small">Ticked on this phone:</span>'+['chef','foh','manager'].map(r=>{const l=items.filter(id=>roleOf(id).split(' ').includes(r)),d=l.filter(i=>S.ticks[i]).length;return '<span'+(l.length&&d===l.length?' class="full"':'')+'>'+esc(K.roleName(r)||r)+' '+d+'/'+l.length+'</span>'}).join('')+'</div>'}
+function renderWho(){
+ const r=K.role(),name=solo()?'Solo':r?K.roleName(r):'Full';
+ let note='';
+ if(solo())note='Solo setup: one person does everything, so every item is shown.';
+ else if(!r)note='Choose your role to see only your own items for the day.';
+ else if(K.showAll&&K.showAll())note='Manager setting: showing every role’s items on this phone.';
+ $('who').innerHTML='<div class="who"><b>'+esc(name)+' checklist · '+esc(niceDay($('day').value))+'</b>'+(K.openPicker?'<button type="button" class="no-print" id="whoBtn">'+(r?'Switch role':'Choose role')+'</button>':'')+'</div>'+(note?'<p class="note">'+esc(note)+'</p>':'')+teamLine()}
+function renderTabs(){const vis=shownTabs();$('tabs').innerHTML=vis.map(([k,n])=>{let [a,b]=count(k);return '<button type="button" role="tab" data-tab="'+k+'" aria-selected="'+(tab===k)+'" class="'+(tab===k?'on ':'')+(b&&a===b?'full':'')+'">'+esc(n)+'<b>'+a+'/'+b+'</b></button>'}).join('');
  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderTabs();document.querySelectorAll('#sections section').forEach(s=>s.hidden=s.dataset.tab!==tab)})}
+function hourCard(r,i){
+ const f=([k,l,t])=>t==='check'?'<label class="chk"><input type="checkbox" data-hour="'+i+'" data-col="'+k+'" '+(r[k]?'checked':'')+'><span>'+esc(l)+'</span></label>'
+  :'<label class="field">'+esc(l)+'<input type="'+t+'" data-hour="'+i+'" data-col="'+k+'" value="'+esc(r[k]||'')+'"'+(t==='number'?' step="0.1" inputmode="decimal"':t==='text'?' maxlength="8" autocomplete="off" autocapitalize="characters"':'')+'></label>';
+ const cs=hcols();return '<div class="hour"><h4>Check '+(i+1)+'</h4><div class="two">'+cs.filter(c=>c[2]!=='check').map(f).join('')+'</div>'+cs.filter(c=>c[2]==='check').map(f).join('')+'</div>'}
 function render(){
- document.querySelectorAll('#setupSeg button').forEach(b=>b.classList.toggle('on',b.dataset.setup===S.setup));
- $('covers').value=S.covers;$('foc').value=S.foc;$('buffer').value=S.buffer;$('focWrap').hidden=solo();
- const P=plan(),mixRow='<div class="counts no-print">'+names.map((n,i)=>'<label>'+n+' %<input type="number" min="0" max="100" step="5" data-mix="'+i+'" value="'+S.mix[i]+'"></label>').join('')+'</div>';
+ document.querySelectorAll('#setupSeg button').forEach(b=>{b.classList.toggle('on',b.dataset.setup===S.setup);b.setAttribute('aria-pressed',b.dataset.setup===S.setup)});
+ $('covers').value=S.covers;$('foc').value=S.foc;$('buffer').value=S.buffer;
+ $('focWrap').hidden=solo()||!mine('chef manager');$('bufWrap').hidden=!mine('chef manager');
+ renderWho();
+ const vis=shownTabs();if(!vis.some(t=>t[0]===tab))tab=vis[0][0];
+ const P=plan(),ec=endCounts();
  const sections={
- equip:'<h2>Equipment</h2><p class="small">Pack and tick before leaving. Quantities follow the expected pizzas'+(solo()?'':' and focaccias')+' plus spare stock.</p>'+groupList(equipment,true),
- ingred:'<h2>Ingredients</h2><p class="small">Planned for '+P.pizzas+' pizzas ('+names.map((n,i)=>P.p[i]+' '+n).join(', ')+')'+(solo()?'':' and '+P.foc+' focaccias')+', plus '+S.buffer+'% spare. Tick when packed and note the earliest use-by date.</p>'+mixRow+
-  ingredients().map(([id,n,note,q])=>'<div class="item ing"><input type="checkbox" aria-label="'+n+' packed" data-tick="'+id+'" '+(S.ticks[id]?'checked':'')+'><span>'+n+(note?'<em>'+note+'</em>':'')+'</span><span class="qty">'+q+'</span><input type="date" aria-label="'+n+' use-by" data-val="'+id+'-use" value="'+(S.vals[id+'-use']||'')+'"></div>').join('')+
-  '<details class="no-print"><summary>Recipe amounts used for these quantities</summary><p class="small">Starting estimates for a 10–12 inch pizza. Change them to your weighed recipe. These are kept for every date.</p><div class="recipe">'+recipeFields.map(([k,l])=>'<label>'+l+'<input type="number" min="0" step="1" data-recipe="'+k+'" value="'+R[k]+'"></label>').join('')+'</div></details>',
- open:'<h2>Opening checks</h2><p class="small">Before the first order.</p>'+groupList(opening,false),
- service:'<h2>During service</h2><p class="small">Fill in one row about every hour. Probe the first pizza from each oven and record it on the <a href="Temperatures.html">temperature log</a>. Wash hands after handling money, bins or breaks.</p><div class="scroll"><table><thead><tr>'+hourlyCols.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+S.hourly.map((r,i)=>'<tr>'+hourlyCols.map(([k,,t])=>'<td>'+(t==='check'?'<input type="checkbox" aria-label="'+k+' row '+(i+1)+'" data-hour="'+i+'" data-col="'+k+'" '+(r[k]?'checked':'')+'>':'<input type="'+t+'" aria-label="'+k+' row '+(i+1)+'" data-hour="'+i+'" data-col="'+k+'" value="'+(r[k]||'')+'"'+(t==='number'?' step="0.1"':'')+'>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="no-print"><button id="addRow">+ Add row</button></p>',
- close:'<h2>Close-down</h2>'+groupList(closing,false)+'<h3>End of day counts</h3><div class="counts">'+[['left-dough','Dough balls left'],...(solo()?[]:[['left-foc','Focaccias left']]),['waste','Pizzas wasted'],['used-plates','Plates used'],['used-boxes','Boxes sold']].map(([k,l])=>'<label>'+l+'<input type="number" min="0" step="1" data-val="'+k+'" value="'+(S.vals[k]||'')+'"></label>').join('')+'</div><h3>Faults, supplies to replace and notes</h3><textarea rows="3" data-val="notes" aria-label="Notes">'+(S.vals.notes||'')+'</textarea><div class="counts"><label>Checked by<input type="text" data-val="by" value="'+(S.vals.by||'').replace(/"/g,'&quot;')+'"></label></div>'+sendBlock()};
- $('sections').innerHTML=tabs.map(([k])=>'<section data-tab="'+k+'" '+(k===tab?'':'hidden')+'>'+sections[k]+'</section>').join('');
+ equip:()=>'<h2>Equipment</h2><p class="small">Pack and tick before leaving. Quantities follow the expected pizzas'+(solo()?'':' and focaccias')+' plus spare stock.</p>'+groupList(equipment,true),
+ ingred:()=>'<h2>Ingredients</h2><p class="small">Planned for '+P.pizzas+' pizzas ('+names.map((n,i)=>P.p[i]+' '+esc(n)).join(', ')+')'+(solo()?'':' and '+P.foc+' focaccias')+', plus '+S.buffer+'% spare. Tick when packed and note the earliest use-by date.</p>'+
+  '<div class="counts no-print">'+names.map((n,i)=>'<label>'+esc(n)+' %<input type="number" min="0" max="100" step="5" inputmode="numeric" data-mix="'+i+'" value="'+esc(S.mix[i])+'"></label>').join('')+'</div>'+
+  ingredients().filter(i=>own(i[0])).map(([id,n,note,q])=>'<div class="item ing"><label class="tick"><input type="checkbox" data-tick="'+esc(id)+'" '+(S.ticks[id]?'checked':'')+'><span class="txt">'+esc(n)+(note?'<em>'+esc(note)+'</em>':'')+'</span></label><span class="qty">'+esc(q)+'</span><label class="use">Earliest use-by<input type="date" data-val="'+esc(id)+'-use" value="'+esc(S.vals[id+'-use']||'')+'"></label></div>').join('')+
+  '<details class="no-print"><summary>Recipe amounts used for these quantities</summary><p class="small">Starting estimates for a 10–12 inch pizza. Change them to your weighed recipe. These are kept for every date.</p><div class="recipe">'+recipeFields.map(([k,l])=>'<label>'+esc(l)+'<input type="number" min="0" step="1" inputmode="decimal" data-recipe="'+k+'" value="'+esc(R[k])+'"></label>').join('')+'</div></details>',
+ open:()=>'<h2>Opening checks</h2><p class="small">Before the first order.</p>'+groupList(opening,false),
+ service:()=>'<h2>During service</h2><p class="small">Fill in one check about every hour.'+(mine('chef manager')?' Probe the first pizza from each oven and record it on the <a href="Temperatures.html">temperature log</a>.':'')+' Wash hands after handling money, bins or breaks.</p><div class="hours">'+S.hourly.map(hourCard).join('')+'</div><p class="no-print"><button type="button" id="addRow">+ Add another check</button></p>',
+ close:()=>'<h2>Close-down</h2>'+groupList(closing,false)+
+  (ec.length?'<h3>End of day counts</h3><div class="counts">'+ec.map(([k,l])=>'<label>'+esc(l)+'<input type="number" min="0" step="1" inputmode="numeric" data-val="'+k+'" value="'+esc(S.vals[k]||'')+'"></label>').join('')+'</div>':'')+
+  '<h3 id="notesH">Faults, supplies to replace and notes</h3><textarea rows="3" data-val="notes" aria-labelledby="notesH" maxlength="2000">'+esc(S.vals.notes||'')+'</textarea><div class="counts"><label>Checked by (your name)<input type="text" data-val="by" autocomplete="name" maxlength="60" value="'+esc(S.vals.by||'')+'"></label></div>'+sendBlock()};
+ $('sections').innerHTML=vis.map(([k])=>'<section data-tab="'+k+'" '+(k===tab?'':'hidden')+'>'+sections[k]()+'</section>').join('');
  renderTabs();bind()
 }
 function bind(){
- document.querySelectorAll('[data-tick]').forEach(el=>el.onchange=()=>{S.ticks[el.dataset.tick]=el.checked;save();renderTabs()});
+ document.querySelectorAll('[data-tick]').forEach(el=>el.onchange=()=>{S.ticks[el.dataset.tick]=el.checked;save();renderTabs();if(K.role()==='manager')renderWho()});
  document.querySelectorAll('[data-val]').forEach(el=>el.oninput=()=>{S.vals[el.dataset.val]=el.value;save()});
  document.querySelectorAll('[data-hour]').forEach(el=>el[el.type==='checkbox'?'onchange':'oninput']=()=>{S.hourly[+el.dataset.hour][el.dataset.col]=el.type==='checkbox'?el.checked:el.value;save();renderTabs()});
  document.querySelectorAll('[data-mix]').forEach(el=>el.onchange=()=>{S.mix[+el.dataset.mix]=Math.max(0,+el.value||0);let t=S.mix.reduce((a,b)=>a+b,0)||1;S.mix=S.mix.map(v=>Math.round(v*100/t));save();render()});
@@ -189,67 +268,84 @@ function bind(){
  if($('addRow'))$('addRow').onclick=()=>{S.hourly.push({});save();render()}
 }
 function load(day){
- if(!day)return;$('day').value=day;key=prefix+day;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(day||''))return;$('day').value=day;key=prefix+day;
  if(mem.has(key))S=mem.get(key);else{let f=fresh();try{S=Object.assign(f,JSON.parse(localStorage.getItem(key))||{})}catch{S=f;failed=true}}
- render();$('saved').textContent=failed?'Browser storage unavailable. Download or print before closing.':'Showing '+day+'. Ticks save as you go.'
+ tidy();render();$('saved').textContent=failed?'Browser storage unavailable. Download or print before closing.':'Showing '+day+'. Ticks save as you go.'
 }
 function move(n){let d=new Date($('day').value+'T12:00:00');d.setDate(d.getDate()+n);load(iso(d))}
 $('day').onchange=e=>load(e.target.value);$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('today').onclick=()=>load(iso(new Date()));
 document.querySelectorAll('#setupSeg button').forEach(b=>b.onclick=()=>{S.setup=b.dataset.setup;save();render()});
 for(let k of ['covers','foc','buffer'])$(k).onchange=e=>{S[k]=Math.max(0,Math.round(+e.target.value||0));save();render()};
+addEventListener('pizza-role',()=>render());
+// Rows for the CSV and the sheet: only the items this role can see.
 function checklistRows(){
- const rows=[];const add=(sec,groups,qty)=>groups.forEach(([g,items])=>show(items).forEach(i=>rows.push([sec,g,i[1],qty?pick(i[3]):'',S.ticks[i[0]]?'Done':''])));
+ const rows=[];const add=(sec,groups,qty)=>groups.forEach(([g,items])=>show(items).filter(i=>own(i[0])).forEach(i=>rows.push([sec,g,i[1],qty?pick(i[3]):'',S.ticks[i[0]]?'Done':''])));
  add('Equipment',equipment,true);
- ingredients().forEach(([id,n,,q])=>rows.push(['Ingredients','',n,q,(S.ticks[id]?'Packed':'')+(S.vals[id+'-use']?' · use by '+S.vals[id+'-use']:'')]));
+ ingredients().filter(i=>own(i[0])).forEach(([id,n,,q])=>rows.push(['Ingredients','',n,q,(S.ticks[id]?'Packed':'')+(S.vals[id+'-use']?' · use by '+S.vals[id+'-use']:'')]));
  add('Opening',opening,false);
- S.hourly.forEach(r=>{if(r.time)rows.push(['During service',r.time,'Coolbox '+(r.temp||'?')+'°C',hourlyCols.filter(c=>c[2]==='check').map(c=>c[1]+': '+(r[c[0]]?'yes':'no')).join('; '),r.init||''])});
+ const cs=hcols(),hasT=cs.some(c=>c[0]==='temp'),chk=cs.filter(c=>c[2]==='check');
+ if(chk.length)S.hourly.forEach(r=>{if(started(r))rows.push(['During service',r.time||'',hasT?'Coolbox '+(r.temp||'?')+'°C':'Hourly check',chk.map(c=>c[1]+': '+(r[c[0]]?'yes':'no')).join('; '),r.init||''])});
  add('Close-down',closing,false);
- for(let [k,l] of [['left-dough','Dough balls left'],['left-foc','Focaccias left'],['waste','Pizzas wasted'],['used-plates','Plates used'],['used-boxes','Boxes sold'],['notes','Notes'],['by','Checked by']])if(S.vals[k])rows.push(['Close-down','',l,S.vals[k],'']);
+ for(let [k,l] of [...endCounts(),['notes','Notes'],['by','Checked by']])if(S.vals[k])rows.push(['Close-down','',l,S.vals[k],'']);
  return rows
 }
 function csv(){
- let rows=[['Pizza Setup checklists',$('day').value,'Setup',S.setup,'Pizzas',S.covers,'Focaccias',solo()?0:S.foc,'Spare %',S.buffer],[],['Section','Group','Item','Quantity','Status'],...checklistRows()];
+ let rows=[['Pizza Setup checklists',$('day').value,'Role',solo()?'Solo':K.roleName()||'All','Setup',S.setup,'Pizzas',S.covers,'Focaccias',solo()?0:S.foc,'Spare %',S.buffer],[],['Section','Group','Item','Quantity','Status'],...checklistRows()];
  const q=v=>{let s=String(v??'');if(/^\s*[=+@-]/.test(s)&&!/^[-+]?[0-9.]+$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Checklists-'+$('day').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 $('export').onclick=csv;
 // ---------- End-of-day send to the Google Sheet ----------
 const OB=()=>window.PizzaOutbox;
+const sends=()=>({temps:mine('chef manager'),market:mine('foh manager'),dough:mine('chef manager')});
 function sendBlock(){
- const set=OB()?OB().settings():{},pend=OB()?OB().pending():[],linked=!!set.url;
- return '<h3>Send end of day</h3><div class="no-print"><p class="small">Sends today’s checklists, temperature log, market tally and dough batches to the team’s Google Sheet. With no signal, the report waits on this phone and sends itself when you are back online. Sending again replaces this phone’s earlier report for the day.</p>'+
- '<p><button class="gold" id="sendDay" '+(linked?'':'disabled')+'>Send '+$('day').value+' to the sheet</button> <span id="sendMsg" class="small">'+(linked?(pend.length?pend.length+' report(s) waiting to send.':''):'Connect the sheet below first.')+'</span></p>'+
- '<details id="sheetBox" '+(linked?'':'open')+'><summary>Sheet connection'+(linked?' · '+(set.device||'unnamed phone'):'')+'</summary>'+
- '<div class="counts"><label>Web app URL<input id="sheetUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" value="'+(set.url||'').replace(/"/g,'&quot;')+'"></label><label>Team key<input id="sheetKey" type="password" autocomplete="off" value="'+(set.key||'').replace(/"/g,'&quot;')+'"></label><label>This phone’s name<input id="sheetDevice" placeholder="e.g. Sam’s phone" value="'+(set.device||'').replace(/"/g,'&quot;')+'"></label></div>'+
- '<p><button id="sheetSave">Save connection</button> <button id="sheetTest">Test</button> <button id="sheetLink">Copy setup link</button> <span id="sheetMsg" class="small"></span></p>'+
- '<p class="small">One person sets up the sheet once using <a href="collector.gs" target="_blank" rel="noopener">collector.gs</a> (instructions are at the top of that file). Then “Copy setup link” and send it privately to each team member: opening it on their phone connects it. Give each phone its own name. Keep the link private, because it contains the team key.</p></details></div>'
+ const set=OB()?OB().settings():{},pend=OB()?OB().pending():[],linked=!!set.url,boss=mine('manager'),day=$('day').value,w=sends();
+ const parts=['checklists'].concat(w.temps?['temperature log']:[],w.market?['market tally']:[],w.dough?['dough batches']:[]),list=parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts[0];
+ let h='<h3>Send end of day</h3><div class="no-print"><p class="small">Sends your '+list+' for this day to the team’s Google Sheet. With no signal, the report waits on this phone and sends itself when you are back online. Sending again replaces this phone’s earlier report for the day.</p>'+
+ '<div class="sendrow"><button type="button" class="gold" id="sendDay" '+(linked?'':'disabled')+'>Send '+esc(niceDay(day))+' to the sheet</button><span id="sendMsg" class="small" role="status">'+(linked?(pend.length?pend.length+' report(s) waiting to send.':''):boss?'Connect the sheet below first.':'This phone is not connected to the team sheet yet. Ask the manager for the setup link.')+'</span></div>';
+ if(boss)h+='<details id="sheetBox" '+(linked?'':'open')+'><summary>Sheet connection'+(linked?' · '+esc(set.device||'unnamed phone'):'')+'</summary>'+
+ '<div class="counts"><label>Web app URL<input id="sheetUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec" value="'+esc(set.url||'')+'"></label><label>Team key<input id="sheetKey" type="password" autocomplete="off" value="'+esc(set.key||'')+'"></label><label>This phone’s name<input id="sheetDevice" maxlength="40" placeholder="e.g. Sam’s phone" value="'+esc(set.device||'')+'"></label></div>'+
+ '<div class="sendrow"><button type="button" id="sheetSave">Save connection</button><button type="button" id="sheetTest">Test</button><button type="button" id="sheetLink">Copy setup link</button><span id="sheetMsg" class="small" role="status"></span></div>'+
+ '<p class="small">One person sets up the sheet once using <a href="collector.gs" target="_blank" rel="noopener">collector.gs</a> (instructions are at the top of that file). Then “Copy setup link” and send it privately to each team member: opening it on their phone connects it. Give each phone its own name. Keep the link private, because it contains the team key.</p></details>';
+ else if(linked)h+='<details id="sheetBox" '+(set.device?'':'open')+'><summary>This phone'+(set.device?' · '+esc(set.device):'')+'</summary><div class="counts"><label>This phone’s name<input id="sheetDevice" maxlength="40" placeholder="e.g. Sam’s phone" value="'+esc(set.device||'')+'"></label></div><div class="sendrow"><button type="button" id="sheetSave">Save name</button><span id="sheetMsg" class="small" role="status"></span></div></details>';
+ return h+'</div>'
 }
 function report(){
- const date=$('day').value,set=OB().settings(),device=set.device||'Unnamed phone';
+ const date=$('day').value,set=OB().settings(),device=set.device||'Unnamed phone',role=K.role()||'',w=sends();
  let log=null,rec={};try{log=JSON.parse(localStorage.getItem('pizza-log-v1-'+date))}catch{}try{rec=JSON.parse(localStorage.getItem('pizza-records-v1'))||{}}catch{}
  const tcols=['Time','Check','Food / unit & batch','Limit & duration','Actual °C','Result','Action taken','Recheck time','New °C','Initials'];
- const temps=(log&&log.rows||[]).filter(r=>r.some(v=>v!==''&&v!==undefined)).map(r=>tcols.map((_,i)=>r[i]??'').concat([log.site,log.lead,log.probe,log.signature]));
- const markets=(rec.markets||[]).filter(m=>m.date===date).map(m=>[m.place,m.setup,m.weather,m.brought,m.left,...names.flatMap((_,i)=>[m.sold[i],m.waste[i],m.out[i]?'yes':'']),m.fsold,m.fwaste,m.boxes,m.plates,m.soldout,m.notes]);
+ const temps=w.temps?(log&&Array.isArray(log.rows)?log.rows:[]).filter(r=>Array.isArray(r)&&r.some(v=>v!==''&&v!==undefined&&v!==null)).map(r=>tcols.map((_,i)=>r[i]??'').concat([log.site,log.lead,log.probe,log.signature])):[];
+ const mk=(Array.isArray(rec.markets)?rec.markets:[]).filter(m=>m&&m.date===date);
+ const markets=w.market?mk.map(m=>[m.place,m.setup,m.weather,m.brought,m.left,...names.flatMap((_,i)=>[(m.sold||[])[i],(m.waste||[])[i],(m.out||[])[i]?'yes':'']),m.fsold,m.fwaste,m.boxes,m.plates,m.soldout,m.notes]):[];
  const day=new Date(date+'T23:59:59'),week=7*864e5;
- const batches=(rec.batches||[]).filter(b=>!b.done||day-new Date(b.made)<week&&new Date(b.made)<=day).map(b=>{const u=new Date(new Date(b.made).getTime()+b.hours*36e5);return [b.type,b.made.replace('T',' '),b.qty,b.by,b.hours,iso(u)+' '+pad(u.getHours())+':'+pad(u.getMinutes()),b.fridge,(b.out||'').replace('T',' '),b.used,b.wasted,b.done?'yes':'']});
- const ticks=tabs.filter(t=>t[0]!=='service').map(([k,n])=>{const [a,b]=count(k);return n+' '+a+'/'+b}).join(', ');
- return {id:date+'|'+device,date,device,sender:S.vals.by||'',setup:S.setup,sentAt:new Date().toISOString(),
-  summary:{ticks,readings:temps.filter(r=>r[4]!=='').length,failed:temps.filter(r=>r[5]==='Outside limit').length,sold:(rec.markets||[]).filter(m=>m.date===date).reduce((a,m)=>a+m.sold.reduce((x,y)=>x+(+y||0),0),0)},
-  tabs:{
-   'Checklists':{headers:['Section','Group','Item','Quantity','Status'],rows:checklistRows()},
-   'Temperatures':{headers:tcols.concat(['Location','Shift lead','Probe','Reviewed by']),rows:temps},
-   'Market tally':{headers:['Where','Setup','Weather','Dough brought','Dough left',...names.flatMap(n=>[n+' sold',n+' wasted',n+' sold out']),'Focaccias sold','Focaccias wasted','Boxes','Plates','Sold out at','Notes'],rows:markets},
-   'Dough batches':{headers:['Type','Made','Quantity','Made by','Use within (h)','Use by','Into fridge °C','Out of fridge','Used','Thrown away','Finished'],rows:batches}}}
+ const batches=w.dough?(Array.isArray(rec.batches)?rec.batches:[]).filter(b=>b&&b.made&&(!b.done||day-new Date(b.made)<week&&new Date(b.made)<=day)).map(b=>{const u=new Date(new Date(b.made).getTime()+b.hours*36e5);return [b.type,String(b.made).replace('T',' '),b.qty,b.by,b.hours,isNaN(u)?'':iso(u)+' '+pad(u.getHours())+':'+pad(u.getMinutes()),b.fridge,String(b.out||'').replace('T',' '),b.used,b.wasted,b.done?'yes':'']}):[];
+ const ticks=shownTabs().filter(t=>t[0]!=='service').map(([k,n])=>{const [a,b]=count(k);return n+' '+a+'/'+b}).join(', ');
+ const tabsOut={'Checklists':{headers:['Section','Group','Item','Quantity','Status'],rows:checklistRows()}};
+ // Tabs this role does not keep are left out, so they don't wipe rows another role sent from this phone.
+ if(w.temps)tabsOut['Temperatures']={headers:tcols.concat(['Location','Shift lead','Probe','Reviewed by']),rows:temps};
+ if(w.market)tabsOut['Market tally']={headers:['Where','Setup','Weather','Dough brought','Dough left',...names.flatMap(n=>[n+' sold',n+' wasted',n+' sold out']),'Focaccias sold','Focaccias wasted','Boxes','Plates','Sold out at','Notes'],rows:markets};
+ if(w.dough)tabsOut['Dough batches']={headers:['Type','Made','Quantity','Made by','Use within (h)','Use by','Into fridge °C','Out of fridge','Used','Thrown away','Finished'],rows:batches};
+ return {id:date+'|'+device,date,device,role,sender:S.vals.by||'',setup:S.setup,sentAt:new Date().toISOString(),
+  summary:{role,ticks,readings:w.temps?temps.filter(r=>r[4]!=='').length:'',failed:w.temps?temps.filter(r=>r[5]==='Outside limit').length:'',sold:w.market?mk.reduce((a,m)=>a+(m.sold||[]).reduce((x,y)=>x+(+y||0),0),0):''},
+  tabs:tabsOut}
 }
 function showSend(t){const m=$('sendMsg');if(m)m.textContent=t}
+function sheetMsg(t){const m=$('sheetMsg');if(m)m.textContent=t}
+function openClose(){tab='close';render();const b=$('sheetBox');if(b)b.open=true}
 addEventListener('pizza-outbox',e=>{const r=e.detail;showSend(r.error?(r.left?r.left+' report(s) waiting. '+r.error:r.error):r.sent?'Sent ✓ '+new Date().toLocaleTimeString('en-GB')+(r.left?' · '+r.left+' still waiting':''):'')});
 document.addEventListener('click',async e=>{
- const id=e.target.id;if(!OB())return;
+ const id=e.target.id;
+ if(id==='whoBtn'&&K.openPicker){K.openPicker();return}
+ if(!OB())return;
  if(id==='sendDay'){if(!navigator.onLine){OB().queue(report());showSend('No signal. Saved on this phone; it will send when you are back online.');return}showSend('Sending…');OB().queue(report())}
- if(id==='sheetSave'){OB().save({url:$('sheetUrl').value.trim(),key:$('sheetKey').value,device:$('sheetDevice').value.trim()});render();tab='close';renderTabs();document.querySelectorAll('#sections section').forEach(s=>s.hidden=s.dataset.tab!=='close');$('sheetMsg')&&($('sheetMsg').textContent='Saved.')}
- if(id==='sheetTest'){$('sheetMsg').textContent='Testing…';try{const j=await OB().test();$('sheetMsg').textContent=j.ok?(j.keySet?'Connected to the sheet ✓':'Connected, but the SECRET in the Apps Script is still “change-me”.'):'The sheet answered with an error.'}catch{$('sheetMsg').textContent='Could not reach the sheet. Check the URL and that it is deployed for “Anyone”.'}}
- if(id==='sheetLink'){const s=OB().settings();if(!s.url){$('sheetMsg').textContent='Save the connection first.';return}const link=location.origin+location.pathname+'#'+new URLSearchParams({sheet:s.url,key:s.key||'',device:''});try{await navigator.clipboard.writeText(link);$('sheetMsg').textContent='Setup link copied. Send it privately.'}catch{prompt('Copy this setup link:',link)}}
+ if(id==='sheetSave'){
+  const cur=OB().settings(),url=$('sheetUrl')?$('sheetUrl').value.trim():cur.url||'';
+  if(url&&!/^https:\/\/[^\s"'<>]+$/i.test(url)){sheetMsg('The web app URL must start with https://');return}
+  OB().save({url,key:$('sheetKey')?$('sheetKey').value:cur.key||'',device:$('sheetDevice')?$('sheetDevice').value.trim().slice(0,40):cur.device||''});
+  openClose();sheetMsg('Saved.')}
+ if(id==='sheetTest'){sheetMsg('Testing…');try{const j=await OB().test();sheetMsg(j.ok?(j.keySet?'Connected to the sheet ✓':'Connected, but the SECRET in the Apps Script is still “change-me”.'):'The sheet answered with an error.')}catch{sheetMsg('Could not reach the sheet. Check the URL and that it is deployed for “Anyone”.')}}
+ if(id==='sheetLink'){const s=OB().settings();if(!s.url){sheetMsg('Save the connection first.');return}const link=location.origin+location.pathname+'#'+new URLSearchParams({sheet:s.url,key:s.key||'',device:''});try{await navigator.clipboard.writeText(link);sheetMsg('Setup link copied. Send it privately.')}catch{prompt('Copy this setup link:',link)}}
 });
-if(window.__pizzaSetupLinked)setTimeout(()=>{tab='close';render();const b=$('sheetBox');if(b)b.open=true;$('sheetMsg').textContent='Phone connected to the team sheet. Add this phone’s name, then Save.'},0);
+if(window.__pizzaSetupLinked)setTimeout(()=>{openClose();const u=(OB()?OB().settings().url:'')||'';sheetMsg(/^https:\/\/script\.google(usercontent)?\.com\//i.test(u)?'Phone connected to the team sheet. Add this phone’s name, then Save.':'Warning: this setup link points somewhere other than Google Apps Script. Only use links your manager sent you.')},0);
 load(iso(new Date()));
-</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></html>
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>

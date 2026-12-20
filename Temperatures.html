@@ -1,28 +1,65 @@
-<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily temperature log • Pizza Setup</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#152238"><link rel="icon" href="icon.svg">
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily temperature log • Pizza Setup</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0908"><link rel="icon" href="icon.svg">
 <style>
-[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f7f1df;color:#18243a;font:16px/1.42 system-ui,sans-serif}header{background:#152238;color:#fff3d3;border-bottom:5px solid #d34b30}header div,main{max-width:1250px;margin:auto;padding:18px 3%}header div,.bar,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}strong.logo{font:italic 1000 26px Arial;letter-spacing:-1px;text-shadow:2px 2px #a42e1e;margin-right:auto}a{color:#174c73}header a{color:inherit;text-decoration:none;font:700 14px monospace;padding:7px}header a[aria-current]{border-bottom:3px solid #ffca57}h1,h2,p{margin:0 0 10px}h1{font:900 clamp(28px,4vw,42px)/1.04 Arial;letter-spacing:-1.4px;margin-top:9px}h2{font-size:19px;margin-top:16px}small,.small{font-size:14px}.bar{justify-content:space-between;margin:6px 0 14px}.strip{background:#fff0c5;padding:11px 14px;border-left:5px solid #b84828;margin:12px 0}
-button,select,input,textarea{font:inherit;color:inherit;border:1px solid #a4adac;border-radius:4px;padding:7px;min-width:0;background:white}button,select{cursor:pointer}button{background:#172941;color:white;font:700 14px monospace;border:0;padding:11px}button:hover,button:focus-visible{background:#a03220}button.gold{background:#ffca57;color:#1d2836}label{font-size:14px;font-weight:650;display:block}input,textarea{display:block;width:100%;font-weight:400}textarea{resize:vertical}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:12px 0}.print{display:none}#saved{font-size:13px;font-weight:bold}footer{font-size:13px;margin:20px 0 35px}details{margin:12px 0}summary{font-weight:bold;cursor:pointer}
-#summary{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#summary span{padding:6px 12px;border-radius:20px;font:700 14px monospace;background:#e7e1cf}#summary .ok{background:#cfe8d6;color:#1f5a37}#summary .bad{background:#ffd0b5;color:#8a2a12}#summary .wait{background:#fff0c5}
-.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 16px;font-size:14px;background:#fffcf4;border:1px solid #d8d4c4;padding:10px 14px;margin:10px 0}.limits b{display:inline-block;min-width:120px}
-table{width:100%;border-spacing:0;font-size:14px;background:#fffcf4;min-width:1240px}th,td{padding:4px;border-right:1px solid #dcdacf;border-bottom:1px solid #dcdacf;text-align:left;vertical-align:top}thead th{background:#223553;color:white;position:sticky;top:0;z-index:2;padding:7px 5px}td>*{width:100%;font-size:14px}.scroll{overflow:auto;max-height:70vh;border:1px solid #c9c8bc}
-td.c-time{width:92px}td.c-check{width:125px}td.c-item{width:17%}td.c-limit{width:13%}td.c-actual,td.c-new{width:82px}td.c-result{width:155px}td.c-action{width:17%}td.c-recheck{width:92px}td.c-init{width:70px}td.c-del{width:38px}
-td.c-actual input{font-weight:800;font-size:16px}.del{background:none;color:#8a2a12;padding:6px;font-size:18px;line-height:1}.del:hover{background:#ffd0b5;color:#8a2a12}
-tr.fail td{background:#ffe0cc}tr.fail td.c-action textarea{border:2px solid #c0391b;background:#fff6f1}tr.pass td.c-result select{background:#d7eedd;color:#1f5a37;font-weight:700}tr.fixed td.c-result select{background:#fff0c5;font-weight:700}tr.fail td.c-result select{background:#c0391b;color:white;font-weight:700}
-.need{display:none;font-size:12px;color:#a22c12;font-weight:700;margin-top:3px}tr.fail.noaction .need{display:block}
-.now{margin-top:3px;padding:3px 6px;font-size:12px;background:#e7e1cf;color:#18243a}
-@media(max-width:760px){
- table,thead,tbody,tr,td{display:block;min-width:0;width:100%!important}thead{display:none}.scroll{max-height:none;border:0;overflow:visible}table{background:none}
- tr{background:#fffcf4;border:1px solid #c9c8bc;border-left:6px solid #9aa3a6;border-radius:6px;margin:0 0 12px;padding:8px 10px;display:grid!important;grid-template-columns:1fr 1fr;gap:6px 10px}
- tr.pass{border-left-color:#2f7a52}tr.fail{border-left-color:#c0391b}tr.fixed{border-left-color:#e0a422}tr.fail td{background:none}
- td{border:0;padding:0}td::before{content:attr(data-label);display:block;font:700 11px monospace;letter-spacing:.06em;text-transform:uppercase;color:#6a5a48;margin-bottom:2px}
- td.c-item,td.c-limit,td.c-action{grid-column:1/-1}td.c-del{grid-column:2;justify-self:end;width:auto!important}td.c-del::before{content:none}
- td.c-actual input,td.c-new input{font-size:20px;padding:10px}input,select,textarea{font-size:16px!important;padding:9px}
+/* Layout (all media) */
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1250px;margin:auto;padding:18px 3%}.bar,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+h1,h2,p{margin:0 0 10px}h1{font:700 clamp(28px,4vw,42px)/1.06 Georgia,"Times New Roman",serif;margin-top:9px}h2{font-size:19px;margin-top:16px}small,.small{font-size:14px}
+.bar{justify-content:space-between;margin:6px 0 14px}.bar>label{flex:1 1 220px;max-width:360px}.strip{padding:12px 14px;border-left:5px solid;margin:12px 0;border-radius:0 8px 8px 0}
+button,select,input,textarea{font:inherit;border-radius:8px;padding:9px 11px;min-width:0;min-height:44px}button,select{cursor:pointer}button{font:700 14px/1.2 system-ui,sans-serif;padding:11px 16px}
+label{font-size:14px;font-weight:650;display:block}label>input,label>select,label>textarea{margin-top:4px}input,textarea{display:block;width:100%;font-weight:400}textarea{resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:12px 0}.print{display:none}#saved{font-size:14px;font-weight:bold}footer{font-size:13px;margin:20px 0 35px}details{margin:12px 0}summary{font-weight:bold;cursor:pointer;padding:10px 0}
+#whose{font:600 16px/1.4 system-ui,sans-serif;margin:0 0 6px}#whose b{font-weight:800}
+#summary{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#summary span{padding:7px 13px;border-radius:20px;font:700 14px system-ui,sans-serif}
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 16px;font-size:14px;border:1px solid;padding:10px 14px;margin:10px 0;border-radius:8px}.limits div{display:grid;grid-template-columns:112px 1fr;gap:8px;align-items:baseline}
+table{width:100%;border-spacing:0;font-size:14px;min-width:1240px}th,td{padding:5px;border-right:1px solid;border-bottom:1px solid;text-align:left;vertical-align:top}thead th{position:sticky;top:0;z-index:2;padding:9px 6px}td>*{width:100%;font-size:14px}.scroll{overflow:auto;max-height:70vh;border:1px solid;border-radius:8px}
+td.c-time{width:100px}td.c-check{width:130px}td.c-item{width:17%}td.c-limit{width:13%}td.c-actual,td.c-new{width:88px}td.c-result{width:160px}td.c-action{width:17%}td.c-recheck{width:100px}td.c-init{width:76px}td.c-del{width:54px}
+td.c-actual input,td.c-new input{font-weight:800;font-size:17px}
+td .del{padding:0;font-size:22px;line-height:1;min-height:44px;min-width:44px;width:44px}
+td .now{margin-top:4px;padding:6px 8px;font-size:13px;min-height:40px}
+tr.fail td.c-action textarea{border-width:2px}tr.pass td.c-result select,tr.fixed td.c-result select,tr.fail td.c-result select{font-weight:700}
+.need{display:none;font-size:13px;font-weight:700;margin-top:4px}tr.fail.noaction .need{display:block}
+.review{border:1px solid;border-top:4px solid;border-radius:12px;padding:6px 16px 10px;margin:18px 0}.review h2{margin-top:10px}
+.rolenote{border:1px dashed;border-radius:10px;padding:12px 14px;margin:16px 0;font-weight:600}
+
+/* Dark theme colours (screen only; kit.css adds the shared theme on top) */
+@media screen{
+body{background:var(--bg);color:var(--beige)}
+.strip{background:var(--panel2);border-left-color:var(--orange);color:var(--beige)}.strip b{color:var(--orange2)}
+#whose{color:var(--beige2)}#whose b{color:var(--orange2)}
+.limits{background:var(--panel);border-color:var(--line)}.limits b{color:var(--gold)}
+table{background:var(--panel)}thead th{background:#000;color:var(--orange2)}th,td{border-color:var(--line)}
+td.c-actual input,td.c-new input{color:#fff6e0}
+/* Row states: green = within limit, amber = fixed or discarded, red = outside limit */
+tr.pass td.c-result select{background:var(--okbg)!important;color:var(--ok)!important;border-color:#2f7a52}
+tr.fixed td{background:#1f1808}tr.fixed td.c-result select{background:var(--warnbg)!important;color:var(--warn)!important;border-color:#8a6a1c}
+tr.fail td{background:#2a0f08}tr.fail td.c-result select{background:#a8321a!important;color:#fff!important;border-color:#ff7457}
+tr.fail td.c-action textarea{border-color:var(--bad)!important;background:#1d0d08!important}
+.need{color:var(--bad)}
+td .now{background:var(--raise)!important;color:var(--orange2)!important}
+td .del{background:transparent;border-color:transparent;color:var(--bad)}
+.review{background:var(--panel);border-color:var(--line);border-top-color:var(--gold)}.review h2{color:var(--gold)}
+.rolenote{border-color:var(--line2);color:var(--beige2);background:var(--panel)}
+footer{color:var(--beige2)}
 }
-@media print{@page{size:A4 landscape;margin:9mm}body{color:black;background:white;font-size:9pt}header,nav,button,.screen,details,#saved,footer,.need,.c-del{display:none!important}main{padding:0;max-width:none}h1{font-size:18pt;margin:0}h2{font-size:11pt;margin:6px 0}.bar,.grid,.strip,p{margin:4px 0}.strip{padding:4px}.scroll{overflow:visible;max-height:none;border:0}table{font-size:8pt;table-layout:fixed;min-width:0!important}th,td{padding:3px!important;border:1px solid #777;color:black!important;position:static!important;overflow-wrap:anywhere;height:9mm}tr{break-inside:avoid}thead{display:table-header-group}input,textarea,select{display:none!important}.print{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400;min-height:1em}label,small,.small{font-size:8pt}.grid{grid-template-columns:repeat(4,1fr);gap:6px}.grid .print{border-bottom:1px solid #777;min-height:16px}#review{grid-template-columns:2fr 1fr}#summary span{border:1px solid #777;padding:2px 6px}*{print-color-adjust:exact}}
+@media screen and (max-width:760px){
+ main{padding:12px 14px}
+ table,thead,tbody,tr,td{display:block;min-width:0;width:100%!important}thead{display:none}.scroll{max-height:none;border:0!important;overflow:visible}table{background:none!important}
+ tr{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--line2);border-radius:10px;margin:0 0 14px;padding:10px 12px;display:grid!important;grid-template-columns:1fr 1fr;gap:10px 12px}
+ tr.pass{border-left-color:var(--ok)}tr.fail{border-left-color:var(--bad);background:#2a0f08}tr.fixed{border-left-color:var(--warn);background:#1f1808}
+ tr.fail td,tr.fixed td{background:none!important}
+ td{border:0!important;padding:0}td::before{content:attr(data-label);display:block;font:700 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--beige2);margin-bottom:4px}
+ td.c-item,td.c-limit,td.c-action{grid-column:1/-1}td.c-del{grid-column:2;justify-self:end;width:auto!important}td.c-del::before{content:none}
+ td.c-actual input,td.c-new input{font-size:22px;padding:10px}input,select,textarea{font-size:16px!important}
+ .bar>label{max-width:none}.limits{grid-template-columns:1fr}
+}
+@media print{@page{size:A4 landscape;margin:9mm}body{color:black;background:white;font-size:9pt}header,nav,button,.screen,details,#saved,footer,.need,.c-del,.rolenote{display:none!important}#reviewBox[data-roles]{display:block!important}.review{border:0;padding:0;margin:6px 0}main{padding:0;max-width:none}h1{font-size:18pt;margin:0}h2{font-size:11pt;margin:6px 0}.bar,.grid,.strip,p{margin:4px 0}.strip{padding:4px;border-left:3px solid #777}.limits{border:1px solid #777}.scroll{overflow:visible;max-height:none;border:0}table{font-size:8pt;table-layout:fixed;min-width:0!important}th,td{padding:3px!important;border:1px solid #777;color:black!important;position:static!important;overflow-wrap:anywhere;height:9mm}tr{break-inside:avoid}thead{display:table-header-group}input,textarea,select{display:none!important}.print{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400;min-height:1em}label,small,.small{font-size:8pt}.grid{grid-template-columns:repeat(4,1fr);gap:6px}.grid .print{border-bottom:1px solid #777;min-height:16px}#review{grid-template-columns:2fr 1fr}#summary span{border:1px solid #777;padding:2px 6px}tr.fail td{background:#ffe0cc}*{print-color-adjust:exact}}
 </style>
+<link rel="stylesheet" href="kit.css">
+<body>
+<script src="kit.js"></script>
 <header><div><strong class="logo">PIZZA SETUP</strong><a href="Pizza%20Setup.html">Guide</a><a href="Checklists.html">Checklists</a><a href="Allergens.html">Allergens</a><a href="Temperatures.html" aria-current="page">Temperatures</a><a href="Records.html">Records</a><a href="Compliance.html">Compliance</a></div></header>
 <main><div class="bar"><h1>Daily temperature log</h1><nav><button onclick="window.print()">Print / Save PDF</button><button class="gold" id="export">CSV download</button></nav></div>
+<p id="whose" role="note"></p>
 <div class="bar"><label>Service date <input id="day" type="date" required><span id="printedDate" class="print"></span></label><nav><button id="previous">Previous day</button><button id="today">Today</button><button id="nextDay">Next day</button></nav><label class="screen">Saved dates <select id="history"></select></label></div>
 <div class="grid" id="meta"></div>
 <div class="strip small"><b>Record the actual reading, not the oven setting.</b> Use a clean probe for food. Pass or fail is marked automatically against the limits below. If a check fails, stop serving the affected food, tell the lead, write what you did, then record the recheck or the disposal.</div>
@@ -30,11 +67,15 @@ tr.fail td{background:#ffe0cc}tr.fail td.c-action textarea{border:2px solid #c03
 <div class="bar screen"><nav><button id="preset" class="gold">+ Today’s standard checks</button><button id="add">+ Add reading</button></nav><small id="presetNote"></small></div>
 <div id="summary" role="status"></div>
 <div class="scroll"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
-<div class="grid" id="review"></div><div id="notes"></div>
+<section id="reviewBox" class="review" data-roles="manager" aria-labelledby="reviewTitle"><h2 id="reviewTitle">Manager review and sign-off</h2>
+<p class="small screen">Review every result and follow up unresolved checks before signing. Changing a reading after sign-off clears the signature, so the log is signed again.</p>
+<div class="grid" id="review"></div><div id="notes"></div></section>
+<p class="rolenote" id="signedNote" data-roles="chef foh" role="status">Your manager signs this log off at close.</p>
 <details><summary>UK temperature references</summary><p class="small">Chilled food must be kept at 8°C or below; a fridge set to 5°C or colder gives a safety margin. Hot-held food must stay at 63°C or above. A core temperature of 75°C is a common check for cooking (or another time and temperature combination in your food safety plan). Reheat only once, until steaming hot throughout; Scotland expects 82°C. Check the probe regularly in iced water, which should read between −1°C and 1°C. <a href="https://www.gov.uk/food-hygiene-businesses/cooking" target="_blank" rel="noopener">Cooking and holding</a> · <a href="https://www.gov.uk/food-hygiene-businesses/chilling-and-freezing" target="_blank" rel="noopener">Chilling</a></p></details>
-<p class="small">The shift lead should review every result and follow up on unresolved checks before signing.</p>
 <footer><p id="saved" role="status"></p>Records stay in this browser on this device. Download a copy after changes and before moving the file or clearing browser data. Keep signed records according to your food safety plan.</footer></main>
 <script>
+// Shared kit (roles, escaping). Falls back safely if kit.js failed to load.
+const K=window.PizzaKit||{role:()=>'',can:()=>true,roleName:()=>'',esc:v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')},esc=K.esc;
 const $=id=>document.getElementById(id),today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 let key='',state={},failed=false;const memory=new Map();
 function read(fresh){if(memory.has(key))return memory.get(key);try{return JSON.parse(localStorage.getItem(key))||fresh}catch{failed=true;return fresh}}
@@ -65,7 +106,7 @@ const cols=['Time','Check','Food / unit & batch','Limit & duration','Actual °C'
 const css=['time','check','item','limit','actual','result','action','recheck','new','init'];
 const types=['time',checks,'text','text','number',results,'textArea','time','number','text'];
 const prefix='pizza-log-v1-';
-$('limits').innerHTML=Object.entries(rules).map(([k,r])=>'<div><b>'+k+'</b>'+r.text+'</div>').join('');
+$('limits').innerHTML=Object.entries(rules).map(([k,r])=>'<div><b>'+esc(k)+'</b>'+esc(r.text)+'</div>').join('');
 cols.forEach(v=>{let th=document.createElement('th');th.textContent=v;$('head').append(th)});$('head').append(document.createElement('th'));
 const within=(rule,v)=>v!==''&&!isNaN(v)&&(rule.min===undefined||+v>=rule.min)&&(rule.max===undefined||+v<=rule.max);
 function judge(r){
@@ -86,7 +127,7 @@ function recordRow(r,i){
   if((j===4||j===8)&&r[j]!==''){if(j===4&&!r[0]){r[0]=stamp();sync(0)}if(j===8&&!r[7]){r[7]=stamp();sync(7)}}
   if([1,4,8].includes(j)){judge(r);sync(5)}
   paint(tr,r);summary();
-  if(state.signature){state.signature='';$('signature').value='';$('signature').nextSibling.textContent=''}historyList()
+  if(state.signature){state.signature='';$('signature').value='';$('signature').nextSibling.textContent='';signedLine()}historyList()
  };
  const sync=j=>{els[j].value=r[j]??'';els[j].nextSibling.textContent=r[j]??''};
  types.forEach((t,j)=>{
@@ -140,11 +181,23 @@ function load(day){
  for(let id of ['meta','body','review','notes'])$(id).replaceChildren();
  for(let [k,t] of [['site','Event / location'],['lead','Shift lead'],['probe','Probe ID / calibration check'],['plan','Food safety plan reference']])labelled('meta',state,k,'text',t);
  redraw();
- labelled('review',state,'signature','text','Reviewed by',()=>{let open=state.rows.filter(r=>r[5]==='Outside limit'&&!String(r[6]||'').trim()).length;if(open&&state.signature)$('saved').textContent='Note: '+open+' failed check(s) still have no action recorded.'}).id='signature';
- labelled('review',state,'signedAt','time','Review time');
+ labelled('review',state,'signature','text','Reviewed by',()=>{let open=state.rows.filter(r=>r[5]==='Outside limit'&&!String(r[6]||'').trim()).length;signedLine();if(open&&state.signature)$('saved').textContent='Note: '+open+' failed check(s) still have no action recorded.'}).id='signature';
+ labelled('review',state,'signedAt','time','Review time',signedLine);
  let notes=labelled('notes',state,'notes','textArea','Outstanding actions, final decision and handover');notes.rows=2;
- $('saved').textContent=failed?'Storage unavailable. Export before changing dates.':'Showing '+day+' · Readings save as you type.';historyList()
+ $('saved').textContent=failed?'Storage unavailable. Export before changing dates.':'Showing '+day+' · Readings save as you type.';historyList();roleView()
 }
+// Roles: chefs record readings; the review and sign-off block is the manager's (hidden for other roles by kit.js, and locked here too).
+function niceDay(d){try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}catch{return d}}
+function signedLine(){$('signedNote').textContent=String(state.signature||'').trim()?'Signed off by '+state.signature+(state.signedAt?' at '+state.signedAt:'')+'. Changing a reading now clears the signature.':'Your manager signs this log off at close.'}
+function roleView(){
+ const r=K.role(),mgr=K.can('manager'),day=niceDay($('day').value);
+ $('whose').innerHTML=r==='manager'?'<b>Manager’s view</b> · '+esc(day)+'. Check every reading, follow up anything outside the limit, then sign the log off below at close.'
+  :r==='chef'?'<b>Chef’s log</b> · '+esc(day)+'. Record each reading as you take it. Your manager reviews and signs it off at close.'
+  :'<b>Kitchen temperature log</b> · '+esc(day)+'.';
+ document.querySelectorAll('#review input,#notes textarea').forEach(el=>el.disabled=!mgr);
+ signedLine()
+}
+addEventListener('pizza-role',roleView);
 $('add').onclick=()=>{let r=cols.map(()=>'');state.rows.push(r);recordRow(r,state.rows.length-1);save();summary();$('body').lastChild.querySelector('input').focus()};
 $('day').onchange=e=>load(e.target.value);$('today').onclick=()=>load(today());$('history').onchange=e=>{if(e.target.value)load(e.target.value);e.target.value=''};
 function move(n){let d=new Date($('day').value+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);load(d.toISOString().slice(0,10))}
